@@ -66,6 +66,7 @@ Click any thumbnail to open the full-size image.
   </tr>
   <tr>
     <td><a href="source/resources/screenshots/save9.png"><img src="docs/screenshot-thumbnails/save9.png" alt="Sector stash and its contents" /></a></td>
+    <td><a href="source/resources/screenshots/save9.png"><img src="docs/screenshot-thumbnails/save4.png" alt="Merc selection" /></a></td>
   </tr>
 </table>
 
