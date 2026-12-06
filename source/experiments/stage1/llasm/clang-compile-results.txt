@@ -1,0 +1,5 @@
+ja-m64.ll -> ja-m64-arm64linux.o target aarch64-linux-gnu -O2 rc=0 31 s 7510400 bytes
+ja-ptrofs.ll -> ja-ptrofs-arm64linux.o target aarch64-linux-gnu -O2 rc=0 34 s 7174496 bytes
+ja-ptrofs.ll -> ja-ptrofs-arm64mac.o target arm64-apple-macos11 -O2 rc=0 33 s 6940904 bytes
+ja-m32.ll -> ja-m32-x86win.obj target i686-pc-windows-msvc -O2 rc=0 30 s 5931398 bytes
+ja-m64.ll -> ja-m64-x64win.obj target x86_64-pc-windows-msvc -O2 rc=0 29 s 6143340 bytes

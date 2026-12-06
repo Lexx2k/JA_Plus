@@ -1,0 +1,217 @@
+[
+ {
+  "what": "capture configured added profiles before campaign changes",
+  "needle": "call loc_379B4\n",
+  "replacement": "call loc_379B4\nHOST_HOOK HookRosterDefaults\n"
+ },
+ {
+  "what": "age added A.I.M. availability after the original daily countdown",
+  "needle": "jnz loc_43F68\nmov ecx, 0x8\n",
+  "replacement": "jnz loc_43F68\nHOST_HOOK HookRosterDailyAvailability\nmov ecx, 0x8\n"
+ },
+ {
+  "what": "merc test near 26850",
+  "needle": "mov al, [ebx+0x4d]\ncmp eax, 0x3c\n",
+  "replacement": "mov al, [ebx+0x4d]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 26862",
+  "needle": "mov al, [ebx+0x3b]\ncmp eax, 0x3c\n",
+  "replacement": "mov al, [ebx+0x3b]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 26954",
+  "needle": "mov al, [ebx+0x4c]\ncmp eax, 0x3c\n",
+  "replacement": "mov al, [ebx+0x4c]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 26963",
+  "needle": "loc_21B01:\nxor eax, eax\nmov al, [esp+0x4]\ncmp eax, 0x40\n",
+  "replacement": "loc_21B01:\nxor eax, eax\nmov al, [esp+0x4]\nROSTERCMP eax, 0x40\n"
+ },
+ {
+  "what": "merc test near 80019",
+  "needle": "mov dl, [ebp+0x4d]\ncmp edx, 0x3c\n",
+  "replacement": "mov dl, [ebp+0x4d]\nROSTERCMP edx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 39753",
+  "needle": "mov dl, [loc_22A1F0]\ncmp edx, 0x3c\n",
+  "replacement": "mov dl, [loc_22A1F0]\nROSTERCMP edx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 39661",
+  "needle": "mov [loc_92E4F], ah\ncmp esi, 0x40\n",
+  "replacement": "mov [loc_92E4F], ah\nROSTERCMP esi, 0x40\n"
+ },
+ {
+  "what": "merc test near 898",
+  "needle": "mov dl, [loc_22A1F1]\ncmp edx, 0x40\n",
+  "replacement": "mov dl, [loc_22A1F1]\nROSTERCMP edx, 0x40\n"
+ },
+ {
+  "what": "merc test near 33740",
+  "needle": "mov al, [esp+0x78]\ncmp eax, 0x3c\n",
+  "replacement": "mov al, [esp+0x78]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 15568",
+  "needle": "jge loc_1A3AE\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "jge loc_1A3AE\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 64192",
+  "needle": "mov [loc_229FAC], edx\ncmp eax, 0x3c\n",
+  "replacement": "mov [loc_229FAC], edx\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 73320",
+  "needle": "loc_40285:\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "loc_40285:\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 73407",
+  "needle": "loc_4036A:\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "loc_4036A:\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 74621",
+  "needle": "mov cl, [eax+0x179]\ncmp ecx, 0x3c\n",
+  "replacement": "mov cl, [eax+0x179]\nROSTERCMP ecx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 80220",
+  "needle": "mov dl, [ebp+0x179]\ncmp edx, 0x3c\n",
+  "replacement": "mov dl, [ebp+0x179]\nROSTERCMP edx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 80525",
+  "needle": "jz loc_44C29\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "jz loc_44C29\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 80754",
+  "needle": "mov al, [edi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "mov al, [edi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 80894",
+  "needle": "jnz loc_4502B\nxor ebx, ebx\nmov bl, [eax+0x179]\ncmp ebx, 0x3c\n",
+  "replacement": "jnz loc_4502B\nxor ebx, ebx\nmov bl, [eax+0x179]\nROSTERCMP ebx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 80931",
+  "needle": "mov dl, [esi+0x179]\ncmp edx, 0x3c\n",
+  "replacement": "mov dl, [esi+0x179]\nROSTERCMP edx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 81159",
+  "needle": "jz loc_452DD\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "jz loc_452DD\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 98539",
+  "needle": "add esi, loc_FA958\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x3c\n",
+  "replacement": "add esi, loc_FA958\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 82474",
+  "needle": "jz loc_4631B\nmov al, [eax+loc_FAAD1]\nand eax, 0xff\ncmp eax, 0x3c\n",
+  "replacement": "jz loc_4631B\nmov al, [eax+loc_FAAD1]\nand eax, 0xff\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 82510",
+  "needle": "jl loc_4635D\nmov al, [eax+loc_FAAD1]\nand eax, 0xff\ncmp eax, 0x3c\n",
+  "replacement": "jl loc_4635D\nmov al, [eax+loc_FAAD1]\nand eax, 0xff\nROSTERCMP eax, 0x3c\n"
+ },
+ {
+  "what": "merc test near 82635",
+  "needle": "lea eax, [edx*4+0x0]\ncmp ecx, 0x3c\n",
+  "replacement": "lea eax, [edx*4+0x0]\nROSTERCMP ecx, 0x3c\n"
+ },
+ {
+  "what": "merc test near 41642",
+  "needle": "mov al, [ecx+0x179]\ncmp eax, 0x3b\n",
+  "replacement": "mov al, [ecx+0x179]\nROSTERCMP eax, 0x3b\n"
+ },
+ {
+  "what": "merc test near 15587",
+  "needle": "call loc_17F90\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x40\n",
+  "replacement": "call loc_17F90\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x40\n"
+ },
+ {
+  "what": "merc test near 16412",
+  "needle": "loc_1AC07:\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x40\n",
+  "replacement": "loc_1AC07:\nxor eax, eax\nmov al, [esi+0x179]\nROSTERCMP eax, 0x40\n"
+ },
+ {
+  "what": "profile loader count",
+  "needle": "loc_379EB:\nxor eax, eax\nmov al, [esp]\ncmp eax, 0x40\n",
+  "replacement": "loc_379EB:\nxor eax, eax\nmov al, [esp]\ncmp eax, 0x63\n"
+ },
+ {
+  "what": "A.I.M. browse upper bound",
+  "needle": "add eax, ebx\ncmp eax, 0x3b\n",
+  "replacement": "add eax, ebx\ncmp eax, 0xfe\n"
+ },
+ {
+  "what": "A.I.M. browse wrap and skip",
+  "needle": "mov eax, 0x3b\nloc_221CA:\n",
+  "replacement": "mov eax, 0xfe\nloc_221CA:\ncmp eax, 0x3c\njb roster_browse_ok\ncmp eax, 0x43\njb loc_221B6\ncmp eax, 0x62\njb roster_browse_ok\ncmp eax, 0x66\njb loc_221B6\nroster_browse_ok:\n"
+ },
+ {
+  "what": "quote loader voice",
+  "needle": "loc_24F08:\npush esi\npush edi\npush ebp\nsub esp, 0x108\n",
+  "replacement": "loc_24F08:\npush ecx\npush esi\nmovzx ecx, al\nROSTERID ecx, roster_quote_done\nmovzx esi, byte [esp+0x10]\ncmp esi, 0x2\nja roster_quote_done\nmovzx esi, byte [esi+roster_quote_lines]\nimul ecx, esi\nsub edx, ecx\nmovzx ecx, al\nimul ecx, ecx, 0x5a\nmovzx ecx, byte [ecx+_guest_profiles+0x4e]\nmov al, cl\nmov [esp+0x14], ecx\nimul ecx, esi\nadd edx, ecx\nroster_quote_done:\npop esi\npop ecx\npush esi\npush edi\npush ebp\nsub esp, 0x108\n"
+ },
+ {
+  "what": "name speech voice",
+  "needle": "mov ebp, ebx\nand eax, 0xff\ncmp eax, 0x40\n",
+  "replacement": "mov ebp, ebx\nand eax, 0xff\nROSTERVOICE eax\ncmp eax, 0x40\n"
+ },
+ {
+  "what": "face animation archive",
+  "needle": "loc_3A531:\nxor eax, eax\nmov al, [esi+0x179]\ncmp eax, 0x1e\n",
+  "replacement": "loc_3A531:\nxor eax, eax\nmov al, [esi+0x179]\nROSTERVOICE eax\ncmp eax, 0x1e\n"
+ },
+ {
+  "what": "face animation entry",
+  "needle": "call loc_5E8E0\nxor eax, eax\nmov al, [esi+0x179]\npush eax\npush dword loc_90930\n",
+  "replacement": "call loc_5E8E0\nxor eax, eax\nmov al, [esi+0x179]\nROSTERVOICE eax\npush eax\npush dword loc_90930\n"
+ },
+ {
+  "what": "face animation loader",
+  "needle": "mov [esp+0x18], edx\ncmp esi, 0x1e\n",
+  "replacement": "mov [esp+0x18], edx\nROSTERVOICE esi\ncmp esi, 0x1e\n"
+ },
+ {
+  "what": "small face source",
+  "needle": "loc_28721:\nmovzx esi, byte [esp+0x4]\n",
+  "replacement": "loc_28721:\nmovzx esi, byte [esp+0x4]\nmov [_guest_face_id], esi\nHOST_HOOK HookCustomMercSmallPortrait\nmov eax, [loc_93E60]\nmov [_guest_face_sheet], eax\nROSTERID esi, roster_face_ok\nsub esi, 0x43\nmov dword [_guest_face_sheet], _guest_extra_faces\nroster_face_ok:\n"
+ },
+ {
+  "what": "small face blit 1",
+  "needle": "lea edx, [edi+eax]\nmov eax, [loc_93E60]\nshl edx, 0x6\n",
+  "replacement": "lea edx, [edi+eax]\nmov eax, [_guest_face_sheet]\nshl edx, 0x6\n"
+ },
+ {
+  "what": "small face blit 2",
+  "needle": "add edx, edi\nmov eax, [loc_93E60]\nshl edx, 0x6\n",
+  "replacement": "add edx, edi\nmov eax, [_guest_face_sheet]\nshl edx, 0x6\n"
+ },
+ {
+  "what": "face byte lookup",
+  "needle": "call loc_38304\nmov edx, esi\nxor ebx, ebx\nmov eax, [loc_92F54]\nACTION_CALL\ncall loc_757B1\n",
+  "replacement": "call loc_38304\nmov esi, [_guest_face_id]\nHOST_HOOK HookCustomMercFaceByte\nROSTERVOICE esi\nmov edx, esi\nxor ebx, ebx\nmov eax, [loc_92F54]\nACTION_CALL\ncall loc_757B1\nmov esi, [_guest_face_id]\n"
+ },
+ {
+  "what": "custom portrait archive entry alias",
+  "needle": "loc_532BC:\npush esi\npush edi\nsub esp, 0x8\n",
+  "replacement": "loc_532BC:\nHOST_HOOK HookCustomMercPortraitEntry\npush esi\npush edi\nsub esp, 0x8\n"
+ },
+ {
+  "what": "picture archive table size",
+  "needle": "call loc_756A0\nmov eax, 0x1\nmov ebx, loc_10AD58\n",
+  "replacement": "call loc_756A0\nmov eax, 0x1\nmov ecx, 0x200\nmov ebx, loc_10AD58\n"
+ }
+]

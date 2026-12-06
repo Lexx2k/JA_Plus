@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I'm only gonna join 'cause Larry's there! He's almost...gifted."</English><German>"Ich komme nur, weil Larry auch da ist! Er ist ein ... Genie." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Larry always was a little accident prone... I might even miss him!"</English><German>"Larry war schon immer so'n Pechvogel ... Vielleicht fehlt er mir sogar!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Vergessen Sie's! Sie sind ein Verlierer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Vergessen Sie's! Dieses Blasenhirn Sparky lungert immer noch bei Ihnen 'rum!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich war schon einmal bei Ihnen beschäftigt! Ich komme nicht wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich kann gar nicht schnell genug aus diesem Drecksloch herauskommen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich lasse mir doch nicht die Chance entgehen, eine tolle Schießerei mitzuerleben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Zahlen Sie mir dreimal soviele Kröten, wie Sie mir schulden - und ich denke darüber nach!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Vielen Dank für die Spende! Ich werde gleich eine Quittung für die Steuer zuschicken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Hier ist ein Soldat..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Der hat Nerven... Schießt auf MICH!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich stecke in einem Kampf! Immer diese Hektik!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ja, was ist denn das?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich werde leicht unruhig... Es sieht hier alles sehr gefährlich aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich habe keine Munition. Und ich werde langsam paranoid!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Keine Chance. Mein Vater ließ mich nicht mal den Grill anzünden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Warum versucht eigentlich jeder, mich irgendwo zurückzulassen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Dauert nut einen Moment!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Das war's... Ich sterbe! So friedlich... So tolle Farben..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Immer diese Hektik! Ich ertrinke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wir sind ein paar Minuten zu spät! Brenda Richards ist tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Wollen wir es nicht Jack sagen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich war weggetreten... Und jetzt bin ich verwirrt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich habe zwei getötet, die mich so betatscht haben... und der Dritte sitzt im Rollstuhl..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das ist reiner Müll! Können wir gleich wegwerfen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Die Waffe ist nutzlos!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir bleiben hier bis die Verwundeten laufen können - oder tot sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Was die Leute so in ihren Taschen haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Verdrahtet! Aber von einem Amateur!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Jacks Tochter ist Geschichte... Sie wurde vor Tagen hier hingeworfen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Wem mag das wohl gehören?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir können jetzt die Flinten polieren! Von denen werden wir eine Weile nichts mehr sehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Laßt es uns einfach aufsprengen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Brenda Richards lebt. Wir haben sie! Oh, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Sie muß zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich gehe mit ihr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich werde für eine Pflanze sterben..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Der ist ja noch verrückter als ich! Ich haue ab!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ich werde diesen Ort nie vergessen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich habe keine Energie mehr..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Bringen wir das lieber gleich zu Jack. Ehe noch was passiert." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir haben nicht mehr viel Licht... Wir sollten heimgehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Wenn ich Sie wäre, würde ich nicht mehr im Dunkeln schlafen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ich muß hier weg! Sofort! Ich mag Verlierer nicht... Sie machen mich wütend..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Wenn ich dieses schrille Gekreische von Sparky noch einmal höre, dann werde ich ihr... etwas zustoßen lassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Was für ein Tag! Bis bald..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"He can hide, but I can't shoot through that."</English></Key>
+  </Package>
+</Project>

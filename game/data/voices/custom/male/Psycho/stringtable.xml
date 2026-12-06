@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One fellow out there. He doesn't know he's on yet."</English><German>"Da draußen ist einer. Der weiß noch nicht, dass er an der Reihe ist."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"They're shooting at me! Best seats in the house!"</English><German>"Die schießen auf mich! Logenplatz, erste Reihe!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Here comes the noisy crowd!"</English><German>"Hier kommt die laute Menge!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Hey, what's that doing on the floor?"</English><German>"Hey, was macht das auf dem Boden?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Hold it. That patch of dirt gives me the creeps."</English><German>"Halten Sie es. Diese Drecksflecke gibt mir die Gänsehaut."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"My pockets are full of empty. Who's got rounds?"</English><German>"Meine Taschen sind voll leer. Wer hat Patronen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"I want another go at that."</English><German>"Ich will, dass noch eins dabei ist."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Hey! You forgot the loud one!"</English><German>"Hey, du hast die laute vergessen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"That's our guy. Pick somebody in a different shirt."</English><German>"Das ist unser Kerl. Wählen Sie jemanden in einem anderen Hemd."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"I can hear my heart. It's missing beats."</English><German>"Ich kann mein Herz hören. Es fehlen Schläge."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Pull me up! I can't yell underwater!"</English><German>"Zieh mich hoch! Ich kann nicht unter Wasser schreien!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda? Hey, look at me. Oh, hell."</English><German>"Brenda? Hey, sieh mich an."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Somebody else better tell her dad."</English><German>"Jemand sollte es besser ihrem Vater sagen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Can't get there. Even my shadow gave up."</English><German>"Ich kann da nicht hin. Sogar mein Schatten hat aufgegeben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Keep those fingers where I can count them."</English><German>"Halte die Finger da, wo ich sie zählen kann."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"That's broken. You heard it give up."</English><German>"Das ist kaputt, du hast gehört, dass es aufgibt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Come on, you lousy gun. Now you jam?"</English><German>"Komm schon, du lausige Waffe. Jetzt klemmst du?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Our wounded are still here. Nobody takes a bow yet."</English><German>"Unsere Verwundeten sind noch hier. Zum Feiern ist es zu früh."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Jack's water purifier. All that racket for this little box."</English><German>"Jacks Wasserreiniger, all der Schläger für diese kleine Kiste."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Don't touch that. It's got a nasty surprise attached."</English><German>"Anfassen Sie das nicht. Es hat eine böse Überraschung angebracht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"That's Brenda. Days ago, by the smell. Cover her up."</English><German>"Das ist Brenda. Vor Tagen, durch den Geruch. Bedecken Sie sie."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"There's her coat. Somebody hauled Brenda out of here."</English><German>"Da ist ihr Mantel. Irgendjemand hat Brenda hier rausgeholt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"All clear. Can we do that last bit again?"</English><German>"Alles klar. Können wir das noch mal machen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"It's stuck. I've had better luck arguing with walls."</English><German>"Es steckt fest. Ich hatte mehr Glück beim Streiten mit Wänden."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Hey, Brenda. Jack sent me. Yeah, he knows I'm loud."</English><German>"Hey, Brenda. Jack hat mich geschickt. Ja, er weiß, ich bin laut."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Who's taking Brenda home? I don't want to lose her twice."</English><German>"Wer bringt Brenda nach Hause? Ich will sie nicht zweimal verlieren."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Come on, Brenda. You can tell me when to shut up."</English><German>"Komm schon, Brenda, du kannst mir sagen, wann ich die Klappe halten soll."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the tree. If it talks, I'm dropping it."</English><German>"Ich habe den Baum. Wenn er spricht, lasse ich ihn fallen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Out! This place is gonna blow! Move your feet!"</English><German>"Aus! Dieser Ort wird sprengen! Bewegen Sie Ihre Füße!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We won! Somebody ring the bell!"</English><German>"Wir haben gewonnen! Jemand klingelt!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Hang on. My lungs are banging on the door."</English><German>"Hängt an, meine Lungen knallen an die Tür."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack gets this journal. I want to see his face when he reads it."</English><German>"Jack bekommt dieses Tagebuch, ich will sein Gesicht sehen, wenn er es liest."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Look at those shadows. Time to take the circus home."</English><German>"Sieh dir diese Schatten an. Zeit, den Zirkus nach Hause zu bringen."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Here I come."</English><German>"Hier komme ich."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Do it again!"</English><German>"Mach es noch mal!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"That stinks."</English><German>"Das stinkt."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Not a peep."</English><German>"Nicht ein Piep."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Empty as my pockets."</English><German>"Empty wie meine Taschen."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Who wants me?"</English><German>"Wer will mich?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"He can wait. I want a clear shot."</English></Key>
+  </Package>
+</Project>

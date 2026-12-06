@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"Forget it! You're leading your parade to disaster!"</English><German>"Vergessen Sie's! Sie führen Ihre Truppe ins Unglück!" </German></Key>
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_AIM_7"><English>"Forget it... Sparky's still there! I'd have to kill her before she opened her mouth! And I hate killing chicks! Now, if you were to kill her, I'd respect you."</English><German>"Sparky ist bei Ihnen! Ich würde sie abmurksen, bevor sie die Zähne aus- einanderkriegt! Und ich schlachte nicht gerne Hühner! Wenn Sie sie töten könnten ..." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"You're dog-chow! I should join up with you just to put a bullet between your eyes! I've been in your club!"</English><German>"Sie Hundesohn! Ich möchte unterschreiben, nur um Ihnen 'ne Kugel zwischen die Augen zu jagen. Ich war bereits in Ihrem Verein! </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"Oh, you got it wrong! I didn't drag my stuff all way here to get my butt snipped by a nobody like you! You ain't heard the last of me!"</English><German>"Oh, das war ein Fehler! Ich hab nicht meinen ganzen Kram hierher geschleppt, um mich von einem Arsch in den Hintern treten zu lassen! Wir hören voneinander!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"We're on! I'll just need about four minutes to kiss the misses goodbye, and I'm out of here."</English><German>"Los geht's! Lassen Sie mir noch ca. vier Minuten, um den Mädels 'nen Abschiedskuß zu geben, und ich bin da." </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"Laying low... Can take out this trash whenever you want."</English><German>"Den Krüppel kann ich jederzeit fertigmachen." </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Dumb move!"</English><German>"Schlechter Schachzug!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"We're gonna have a rumble..."</English><German>"Jetzt gibt's Streit ..." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Something here."</English><German>"Hier ist was." </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Better step softly around here, or kiss your ass goodbye!"</English><German>"Hier würd ich auf meinen Arsch aufpassen!" </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"I need ammo! And I want it now!"</English><German>"Ich will Munition! Und zwar plötzlich!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"That's too bad."</English><German>"So'n Mist." </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"You know the story. We move out together!"</English><German>"Ihr wißt, wie es läuft. Wir gehen zusammen!" </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Take this, Scooter! Ha...ha!"</English><German>"Nimm das, Freundchen! Ha ... ha!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"If I don't make it... I want to be buried sittin'... sittin' on my, on my Harley!"</English><German>"Wenn ich's nicht schaffe, will ich auf meiner ... auf meiner Harley beerdigt werden!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I don't believe this... I survived car bombings, knifings and gunshot wounds... And I'm gonna die drowning..."</English><German>"Ich faß es nicht! Ich hab Autobomben, Messerstechereien und Schußwunden überlebt ... und krepiere im Wasser!" </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Suffered a quick flashback there... What the hell's up?"</English><German>"Hatte grad 'nen kleinen Aussetzer. Was stand noch mal an?" </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Don't be confused by the leather, Scooter! If I put my fist down your throat, you'll be looking at my shoulder!"</English><German>"Laß dich nicht von der Lederkluft täuschen, Freundchen. Spätestens wenn du meine Faust im Hals hast, sollte das klar sein!" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Time to put it in the shop."</English><German>"Das bringen wir besser zurück." </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Misfire!"</English><German>"Fehlschuß!" </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"It's rigged with a one-way ticket to the bodyshop!"</English><German>"Sieht aus wie 'n Fahrschein in den Himmel!" </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"I could use a beer!"</English><German>"Könnte 'n Bier gebrauchen!" </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"I can't get a decent grip."</English><German>"Ich krieg das Ding nicht richtig zu fassen." </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"I'm zapped, man."</English><German>"Ich bin wie erschossen, Mann." </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"It's gettin' about that time."</English><German>"Langsam wird's Zeit." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"You're taking the club for a bad ride! I'm out of here till you put some sort of plan together. One that works!"</English><German>"Die Jungs machen bei Ihnen die Hölle durch! Bis Sie einen funktionierenden Plan für Ihr Team haben, müssen Sie auf mich verzichten." </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_PST_6"><English>"Either you get rid of that squeaky, annoying, valley bimbo, Sparky Roachburn, or I'm headed back to my place."</English><German>"Entweder verschwindet diese kreischende, öde Nervensäge Sparky Roachburn von der Bildfläche, oder ich gehe sofort nach Hause." </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"It's like taking candy from a baby! Ha... Tough luck, Scooter!"</English><German>"Wie ein Baby, dem man seinen Schnuller wegnimmt! Ha ... Weiterhin alles Gute, Sie Held!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"Sounds good!"</English><German>"Hört sich gut an!" </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"Who the hell are you? Never heard of your club. Make a name for yourself, then we'll talk."</English><German>"Wer zum Teufel bist du? Nie von deinem Club gehört. Mach dir einen Namen, dann reden wir."</German></Key>
+    <!-- A.I.M.: refuses, too many of the player's mercs have died -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"Forget it! Your riders keep coming home in body bags! I like my rides with a return trip!"</English><German>"Vergesst es! Eure Reiter kommen immer wieder in Leichensäcken nach Hause! Ich mag meine Fahrten mit einer Rückfahrt!"</German></Key>
+    <!-- A.I.M.: refuses, the player changes the team too often -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"Forget it! You swap riders more than I swap tires! A club sticks together!"</English><German>"Vergessen Sie es! Sie tauschen Fahrer mehr als ich Reifen tauschen! Ein Club bleibt zusammen!"</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"Forget it! You stiff your people! Nobody stiffs a member of my club... and rides away!"</English><German>"Vergesst es! Ihr versteift eure Leute! Niemand versteift ein Mitglied meines Clubs... und reitet weg!"</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"Forget it! You canned MEMBER! You want me, Scooter, you pay double! And keep your hands off my vest!"</English><German>"Vergiss es! Du kannst MEMBER! Du willst mich, Scooter, du zahlst doppelt! Und halte deine Hände von meiner Weste!"</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"MEMBER was one of us! And you dumped the body like trash! Forget it, Scooter!"</English><German>"MEMBER war einer von uns! Und du hast die Leiche wie Müll weggeworfen! Vergessen Sie es, Scooter!"</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me, Scooter! Triple it, up front, or I'll take it out of your hide!"</English><German>"Du schuldest mir immer noch, Scooter! Triple es, vorne, oder ich werde es aus deinem Versteck nehmen!"</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was there when you pulled that stunt with MEMBER! I ain't coming back!"</English><German>"Ich war dabei, als du diesen Stunt mit MEMBER gemacht hast! Ich komme nicht zurück!"</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Thanks for the cash, Scooter! Hahaha... Now get lost!"</English><German>"Danke für das Geld, Scooter! Hahaha... Jetzt verschwinde!"</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"They wasted her! Brenda's dead! We were seconds too late!"</English><German>"Sie haben sie verschwendet! Brenda ist tot! Wir waren Sekunden zu spät!"</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Somebody's gonna get a rumble for this!"</English><German>"Jemand wird dafür ein Rumpeln bekommen!"</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Nobody leaves the wounded behind! Not in my club!"</English><German>"Niemand lässt die Verwundeten zurück! Nicht in meinem Club!"</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Hey! This must be the gizmo Jack's been crying about."</English><German>"Hey! Das muss der Gizmo sein, über den Jack geweint hat."</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda... She's been dead a while. They dumped her here like roadkill."</English><German>"Es ist Brenda... sie ist schon eine Weile tot. Sie haben sie hier wie ein Straßenkiller abserviert."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"That's the doc's lab coat. They grabbed her, all right!"</English><German>"Das ist Brendas Laborkittel. Die haben sie wirklich geschnappt!"</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Found her! Brenda's alive and kicking!"</English><German>"Brenda lebt und tritt!"</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Somebody's gotta ride her back to the compound."</English><German>"Jemand muss sie zurück zur Basis fahren."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll take her! Nobody messes with a chick who rides with me!"</English><German>"Ich nehme sie mit! Niemand ärgert sich mit einer Frau, die mit mir reitet!"</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Got the sapling! Let's blow this joint!"</English><German>"Blasen wir die Fuge!"</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Santino's wired the place! Stick around and kiss your ass goodbye!"</English><German>"Santino hat den Laden verkabelt! Bleibt hier und küsst euch den Arsch auf Wiedersehen!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! Hahaha... I'm buying!"</English><German>"Wir haben es geschafft! Hahaha... ich kaufe!"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack's gonna want this right away! Let's ride back to the compound!"</English><German>"Jack wird das sofort wollen! Fahren wir zurück zur Basis!"</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"No cash? Nobody stiffs Nails, Scooter! You'll be hearing from the club!"</English><German>"Kein Geld? Niemand versteift Nails, Scooter! Sie werden vom Club hören!"</German></Key>
+    <!-- end of day: quits, too many mercs are dying -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"Too many of us are getting wasted! I'm riding out while I still can!"</English><German>"Zu viele von uns werden verschwendet! Ich reite hinaus, solange ich noch kann!"</German></Key>
+    <!-- end of day: quits, too many changes to the team -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"You keep changing the club around! Nobody rides with strangers! I'm out of here!"</English><German>"Du wechselst immer wieder den Club! Niemand reitet mit Fremden! Ich bin hier raus!"</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"You're stiffing your riders! I'm out of here before it's my cash you're sitting on!"</English><German>"Du verstehst deine Reiter! Ich verschwinde, bevor es mein Geld ist, auf dem du sitzt!"</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"What you did to MEMBER... Even my club's got rules! I'm out of here!"</English><German>"Was du MEMBER angetan hast... sogar mein Club hat Regeln! Ich bin hier raus!"</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"That ain't enough to fill my tank, Scooter!"</English><German>"Das reicht nicht, um meinen Tank zu füllen, Scooter!"</German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"You got that hot Fox in your club, hahahha... I blow a piston every time I'm near her. Give me a second to kiss the misses goodbye, and I'm on my way!"</English><German>"Sie haben die heiße Fox in Ihrem Verein. Ich stehe immer unter Dampf, wenn sie in meiner Nähe ist. Geben Sie mir 'ne Sekun- de, um mich zu verab- schieden - los geht's!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Fox is gone? Ya know... She's the only chick I ever met who owned a gun and turned me on."</English><German>"Fox ist erledigt? Oh Mann ... Sie war die einzige bewaffnete Braut, die mich je angemacht hat." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"That's a rough shot, Scooter."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,26 @@
+# save combat-1
+# windows
+# Enter leaves campaign and delete prompts pending. Y opens a campaign and its save.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+24000 key 123 0
+25500 move 96 365
+26000 down 96 365
+26300 up 96 365
+27000 capture 1 0
+27300 key 13 0
+28000 capture 2 0
+28300 key 89 0
+29000 capture 3 0
+30000 key 46 0
+31000 capture 4 0
+31300 key 13 0
+32000 capture 5 0
+32300 key 78 0
+33500 key 89 0
+40000 capture 6 0
+40500 close 0 0

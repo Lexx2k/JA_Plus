@@ -1,0 +1,15 @@
+loc_66F6C,guest_entry
+loc_7CBC1,indirect_output_entry
+loc_5BA24,indirect_title_resource_entry
+loc_5BA1C,title_callback_1
+loc_5BA50,title_callback_2
+loc_5BA74,title_callback_3
+loc_5BAA0,title_callback_4
+loc_5BE18,title_callback_5
+loc_5B248,title_palette_callback
+loc_5B294,title_palette_alternate_callback
+loc_68084,guest_mouse_handler
+loc_5BC4C,guest_timer_title_callback
+loc_5EE98,guest_timer_callback_10ms
+loc_66CC4,guest_timer_callback_2500us
+loc_7F3CD,ja_retrace_done

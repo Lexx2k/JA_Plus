@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Reverend Potter be a great holy man. Oh, me wish very, very, much to work wit' him."</English><German>"Reverend Potter ist großer Geistlicher. Oh, ich wünsche mir so sehr, mit ihm zu arbeiten." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Oh man... Dey killed Reverend Potter. God will makes dem pay!"</English><German>"Oh, Mann. Reverend Potter. Gott wird es ihnen heimzahlen!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich guter Arzt, aber ich nicht kann dorthin gehen... nicht mit alle viele Toten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Oh nein... so wie Sache da läuft, Sie wohl nur sagen so, ein Profi zu sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Oh nein... Ich viel gut Doktor! Ich Sie nicht über Ohr hauen wie andere! Ich nur gern bezahlt - doch das bei Ihnen nicht so sicher!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER seit langem mein Patient! Ich doppeltes Honorar verlangen! Viel gut Handel für viel gut Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Nein...nein...nein! Schreckliches Sie mit MEMBER gemacht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Wenn Doktor Koolhan tot, Sie wiederkommen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich viel gut Doktor, vielleicht ich Ihrem Gedächtnis nachhelfen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Sie wie alle anderen! Ich bringen Papiere! Harvard Medical School!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Sie sehen werden, ich viel gut Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie vergessen, mich bezahlen letztes Mal! Ich nicht verlangen viel, warum Sie nicht zahlen? Jetzt ich Dreifaches!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich Grauen mit MEMBER gesehen. Ich nie mehr zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Sie zahlen, aber ich nie wieder zurückgehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Misto... Misto... Ich bin... Ich sehe Spitzbube. Er mich sieht nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Misto.. Misto... Ich Probleme hiers! Die schießen auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Misto.... Sies da? Ichs viel, viel gut Doktor. Ichs nicht sollte sein in ein Schießerei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Misto... Ichs sehen etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Dieser Ort ist viel, viel gefährlich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Misto... Misto... Warum ichs nicht genug Kugeln?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ichs viel, viel gut Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Misto.... Sies michs vergessen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Dies Mensch macht sich viel, viel lustig über michs. Ichs machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Hilfe! Ich brauchen Doktor... Echtes Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe! Ichs nicht mehr schwimmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Misto... Misto... Das ist viel, viel schlecht. Sie sie getötet. Sie gehört uns!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Sies vielleicht schläft?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ichs verlaufen! Verlaufen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Das nicht tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ichs kann nichts anfangen damit - Kaputt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ichs sitze mit schlecht Waffe hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir nicht können gehen, bis ichs geholfen Verwundete!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Ichs jetzt Held, vielleicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Macht BUMM, vielleicht?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ichs viel, viel gut Doktor. Aber Mädchen viel, viel tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das viel, viel gut. Ich können brauchen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir alle haben, vielleicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir gerettet Mädchen! Sie okays!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wer bringt sies zurück?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ichs mache. Sies braucht viel, viel gut Doktor." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ichs habe Busch." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Ichs mussen weg hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir die Besten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ichs sehr müde." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir gehen zurück jetzt. Jack wollen sehen das bestimmt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir denken über Weg zu Lagers... Es dunkels bald!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Kein Problem..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Nicht mal ein so guter Arzt wie ich kann all diese Toten ertragen! Ich bringe mich in Sicherheit." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Sie tun nur so, als ob Sie wüßten, was Sie tun. Ich kehre vielleicht zurück, wenn Sie mal gewinnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sie wollen mich austricksen! Ich gehe, ehe Sie Erfolg haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"MEMBER guter Freund von mir... schrecklich, was Sie getan haben. Ich bleibe nicht länger hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Doc Koolhan, kein guter Arzt! Ich gehe oder er geht... " </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich muß gehen! Bekomme Medizin-Preis in Heimat!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay.... Ich bleibe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Soll das komisch sein! Vielleicht ein Witz? Ich Doktor! Viel gut Doktor!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Dat shot don't look good from here, man."</English></Key>
+  </Package>
+</Project>

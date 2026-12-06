@@ -1,0 +1,32 @@
+# save combat-1
+# F11 creates a tactical save. F12 loads the oldest imported save (office). The office Load button
+# resumes the newest tactical save. Alt-S updates the quick slot and F12 shows the resulting list.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+30000 key 122 0
+32000 capture 1 0
+33000 key 36 0
+33300 key 13 0
+38000 key 123 0
+40000 key 35 0
+40300 key 13 0
+52000 capture 2 0
+53000 move 394 144
+53300 down 394 144
+53450 up 394 144
+56000 capture 3 0
+57000 key 36 0
+57300 key 13 0
+62000 capture 4 0
+75000 capture 5 0
+85000 capture 6 0
+86000 key 83 1
+90000 capture 7 0
+91000 key 123 0
+93000 capture 8 0
+94000 key 27 0
+96000 close 0 0

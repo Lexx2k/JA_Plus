@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"I see one fellow who ought to get his eyes checked."</English><German>"Ich sehe einen Kerl, der seine Augen überprüfen lassen sollte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"I seem to have their attention!"</English><German>"Ich habe ihre Aufmerksamkeit!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Company. There goes the afternoon."</English><German>"Unternehmen. Es geht am Nachmittag."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Well, someone travels light."</English><German>"Nun, jemand reist leicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Lovely patch of fresh dirt. I'll walk around."</English><German>"Schöner Fleck von frischem Schmutz. Ich werde herumlaufen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"My gun would like a word about supplies."</English><German>"Meine Waffe hätte da noch eine Anmerkung zur Munitionslage."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"That went beautifully. Apart from the result."</English><German>"Das lief wunderbar. Abgesehen vom Ergebnis."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Taking everybody except the one with the map?"</English><German>"Mit allen außer dem mit der Karte?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Same side. Notice the familiar face."</English><German>"Gleiche Seite. Beachten Sie das vertraute Gesicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Stay close. I've run out of clever things to say."</English><German>"Bleibt nah dran. Ich habe keine klugen Sachen mehr zu sagen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I could use a hand before I grow gills!"</English><German>"Ich könnte eine Hand gebrauchen, bevor ich Kiemen züchte!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Oh, Brenda. We missed her by minutes."</English><German>"Brenda, wir haben sie in Minuten verpasst."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"I'd rather you left it there."</English><German>"Ich würde es lieber dort lassen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"I'll need wings for that route."</English><German>"Ich brauche Flügel für diese Route."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Careful. I charge for that."</English><German>"Vorsichtig, dafür rechne ich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"I think the warranty just expired."</English><German>"Ich denke, die Garantie ist gerade abgelaufen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My gun has picked a fine time to jam."</English><German>"Meine Waffe hat sich eine schöne Zeit zum Jammen ausgesucht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Count again. We've got wounded back here."</English><German>"Zähle nochmal, wir haben hier hinten Verwundete."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"One purifier. Jack can stop worrying about the water."</English><German>"Jack kann aufhören, sich um das Wasser zu sorgen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"A trap. Somebody gift wrapped it."</English><German>"Eine Falle. Jemand hat sie eingewickelt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda. She's been alone here for days."</English><German>"Es ist Brenda. Sie ist seit Tagen allein hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Her lab coat. Brenda didn't leave here by choice."</English><German>"Ihr Labormantel. Brenda ist nicht freiwillig hier weggegangen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"All clear. I could get fond of the silence."</English><German>"Alles klar. Ich könnte die Stille lieben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Apparently this door prefers to stay shut."</English><German>"Offensichtlich zieht es diese Tür vor, geschlossen zu bleiben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda, I believe your father's expecting us."</English><German>"Brenda, ich glaube, dein Vater erwartet uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"She'll need a guide. Any volunteers?"</English><German>"Sie wird einen Führer brauchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"This way, Brenda. I know the scenic route."</English><German>"Hier entlang, Brenda, ich kenne die malerische Route."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"We're carrying a tree now. Of course we are."</English><German>"Wir tragen jetzt einen Baum. Natürlich sind wir das."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Everybody out! Santino's bringing down the house!"</English><German>"Alle raus! Santino bringt das Haus runter!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We actually won. I owe somebody a drink."</English><German>"Wir haben gewonnen. Ich schulde jemandem einen Drink."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"My lungs would like a short recess."</English><German>"Meine Lungen möchten eine kurze Pause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Let's deliver this journal. Jack gets the first read."</English><German>"Lasst uns dieses Tagebuch ausliefern. Jack bekommt die erste Lesung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Even the sun's packing up. Shall we?"</English><German>"Auch die Sonne packt sich. Sollen wir?"</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Might as well."</English><German>"Könnte auch sein."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"How about that."</English><German>"Wie wär's damit?"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Charming."</English><German>"Charmierend."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"A whole lot of nothing."</English><German>"Eine ganze Menge nichts."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Bare as my cupboard."</English><German>"Baue wie mein Schrank."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Do tell."</English><German>"Erzähl es mir."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"That's an expensive way to miss."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Boss is on your team? Well... That makes a difference! I'll go, but I'll be keeping an eye on you!"</English><German>"Boss ist in Ihrem Team? Tja ... Das hört sich schon ganz anders an! Ich gehe, aber ich behalte Sie im Auge!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Whoever killed my buddy, Boss, is gonna have to deal with me!"</English><German>"Wer auch immer meinen Kumpel Boss auf dem Gewissen hat, bekommt es mit mir zu tun!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Für Sie arbeiten? Ich kenne Sie nicht mal!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Ich werde nicht für Sie arbeiten! Ein schlechter Tag ist okay, aber alles darüber hinaus ist nicht akzeptabel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Hauen Sie ab! Sie haben eine Menge guter Leute einfach nicht bezahlt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich komme! Allerdings haben Sie diese Witzfigur Bob Adams im Team..." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie sollten sich was verschreiben lassen! Sie leiden unter Amnesie! Ich war schon dort!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Gut! Vielleicht kann ich mich jetzt endlich einer vernünftigen Truppe anschließen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Sie haben scheinbar Ihre Hausaufgaben gemacht!!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Verdreifachen Sie erst mal, was Sie mir schulden! Sie haben Glück, daß ich gerade nichts Besseres zu tun habe." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Tja, leider habe ich was Besseres vor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe einen einfachen Treffer vor mir!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Irgendein Idiot hat auf mich geschossen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Das kriegt der Abschaum wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier gibt etwas, das einen Blick wert ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Wir sollten hier besser alle die Augen aufhalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche Mun, JETZT!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Meine Talente sprechen für sich. Das hier war außerhalb meines Fachs!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Damit das klar ist: Niemand... absolut niemand geht hier irgendwo hin ohne mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich bin noch nicht fertig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich bin schwer verletzt! Irgendwer muß mich erschießen... " </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Wie peinlich! Unglaublich... Ich ertrin...ke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Brenda ist hin! Sie haben uns kommen gehört." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Das sieht gar nicht gut aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich hab' hier ein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Schwer, die Schuhe zu binden, wenn einem eine Hand fehlt! Kapiert?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich werde mit diesem Müll noch verrückt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Mein Eisen klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Ich lasse niemanden so sterben! Entweder behandeln oder erschießen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Sie hätten den Veredler nicht einem solchen Trottel geben sollen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Es ist scharfgemacht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Wir hatten keine Chance! Brenda ist seit Tagen tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Nun... Wir wissen jetzt, daß sie sie haben - Finden wir sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich rieche sie nicht mehr! Wahrscheinlich alle heim zu Mutti gerannt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Nichts! Das Ding ist versiegelt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Richards Mädchen ist in Sicherheit... Sie ist hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Werden jemand mit ihr zurückschicken müssen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bringe Brenda zurück! Will sicher sein, daß sie ankommt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Unglaublich... Ich riskiere meinen Hintern für ein Blümchen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Keine Zeit für Spielchen! Hier geht alles hoch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir sind durch! Santino ist erledigt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Nur ein Kamel würde hier nicht verdursten..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Oh, Mann! Wir haben, was wir wollten! Auf nach Hause!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Laßt uns umkehren, solange es hell ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Hören Sie zu! Wenn Sie mich reinlegen, werden Sie dafür bezahlen! Früher oder später! Auf die eine oder andere Weise!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Zwei schlechte Tage sind nicht akzeptabel. Ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sie sind erledigt! Machen Sie Ihre Bankrotterklärung und suchen Sie sich einen Job, den Sie beherrschen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Ich gebe Ihnen bis Mitternacht, um diesen Bob Adams loszuwerden, oder ich kümmere mich selbst darum!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Danke für das Geld, Idiot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Lassen Sie Ihr Geld in der Tasche und reißen Sie sich zusammen!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Sure, if you want me to miss."</English></Key>
+  </Package>
+</Project>

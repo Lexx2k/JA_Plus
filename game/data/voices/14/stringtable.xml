@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"It's always a pleasure to work with Pops, junior. Simply because he's there, I'll make the trip."</English><German>"Ich arbeite immer wieder gerne mit Pops, Junior. Wegen ihm nehme ich dein Angebot an." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Pops McGillicutty is dead? God... We fought a lot of battles together. I'm sure, he would have wanted to go out this way."</English><German>"Pops McGillicutty ist tot? Gott ... Wir haben eine Menge Schlachten zusammen bestritten. Bin sicher, er hätte sich genau diesen Tod gewünscht." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ich lebe schon lange - und zwar, weil ich es vermeide, für junges Gemüse zu arbeiten... so wie Sie es sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Nein... Ich kenne alles und jeden, aber Sie sind mit Abstand der tödlichste Arbeitgeber!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Neue kommen, die Alten bekommen ihre Papiere! In meinem Alter habe ich sowas nicht nötig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Nein... Bei Ihrem Glück wären Sie während der Wirtschaftskrise verhungert." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER sagte, daß Sie gerne Kündigungen schreiben! Da müssen Sie mir schon doppelten Sold zahlen, wenn ich kommen soll!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich bin schon lange im Geschäft, aber was Sie mit MEMBER gemacht haben, war der Gipfel, was die Mißachtung von Menschen angeht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich kann nicht für Sie arbeiten, solange Sie diese Wurst, Gary Roachburn, im Team haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie glauben wohl, Sie könnten den alten Mann reinlegen? Ich erinnere mich an unsere Zusammenarbeit... Sie haben mich nach Hause geschickt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Damit das klar ist: Sie haben mich nicht gefeuert, sondern ich gehe in den Ruhestand!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Clever von Ihnen! Das junge Volk, das sich selbst Söldner nennt, macht viel Wirbel um nichts! Nur Erfahrung zählt in diesem Job!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Erst sollten Sie Ihre Rechnungen bezahlen. Die Summe beläuft sich jetzt schon auf das Dreifache!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Wie gehabt... Ich habe nicht noch einmal vor, so etwas zu sehen, wie das, was Sie mit MEMBER abgezogen haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich behalte das Geld und komme nicht nach Metavira. Das wird Sie lehren, sich mit einem Veteranen anzulegen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich sehe einen dieser Würmer... Ich würde ihn gern ausschalten, ehe er noch mehr Sauerstoff verbraucht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Der Wurm versucht mich auszuschalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Hier legt sich ein Wurm mit mir an! Ich kümmere mich um ihn!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich bin sicher, daß ich etwas gesehen habe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Hier ist meine Erfahrung Gold wert, Junior... Der alte Hund wittert, daß hier was faul ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche Kugeln, Junior!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich habe so etwas schon gemacht, ehe Du geboren warst, Junior, und ich weiß nicht, was schief gelaufen ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Netter Versuch, Junior... Wie wär's, wenn wir alle zusammenkommen, ehe irgendwer irgendwo hingeht?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Genau! Laß den alten Kerl die Drecksarbeit machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Mein Leben zieht an mir vorbei, Junior... Und es zieht schnell..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich schätze, ich werde alt, Junior... Ich kann nicht weiterschwimmen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Der Kerl macht vor nichts halt... Er ließ Brenda Richards töten, als wir sie retten wollten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Der Kerl macht vor nichts halt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Wo wollte ich gleich hin????" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich kann für mich sorgen... Ich esse richtig, meide Hafenfrauen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding ist so alt wie ich! Da funktioniert nichts mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Das ist Mord! Meine Flinte feuert nicht mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Als Seniormitglied des Teams bestehe ich darauf, daß sich jemand um die Verwundeten kümmert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Dafür, das alle dieses Ding jagen, sieht es nach nicht viel aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das ist scharf, Junior... Geschärft, um einen Arm mitzunehmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ich habe Brenda... Sie ist eine Weile tot. Kein schöner Anblick, Junior." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Sie haben das Mädchen, Junior. Wir sollten sie schnell finden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Das könnte der letzte Wurm in der Gegend gewesen sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich bin nicht stark genug, um das Ding zu öffnen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben sie, Junior! Brenda ist in Sicherheit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand wird sie zurückbringen müssen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich werde mich um sie kümmern." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Wir haben die Pflanze - Zeit, zu verschwinden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier wird alles hochgehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Das war's für mich! Zeit, in Rente zu gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin zu alt für dieses Klima!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Jack ist wild darauf, dieses Ding zu sehen... Wir sollten nach Hause gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es wird bald dunkel, Junior. Wir sollten an den Heimweg denken." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie bleiben beim Alten, hmm? Sie sind Klasse!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich habe sie alle gesehen, und keiner war so tödlich wie Sie, Junior! Ich bringe meine Kiste hier raus, solange sie noch intakt ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Zivilisten! Drehen an Sachen ohne Grund. Das ist nicht meine Sache. Sie müssen dem Team eine Chance geben, Junior!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Bei Ihrem Glück, Junior, ist es nicht sicher, mit Ihnen auf einer Insel zu sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich bin schon lange im Geschäft, Junior, aber so etwas wie die Sache mit MEMBER habe ich noch nie gesehen! Und ich werde so etwas auch nie wieder sehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Wäre diese Ratte Gary Roachburn im Team gewesen, als ich kam, wäre ich sofort gegangen... Also entweder er geht oder ich gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Junior, ich verschwinde! Mit dem Geld kann ich meine Rente bestreiten. Und wer sagt, daß es Ihnen gehört?" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich bin wohl doch noch nicht fertig, Junior. Ich denke, ich halte noch ein Weilchen durch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das ist doch wohl ein Witz, Junior!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Tell me where to stand and I'll get it done."</English></Key>
+  </Package>
+</Project>

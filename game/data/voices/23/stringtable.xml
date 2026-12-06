@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Mike in your posse, so I no worry about joining... I just want to work with Marshal Mike!"</English><German>"Mike ist dabei, also brauch ich gar nicht weiter nachzudenken ... Ich will einfach nur mit Marshal Mike arbeiten!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Marshall Mike cannot be dead... I liked Marshall Mike."</English><German>"Marshal Mike darf nicht tot sein ... Marshal Mike ist ein guter Mann." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Tut mir leid, Partner, aber die Leute fallen bei Ihnen um, wie krankes Vieh am Fluß!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Für einen Verlierer arbeiten? Wohl kaum." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Da Sie MEMBER gefeuert haben, will ich den doppelten Eintrittssold!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Tote Pferde werden begraben, warum nicht auch MEMBER?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Partner, beim letzten Mal haben Sie mich nicht gerade nett behandelt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Guten Ritt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich sattle auf, Partner! Reiten wir los!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Standard ist das Dreifache in Voraus, Bandit... ehe ich über eine Rückkehr nachdenke." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Partner... schon vergessen, daß ich einst mit MEMBER geritten bin? Ich komme nicht wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Vielen Dank, BANDIT!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Habe den Gegner hilflos wie einen Koyoten vor mir, Partner." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Hier will mich ein Revolverheld begraben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich hab' hier 12 Uhr mittag, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier ist 'was." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich bin kein Indianer, aber die Spuren deuten auf Gegner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ohne Kugeln keine Schießerei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Das ist das Risiko dabei, Partner." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ich gehör' dazu, Partner... Wir reiten zusammen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Oki-Doki..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Sollte ich es nicht schaffen... Die Stiefel bleiben an!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe! Ich kann nicht mehr über Wasser bleiben..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Das ist bedauerlich... Doktor Richards ist tot. Sie müssen von uns gewußt haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Sie war ein hübsches Mädchen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Wir müssen eine Spur finden, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Hey Partner... Was suchst du?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Nutzlos wie'n Sattel auf'm Bullen, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Meine Flinte ist hin, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Einige der Truppe sind verletzt. Wir können nicht gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Jack wird einen Kriegstanz aufführen, wenn er das sieht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Irgendwas stimmt da nicht..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ich wollte es wäre anders, aber wir haben Doc Richards zu spät gefunden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das Mädchen ist in Schwierigkeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Hier gibt es keine Indianer mehr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Abgeschlossen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Doc Richards ist hier. Das Mädchen ist okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand sollte den Höllenritt mitmachen, damit das Mädchen zurückkommt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich nehm' sie, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Hab' den Baum!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier fliegt alles in die Luft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Jippieh... Geschafft, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin fertig. Wie wär's mit Pause?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Müssen ins Lager zurück. Mister Richards will das bestimmt sehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir brauchen einen Trail zurück. Is' bald Sonnenuntergang." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie sind einer von diesen Ausbeutern, von denen man immer hört!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Hier ist es mir zu amateurhaft. Ich komme wieder, wenn es wie bei Bonanza ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ohh... Partner, vier nicht so gute Tage hintereinander. Zeit, in den Sonnenuntergang zu reiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"MEMBER hat seine Ranch im Himmel auf unerfreuliche Weise bekommen. Ich suche mir eine Ranch weit weg von hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Heute ist ein toller Tag! Ich kaufe mir ein Stück Land in Montana!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Wir sind im Geschäft, Partner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das ist kein faires Geschäft, Partner!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Even a cowboy needs a clear shot, partner."</English></Key>
+  </Package>
+</Project>

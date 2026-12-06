@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPlus Portrait Animation Preview</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; background: #171913; color: #e9e9df; }
+  body { margin: 0; }
+  header { position: sticky; top: 0; z-index: 1; background: #1d2018; border-bottom: 1px solid #44493a; }
+  header > div, main { max-width: 1500px; margin: auto; padding: 18px 24px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 650; }
+  p { color: #bac0ad; margin: 4px 0 14px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .controls[hidden] { display: none; }
+  .review-controls { margin-top: 8px; }
+  button, input, select { font: inherit; }
+  button, input[type=search], select { color: inherit; background: #2f3527; border: 1px solid #5b654e; border-radius: 4px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  input[type=search] { min-width: 12em; }
+  input[type=range] { width: 7em; accent-color: #b6c693; }
+  .controls label, .controls output { margin-left: 5px; }
+  #pose { min-width: 104px; font-variant-numeric: tabular-nums; color: #d3ddc4; }
+  #summary { margin: 0 0 10px; }
+  #portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(252px, 1fr)); gap: 10px; }
+  article { padding: 9px; border: 1px solid #3c4434; border-radius: 5px; background: #21251c; }
+  article[hidden] { display: none; }
+  h2 { font-size: 15px; margin: 0 0 7px; }
+  .keep { display: flex; align-items: center; gap: 5px; margin-top: 6px; }
+  article.kept { border-color: #9baa7c; }
+  .pair { display: flex; gap: 6px; }
+  figure { margin: 0; }
+  canvas { display: block; width: 112px; height: 100px; image-rendering: pixelated; background: #0e100c; }
+  figcaption { margin-top: 3px; font-size: 12px; color: #c1c9b4; }
+  .no-camo { display: grid; place-items: center; width: 112px; height: 100px; color: #a7ad9e; background: #191c16; font-size: 12px; }
+  .error { color: #f0ad92; }
+  @media (max-width: 700px) { header > div, main { padding: 12px; } }
+</style>
+<header><div>
+  <h1>Portrait animation preview</h1>
+  <p>Normal and camo faces use the same poses. Field dialogue applies the game’s palette.</p>
+  <div class="controls">
+    <input id="search" type="search" aria-label="Search portraits" placeholder="Name or portrait number">
+    <select id="group" aria-label="Roster">
+      <option value="">All rosters</option><option>Base game</option><option>Deadly Games</option><option>Custom</option>
+    </select>
+    <select id="motion" aria-label="Animation">
+      <option value="both">Blink and talk</option><option value="blink">Blink</option><option value="talk">Talk</option>
+    </select>
+    <button id="play" type="button">Pause</button>
+    <button id="prev" type="button" aria-label="Previous frame">◀</button>
+    <input id="frame" type="range" min="0" value="0" aria-label="Animation frame">
+    <button id="next" type="button" aria-label="Next frame">▶</button>
+    <output id="pose" for="frame"></output>
+    <label><input id="slow" type="checkbox"> Slow</label>
+  </div>
+  <div id="review-controls" class="controls review-controls" hidden>
+    <select id="review-filter" aria-label="Review decision">
+      <option value="">All decisions</option><option value="open">Unchecked</option><option value="keep">Keep</option>
+    </select>
+    <button id="open-review" type="button">Open review</button>
+    <input id="review-file" type="file" accept=".json,application/json" hidden>
+    <button id="save-review" type="button">Save review</button>
+    <span id="review-message" role="status"></span>
+  </div>
+</div></header>
+<main>
+  <p id="summary" aria-live="polite"></p>
+  <div id="portraits"></div>
+</main>
+<script>
+  'use strict';
+  const portraits = /* PORTRAITS */ [];
+  const snapshot = /* REVIEW_SNAPSHOT */ null;
+  const modes = {
+    blink: [[0, 0, 750], [2, 0, 110], [1, 0, 130], [2, 0, 110], [3, 0, 95]],
+    talk: [[0, 0, 500], [0, 1, 170], [0, 2, 160], [0, 3, 180], [0, 1, 155], [0, 0, 300]],
+    both: [[0, 0, 650], [0, 1, 160], [0, 2, 150], [2, 3, 105], [1, 2, 140],
+      [2, 1, 105], [3, 2, 110], [0, 3, 160], [0, 1, 140], [0, 0, 430]],
+  };
+  const get = id => document.getElementById(id);
+  const gallery = get('portraits');
+  const frame = get('frame');
+  const visible = new Set();
+  const cards = new Map();
+  const kept = new Set();
+  const reviewFormat = 'ja-camo-review-v1';
+  const storageKey = 'japlus-camo-review-' + snapshot;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer;
+
+  function reviewChoices() {
+    return { format: reviewFormat, snapshot, keep: portraits.filter(p => kept.has(p.id))
+      .map(({ id, label, camoSha256 }) => ({ id, label, camoSha256 })) };
+  }
+
+  function readReview(file) {
+    if (file.format !== reviewFormat || !Array.isArray(file.keep)) throw Error('Choose a file saved by the portrait review.');
+    if (file.snapshot !== snapshot) throw Error('This review belongs to a different set of portrait files.');
+    const choices = new Set();
+    for (const entry of file.keep) {
+      const portrait = portraits.find(p => p.id === entry.id);
+      if (!portrait || entry.camoSha256 !== portrait.camoSha256 || choices.has(entry.id)) throw Error('A portrait decision is invalid.');
+      choices.add(entry.id);
+    }
+    return choices;
+  }
+
+  function applyReview(choices) {
+    kept.clear();
+    for (const id of choices) kept.add(id);
+    for (const [element, { portrait, check }] of cards) {
+      if (check) check.checked = kept.has(portrait.id);
+      element.classList.toggle('kept', kept.has(portrait.id));
+    }
+  }
+
+  function persistReview() {
+    try { localStorage.setItem(storageKey, JSON.stringify(reviewChoices())); } catch { /* Export remains available. */ }
+    filter();
+  }
+
+  function draw(view, eye, mouth) {
+    if (!view?.image.complete || !view.image.naturalWidth) return;
+    const { image, context } = view;
+    context.drawImage(image, 0, 0, 56, 50, 0, 0, 56, 50);
+    if (eye) context.drawImage(image, 56, (eye - 1) * 23, 46, 23, 5, 5, 46, 23);
+    if (mouth) context.drawImage(image, 102, (mouth - 1) * 20, 46, 20, 5, 30, 46, 20);
+  }
+
+  function render() {
+    const sequence = modes[get('motion').value];
+    frame.max = sequence.length - 1;
+    const [eye, mouth, delay] = sequence[Number(frame.value)];
+    get('pose').textContent = `Eyes ${eye} · Mouth ${mouth}`;
+    get('play').textContent = playing ? 'Pause' : 'Play';
+    for (const card of visible) {
+      draw(card.normal, eye, mouth);
+      draw(card.camo, eye, mouth);
+    }
+    clearTimeout(timer);
+    if (playing) timer = setTimeout(() => step(1), delay * (get('slow').checked ? 3 : 1));
+  }
+
+  function step(delta) {
+    const length = modes[get('motion').value].length;
+    frame.value = (Number(frame.value) + delta + length) % length;
+    render();
+  }
+
+  function portraitView(label, url, title) {
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.textContent = label;
+    if (!url) {
+      const empty = document.createElement('div');
+      empty.className = 'no-camo';
+      empty.textContent = 'Uses normal art';
+      figure.append(empty, caption);
+      return { figure };
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = 56;
+    canvas.height = 50;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `${title} ${label} portrait`);
+    const image = new Image();
+    const view = { figure, image, context: canvas.getContext('2d') };
+    image.onload = () => {
+      const [eye, mouth] = modes[get('motion').value][Number(frame.value)];
+      draw(view, eye, mouth);
+    };
+    image.onerror = () => {
+      caption.className = 'error';
+      caption.textContent = `${label} sheet failed to load`;
+    };
+    image.src = url;
+    figure.append(canvas, caption);
+    return view;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    const [eye, mouth] = modes[get('motion').value][Number(frame.value)];
+    for (const entry of entries) {
+      const card = cards.get(entry.target);
+      if (entry.isIntersecting) {
+        visible.add(card);
+        draw(card.normal, eye, mouth);
+        draw(card.camo, eye, mouth);
+      } else visible.delete(card);
+    }
+  });
+
+  for (const portrait of portraits) {
+    const element = document.createElement('article');
+    const title = document.createElement('h2');
+    title.textContent = portrait.label;
+    const pair = document.createElement('div');
+    pair.className = 'pair';
+    const normal = portraitView('Normal', portrait.normal, portrait.label);
+    const camo = portraitView('Camo', portrait.camo, portrait.label);
+    pair.append(normal.figure, camo.figure);
+    element.append(title, pair);
+    let check = null;
+    if (snapshot) {
+      const label = document.createElement('label');
+      label.className = 'keep';
+      check = document.createElement('input');
+      check.type = 'checkbox';
+      check.setAttribute('aria-label', `Keep ${portrait.label}`);
+      check.onchange = () => {
+        if (check.checked) kept.add(portrait.id);
+        else kept.delete(portrait.id);
+        element.classList.toggle('kept', check.checked);
+        persistReview();
+      };
+      label.append(check, ' Keep this face');
+      element.append(label);
+    }
+    gallery.append(element);
+    cards.set(element, { portrait, normal, camo: camo.image ? camo : null, check });
+    observer.observe(element);
+  }
+
+  function filter() {
+    const query = get('search').value.trim().toLowerCase();
+    const group = get('group').value;
+    const review = get('review-filter').value;
+    let count = 0;
+    for (const [element, { portrait }] of cards) {
+      const keep = kept.has(portrait.id);
+      const filtered = review === 'keep' ? !keep : review === 'open' && keep;
+      element.hidden = !!(group && portrait.category !== group) || !portrait.label.toLowerCase().includes(query) || filtered;
+      if (!element.hidden) ++count;
+    }
+    get('summary').textContent = `${count} of ${portraits.length} portraits` + (snapshot ? ` · ${kept.size} marked Keep` : '');
+  }
+
+  if (snapshot) {
+    get('review-controls').hidden = false;
+    get('review-filter').onchange = filter;
+    const priorKeep = /* PRIOR_KEEP */ [];
+    if (priorKeep.length) { applyReview(priorKeep); get('review-filter').value = 'open'; }
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) applyReview(readReview(JSON.parse(saved)));
+    } catch { /* The review file can be opened manually. */ }
+    get('save-review').onclick = () => {
+      const file = new Blob([JSON.stringify(reviewChoices(), null, 2) + '\n'], { type: 'application/json' });
+      const href = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = 'camo-portrait-review.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+      get('review-message').textContent = 'Saved camo-portrait-review.json';
+    };
+    get('open-review').onclick = () => get('review-file').click();
+    get('review-file').onchange = async () => {
+      const input = get('review-file');
+      if (!input.files[0]) return;
+      try {
+        applyReview(readReview(JSON.parse(await input.files[0].text())));
+        persistReview();
+        get('review-message').textContent = 'Review loaded';
+      } catch (error) {
+        get('review-message').textContent = error.message;
+      } finally { input.value = ''; }
+    };
+  }
+
+  get('search').oninput = get('group').onchange = filter;
+  get('motion').onchange = () => { frame.value = 0; render(); };
+  get('play').onclick = () => { playing = !playing; render(); };
+  get('prev').onclick = () => { playing = false; step(-1); };
+  get('next').onclick = () => { playing = false; step(1); };
+  get('slow').onchange = render;
+  frame.oninput = () => { playing = false; render(); };
+  filter();
+  render();
+</script>
+</html>

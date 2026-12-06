@@ -1,0 +1,266 @@
+64-bit experiment host, image base 0F960000, pointer size 4
+Calling guest entry 0F9EA9F0 with guest stack 0FDFC730
+int 21 AX=3000 BX=4152 CX=0000 DX=00000000 at 0F9EAAA1
+int 21 AX=4A43 BX=FFFC CX=1607 DX=0FDFC730 at 0F9EAB25
+int 21 AX=4800 BX=1000 CX=0000 DX=00000000 at 0FA07434
+Probe event key 27 0 at 1906 ms
+int 21 AX=4400 BX=0001 CX=0000 DX=0FB5D9B6 at 0FA077C6
+int 21 AX=4400 BX=0001 CX=4000 DX=00000001 at 0FA077C6
+int 31 AX=0600 BX=0FBB CX=C958 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BFA0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FBC CX=2A18 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB6 CX=AC48 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB6 CX=8C48 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4DE1 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4EFC DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD28 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD44 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD30 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD34 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD38 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD48 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4DB4 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4E38 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD4C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4EF4 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4E30 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4E35 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BCAC DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FD4 CX=6F0E DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=5D54 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BCB4 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BC94 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BC8C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4F60 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4DE0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD1C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD24 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD40 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4EF8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=7DC8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=4DE8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD20 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BE24 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FBA CX=CFF0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=C488 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BE0C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FD4 CX=6F29 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9CA0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=83F8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD00 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BD04 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BDF8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B116 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0000 CX=0000 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FD5 CX=0F44 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9948 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=8370 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0F9E CX=A6C4 DX=0F961491 at 0F961506
+int 21 AX=3524 BX=0024 CX=0000 DX=0F961491 at 0FA04C41
+int 21 AX=2524 BX=C509 CX=0000 DX=0F9EC5CC at 0FA04C85
+Set DOS vector 24 to 0F9EC5CC
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FB5287C at 0F9FD42E
+Opened DOS file cd.rom as 5
+int 21 AX=4400 BX=0005 CX=4000 DX=00000005 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4800 BX=8000 CX=0000 DX=00000EC8 at 0FA07434
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00000001 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FDFC6C0 at 0F9FD42E
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\tiles0.dat as 5
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 31 AX=0600 BX=0F9D CX=C074 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FD4 CX=6F1E DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=BDFC DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9970 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9C98 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9C9C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9C9E DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=9C9F DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FCE CX=C46C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0F9D CX=6094 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FB5 CX=D63C DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0F9F CX=B354 DX=0F961491 at 0F961506
+int 21 AX=3509 BX=C674 CX=0001 DX=0F961491 at 0F9FBB96
+int 21 AX=2509 BX=0000 CX=0001 DX=0F9FB3B8 at 0F9FBBCD
+Set DOS vector 09 to 0F9FB3B8
+int 21 AX=2AB8 BX=C6B8 CX=0001 DX=0FDFC6E8 at 0FA06693
+int 21 AX=2A2E BX=C6B8 CX=2E01 DX=00000001 at 0FA06701
+int 21 AX=3600 BX=0001 CX=0001 DX=00000000 at 0F9FCEE0
+int 21 AX=41C0 BX=DAC0 CX=0001 DX=0FBADAC0 at 0FA06608
+int 21 AX=41C0 BX=DAC0 CX=0001 DX=0FBADAC0 at 0FA06608
+int 21 AX=41D8 BX=DAC0 CX=0001 DX=0FB528D8 at 0FA06608
+int 21 AX=2A9C BX=C69C CX=0100 DX=0FDFC6CC at 0FA06693
+int 21 AX=2A2E BX=C69C CX=2E01 DX=00000001 at 0FA06701
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FDFC688 at 0F9FD42E
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\JAGGED.DAT as 5
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00000040 at 0FA045D1
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1400 DX=0FBC8D28 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1200 DX=0FBABCD0 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=000058A8 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 21 AX=2A98 BX=C698 CX=0001 DX=0FCEC3FC at 0FA06693
+int 21 AX=2A2E BX=C698 CX=2E01 DX=00000001 at 0FA06701
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FDFC688 at 0F9FD42E
+Opened DOS file EDT\NEWPROF.EDT as 5
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00001680 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FDFC680 at 0F9FD42E
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\JAGGED.DAT as 5
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00000040 at 0FA045D1
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1400 DX=0FBC8D28 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1200 DX=0FBABCD0 at 0FA06436
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=000058A8 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 21 AX=2A90 BX=C690 CX=0001 DX=0FCEC3FC at 0FA06693
+int 21 AX=2A2E BX=C690 CX=2E02 DX=00000002 at 0FA06701
+int 21 AX=2A8C BX=C68C CX=0001 DX=00000000 at 0FA06693
+int 21 AX=2A2E BX=C68C CX=2E16 DX=00000016 at 0FA06701
+int 31 AX=0600 BX=0F9D CX=D484 DX=0F961491 at 0F961506
+int 21 AX=3D00 BX=0000 CX=DA1E DX=0FDFC6AC at 0F9FD42E
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\sound-none.cfg as 5
+int 21 AX=4400 BX=0005 CX=DA1E DX=00004000 at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=4400 BX=0005 CX=DA1E DX=0FB5DA1E at 0FA077C6
+int 21 AX=3F05 BX=0005 CX=1000 DX=00290030 at 0FA06436
+int 21 AX=4201 BX=0005 CX=0000 DX=00000000 at 0FA045D1
+int 21 AX=4200 BX=0005 CX=0000 DX=00000052 at 0FA045D1
+int 21 AX=3E05 BX=0005 CX=DA1E DX=00000005 at 0FA065C6
+int 31 AX=0600 BX=0F9F CX=D7EC DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1CC DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1D0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1C8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1D4 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1E4 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1E0 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1E8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FDF CX=B1D8 DX=0F961491 at 0F961506
+int 31 AX=0600 BX=0FA0 CX=3A40 DX=0F961491 at 0F961506
+Set DOS vector 08 to 0FA07874
+Guest requested DOS mouse callbacks mask=007F address=0F9EBEC0
+Opened DOS file JA_small.fnt as 5
+Opened DOS file JA_small.fnt as 5
+Opened DOS file JA_m_ENG.fnt as 5
+Opened DOS file JA_m_ENG.fnt as 5
+Opened DOS file JA_big.fnt as 5
+Opened DOS file JA_big.fnt as 5
+Opened DOS file MISC\INTRO.xmi as 5
+Opened DOS file MISC\INTRO.xmi as 6
+VGA mode 13h ready at 000A0000 (no window in this experiment)
+Opened DOS file FX\TITLE as 5
+Opened DOS file FX\TITLE as 6
+Opened DOS file dat\title.dat as 6
+Guest timer 0 interval 71000 us
+Write port 03C8 width 1
+Write port 03C9 width 1
+Opened DOS file FX\TITLE.BIN as 7
+Guest timer 0 interval 114000 us
+Probe event key 27 0 at 4000 ms
+Guest timer 0 interval 114000 us
+Probe event key 27 0 at 6000 ms
+Read port 03DA width 1
+Probe event key 27 0 at 8000 ms
+Opened DOS file dat\main.dat as 5
+Opened DOS file FX\mainsnd as 6
+Opened DOS file FX\mainsnd as 7
+Probe event move 452 198 at 10000 ms
+Probe event down 452 198 at 10313 ms
+Probe event up 452 198 at 10454 ms
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\sh.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\sh.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\SINV.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\SINV.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\inv.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\inv.dat as 6
+Opened DOS file MISC\day.xmi as 6
+Opened DOS file MISC\day.xmi as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\quick.sav as 6
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\sec58.tmp as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\sec58.tmp as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\sec59.tmp as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\sec59.tmp as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\replay.rec as 7
+Opened DOS file <scratch>\stage1\runs\cmp-x86\overlay\replay.rec as 7
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\JAGGED.DAT as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\tiles0.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\tiles0.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\DAT\tiles0.dat as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\MISC\tile0.pal as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\MISC\tileset0.lst as 6
+Opened DOS file D:\Projects\GIT\Other\JaggedAlliance\temp\sr-probe\windows-host\disc\dat\0.dat as 6
+Opened DOS file FX\overhead as 7
+Opened DOS file FX\overhead as 8
+Opened DOS file SNDS\5 as 7
+Opened DOS file SNDS\5 as 8
+Opened DOS file SNDS\18 as 7
+Opened DOS file SNDS\18 as 8
+Opened DOS file SNDS\24 as 7
+Opened DOS file SNDS\24 as 8
+Opened DOS file SNDS\25 as 7
+Opened DOS file SNDS\25 as 8
+Opened DOS file SNDS\32 as 7
+Opened DOS file SNDS\32 as 8
+Opened DOS file SNDS\34 as 7
+Opened DOS file SNDS\34 as 8
+Opened DOS file SNDS\43 as 7
+Opened DOS file SNDS\43 as 8
+Opened DOS file SNDS\44 as 7
+Opened DOS file SNDS\44 as 8
+Opened DOS file FX\enemies as 7
+Opened DOS file FX\enemies as 8
+Guest timer 0 interval 10000 us
+Probe event capture 1 0 at 20000 ms
+Captured VGA framebuffer in <scratch>\stage1\runs\cmp-x86\cap-1.bmp
+Probe event move 400 200 at 21000 ms
+Probe event down 400 200 at 21313 ms
+Probe event up 400 200 at 21454 ms
+Probe event capture 2 0 at 27000 ms
+Captured VGA framebuffer in <scratch>\stage1\runs\cmp-x86\cap-2.bmp
+Probe event key 39 0 at 27500 ms
+Probe event key 39 0 at 28000 ms
+Probe event key 40 0 at 28500 ms
+Probe event capture 3 0 at 31000 ms
+Captured VGA framebuffer in <scratch>\stage1\runs\cmp-x86\cap-3.bmp
+Probe event close 0 0 at 32000 ms
+Probe closed the game; 309587810 timer checks, 2009 guest callbacks, last guest position 0F9EB470

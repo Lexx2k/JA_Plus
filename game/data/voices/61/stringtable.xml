@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Hector very good man... Me no happy to hear dis sad news..."</English><German>"Hector sehr guter Mann ... Bin nicht glücklich, das zu hören ..." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich sehen faulen Mann! </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Fauler Mann sieht mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich schießen faulen Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehen was...." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Diese faulen Männer bringen Böses nach Metavira." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich will Kugeln." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich nix gut." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Muß Weg zeigen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich machen. Ich wissen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich bald sterben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich bald ertrinken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Nix gut! Miss Brenda tot. Miss Brenda schreit. Mann tötet Miss Brenda." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"OOOOHHHH! Ich nix sagen Mister Jack!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich verrückt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich nix mögen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das nix gut." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Nix geht! Waffe nix geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Nix gehen! Doktor für Kranke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Das gut." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das sieht nix gut aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Miss Brenda tot! Mann legt Miss Brenda hier! Zwei Tage..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ich zeigen Mister Jack." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Faule Männer weg." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Nix auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ich finden Miss Brenda. Sie okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand mit Miss Brenda geht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich. Weiß guten Weg." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Mister Jack will sehen das." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Mister Lucas alle töten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Metavira jetzt okay..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich sehr müde..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Mister Jack sehr froh, das zu sehen. Müssen zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Ich glauben, wir jetzt zurück. Bald dunkel." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"No shot, man."</English></Key>
+  </Package>
+</Project>

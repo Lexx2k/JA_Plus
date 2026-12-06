@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One visible. He hasn't sighted us."</English><German>"Ein Sichtbarer. Er hat uns nicht gesehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Incoming fire at my position!"</English><German>"Ankommendes Feuer an meiner Stelle!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Contact confirmed ahead."</English><German>"Kontakt bestätigt vor."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"There's an object here. Mark the spot."</English><German>"Hier ist ein Objekt. Markieren Sie die Stelle."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Disturbed soil. Keep the approach clear."</English><German>"Gestörter Boden. Halten Sie den Ansatz klar."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Last magazine spent. I need ammunition."</English><German>"Das letzte Magazin hat ausgegeben. Ich brauche Munition."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Unsuccessful. I'll check it again."</English><German>"Unerreichbar. Ich überprüfe es noch mal."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Your count is short by one. Wait for me."</English><German>"Deine Zählung ist nacheinander kurz. Warte auf mich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Check the target. Friendly uniform."</English><German>"Ziel prüfen. Die Uniform ist von uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"My vision's narrowing. Stay here."</English><German>"Meine Vision verengt sich. Bleib hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I can't keep my head above water!"</English><German>"Ich kann meinen Kopf nicht über Wasser halten!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"It's Brenda. We arrived too late to help."</English><German>"Es ist Brenda. Wir sind zu spät gekommen, um zu helfen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"A little room, please."</English><German>"Ein kleines Zimmer, bitte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"No access from this side."</English><German>"Keinen Zugang von dieser Seite."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Please keep your hands to yourself."</English><German>"Bitte behalte deine Hände für dich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Equipment failure. Set it aside."</English><German>"Ausrüstungsausfall. Stellen Sie es beiseite."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Weapon stoppage. Give me a moment."</English><German>"Waffenstopp, gib mir einen Moment."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Check the head count. We still have wounded here."</English><German>"Überprüfe die Kopfzahl. Wir haben hier immer noch Verwundete."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Water purifier recovered. It goes to Jack."</English><German>"Wasserreiniger erholt sich, es geht an Jack."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Trap confirmed. Leave it alone."</English><German>"Trap bestätigt. Lass es in Ruhe."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"Brenda is dead. Several days, judging by the condition."</English><German>"Brenda ist tot, mehrere Tage, nach dem Zustand zu urteilen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Brenda's lab coat. The evidence points to abduction."</English><German>"Brendas Labormantel, die Beweise deuten auf Entführung hin."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Sector checked. No further contacts."</English><German>"Sektor überprüft, keine weiteren Kontakte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Lock still engaged."</English><German>"Lock noch verlobt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda is here. She's alive and unhurt."</English><German>"Brenda ist hier, sie lebt und ist unverletzt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Brenda needs an escort before we leave."</English><German>"Brenda braucht eine Eskorte, bevor wir gehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll take Brenda back. Count us both out."</English><German>"Ich bringe Brenda zurück und zähle uns beide."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Sapling recovered in good condition. We can leave."</English><German>"Sapling in gutem Zustand erholt. Wir können gehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Clear the building! It's about to explode!"</English><German>"Das Gebäude wird gleich explodieren!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"Objective complete. That accounts for everyone."</English><German>"Ziel vollständig. Das ist für jeden verantwortlich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"One moment. My breathing hasn't settled."</English><German>"Einen Moment. Meine Atmung hat sich nicht beruhigt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Journal recovered. Deliver it to Jack in person."</English><German>"Journal erholte sich. Überbringen Sie es Jack persönlich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Check the time. We need to be back by dark."</English><German>"Achte auf die Zeit. Wir müssen vor Einbruch der Dunkelheit zurück sein."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Understood. Moving."</English><German>"Verstanden. Umzug."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Satisfactory."</English><German>"Zufriedenheit."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Poor result."</English><German>"Armes Ergebnis."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing to report."</English><German>"Nichts zu berichten."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Completely empty."</English><German>"Vollständig leer."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Go ahead."</English><German>"Mach weiter."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I can barely see the target from this position."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_AIM_7"><English>"I can't go back there. I'd strangle that Bud whatever his name is! That's if I could get his head out of your butt! If not, I'd just shoot him!"</English><German>"Ich kann nicht zurück! Ich würde diesen Bud Soundso erwürgen. D. h., wenn ich seinen Kopf aus Ihrem Arsch kriegen würde! Wenn nicht, würde ich ihn erschießen." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"I don't think so! I started at the post office after I left high school! Put in twenty-two years of dedicated service, and then you fired me for nothing!"</English><German>"Lieber nicht! Ich habe, gleich nachdem ich die Schule verlassen hatte, bei der Post angefangen! Habe über zwanzig Jahre gedient, und Sie feuern mich wegen nichts!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"Fired!!! I've never been fired! I worked for the post office for twenty-two years. And I never missed more than a month of work in any year!"</English><German>"Gefeuert!!! Ich wurde noch nie gefeuert! Ich habe 22 Jahre bei der Post gearbeitet. Und ich habe pro Jahr nie mehr als einen Monat gefehlt!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"Sure thing! It's why I joined... Cash, carnage, and no more polyester uniforms!"</English><German>"Eine sichere Sache! Darum bin ich dabei ... Vorauskasse, Gemetzel und keine Polyesteruniformen!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"This one's too stupid to even know I'm here!"</English><German>"Der Idiot merkt nicht mal, daß ich hier bin!" </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"He doesn't know who he's shooting at!"</English><German>"Der weiß wohl nicht, auf wen er da schießt!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"There's a line-up."</English><German>"Die stehen hier Schlange." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"More stuff."</English><German>"Noch mehr Zeugs." </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"You can't trust the government."</English><German>"Dem Braten hier sollte man nicht trauen." </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"No Ammo! I need a resupply!"</English><German>"Brauch 'n neues Päckchen Munition!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"It was broken when I got it."</English><German>"Das war schon kaputt, als ich's gekriegt hab." </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"If we're closing up shop, I'm going too."</English><German>"Wenn wir hier dicht machen, geh ich mit." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Cut me some slack! I'm already doing something!"</English><German>"Immer mit der Ruhe, bin ja schon dabei!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"I'm going need serious medical attention if I'm going to live to collect my disability."</English><German>"Wenn ich irgendwann mal Behindertenrente einsacken soll, muß schnell ein Arzt vorbeikommen." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I'm going under... It's a bitch there's nobody to take with me..."</English><German>"Ich geh unter ... zu schade, daß ich keinen mitnehmen kann!" </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"They insist on changing the route on me..."</English><German>"Andauernd gibt's Richtungsänderungen ..." </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Where's my pepper spray?"</English><German>"Wo ist mein Senfgas?" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Nothing ever does what it's supposed to do."</English><German>"Nichts läuft so, wie es soll." </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Gun's screwed!"</English><German>"Ladehemmung!" </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"It looks like it could be trouble."</English><German>"Sieht nach Schwierigkeiten aus." </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Personally, I think we should get a bonus when things go this well."</English><German>"Wenn man mich fragt, sollten wir dafür einen Bonus bekommen." </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"I pulled out my back..."</English><German>"Hab mir den Rücken verrenkt ..." </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Either I take a short break now, or I'm lying down for a long one."</English><German>"Entweder mach ich jetzt 'ne kurze Pause oder bald 'ne verdammt lange." </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Keep your eyes on the clock. I don't do overtime."</English><German>"Passen Sie auf die Uhr auf. Ich mach keine Überstunden!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_PST_6"><English>"I hate snitches! I had one of those Bud Hellar types down at the postal station. Second week on the job, he disappeared. The same thing's gonna happen to Bud!"</English><German>"Ich hasse Spitzel! Wir hatten auch so einen wie Bud Hellar damals bei der Post. Nach zwei Wochen war er plötzlich ver- schwunden. Dasselbe kann auch Bud passieren!" </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"You gotta appreciate this... Cash! This is better than that old age pension check scam we were running. No signatures to forge or anything!"</English><German>"Das einzige, was ich zu schätzen weiß, ist ... Bargeld! Und wesentlich mehr, als wir vereinbart hatten. Und das, ohne Unterschriften fälschen zu müssen oder ähnl.!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"Ah... To hell with Reuban!"</English><German>"Ah ... Zur Hölle mit Reuban!" </German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Your outfit's in the toilet, buster. But Reuban's on your team, and somebody's got to look out for cheap labor. I'm in."</English><German>"Ihr Outfit ist auf der Toilette, Buster, aber Reuban ist in Ihrem Team, und jemand muss auf billige Arbeit achten."</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"I'm gonna get the son-of-a-bitch who killed Reuban and send tiny parts of his body to every state in the continental U.S. of A. Postage due!"</English><German>"Den Hundesohn, der Reuban gekillt hat, hol ich mir, und dann werd ich seine Einzelteile per Luftpost in alle Staaten der USA verteilen!" </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"Never heard of you. I don't sign for anything till I see some paperwork... Prove you can run a show first."</English><German>"Ich unterschreibe für nichts, bis ich einen Papierkram sehe, der beweist, dass du zuerst eine Show machen kannst."</German></Key>
+    <!-- A.I.M.: refuses, too many of the player's mercs have died -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"Carnage I like. Being part of it, I don't! Too many of your people come home in a box."</English><German>"Gefängnis, das ich mag. Teil davon zu sein, tue ich nicht! Zu viele deiner Leute kommen in einer Kiste nach Hause."</German></Key>
+    <!-- A.I.M.: refuses, the player changes the team too often -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"I put in twenty-two years at one post office! You can't keep anybody for a week! Forget it!"</English><German>"Ich habe zweiundzwanzig Jahre an einem Postamt! Man kann niemanden für eine Woche behalten! Vergessen Sie es!"</German></Key>
+    <!-- A.I.M.: refuses, the player keeps losing (losing streak) -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"You couldn't win if they mailed you the results! I'll pass."</English><German>"Sie könnten nicht gewinnen, wenn sie Ihnen die Ergebnisse zugeschickt! Ich werde passieren."</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"I'm union! You don't pay your people, I don't work. Simple as that."</English><German>"Ich bin Gewerkschaft! Du bezahlst deine Leute nicht, ich arbeite nicht. Einfach so."</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"You went and fired MEMBER! As a labor rep, I've got to make a stand. You want me? It's double my salary!"</English><German>"Du hast MEMBER gefeuert! Als Arbeitervertreter muss ich mich stellen. Du willst mich? Das ist doppelt so viel wie mein Gehalt!"</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"Even junk mail gets better treatment than what you did to MEMBER! Forget it!"</English><German>"Auch Junk-Mail bekommt bessere Behandlung als das, was Sie mit MEMBER! Vergessen Sie es!"</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me! In the union we call that back pay. Triple it, up front, and maybe I'll come back."</English><German>"Du schuldest mir noch! In der Gewerkschaft nennen wir das zurück zahlen. Triple es, vorne, und vielleicht komme ich zurück."</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was there! I saw what you did with MEMBER! Return to sender, buster!"</English><German>"Ich war da! Ich habe gesehen, was du mit MEMBER gemacht hast! Zurück zum Absender, Buster!"</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Thanks for the cash. Now I'm taking early retirement... from you!"</English><German>"Danke für das Geld. Jetzt gehe ich in den Vorruhestand... von dir!"</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"They killed her! Brenda's dead! Somebody's gonna pay for this... Postage due!"</English><German>"Sie haben sie getötet! Brenda ist tot! Jemand wird dafür bezahlen... Porto fällig!"</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Somebody's gonna have to answer for this!"</English><German>"Jemand muss dafür eine Antwort geben!"</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Nobody gets left behind! Not on my route!"</English><German>"Niemand wird zurückgelassen! Nicht auf meiner Route!"</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Special delivery for Jack! This must be the thing he's been after."</English><German>"Besondere Lieferung für Jack! Das muss das sein, was er gesucht hat."</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda. She's been lying here for days... Dumped like dead letter mail."</English><German>"Es ist Brenda. Sie liegt schon seit Tagen hier... wie tote Briefpost gekippt."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Brenda's lab coat. They've got her, all right."</English><German>"Brendas Labormantel, sie haben sie."</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda's in here! She's alive! Now all we got to do is deliver her."</English><German>"Brenda ist hier drin! Sie lebt! Jetzt müssen wir sie nur noch ausliefern."</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Somebody's got to deliver her back to the compound."</English><German>"Jemand muss sie zurück zur Basis bringen."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll take her. Twenty-two years, and I never lost a package!"</English><German>"Ich nehme sie. 22 Jahre, und ich habe nie ein Paket verloren!"</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Got the sapling! Now let's get out of here before I go postal."</English><German>"Der Setzling ist gesichert! Raus hier, bevor ich durchdrehe."</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"He's wired the whole building! It's gonna blow!"</English><German>"Er hat das ganze Gebäude verkabelt! Es fliegt gleich in die Luft!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! Now that's what I call carnage! When do we get the bonus?"</English><German>"Wir haben es geschafft! Das nenne ich Gemetzel! Wann bekommen wir den Bonus?"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack's gonna want this right away. Special delivery... Back to the compound!"</English><German>"Jack wird das sofort wollen. Sonderlieferung... zurück zur Basis!"</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"No paycheck? I'm union, buster! You'll be hearing from my rep!"</English><German>"Kein Gehaltsscheck? Ich bin Gewerkschaft, Buster! Sie werden von meinem Vertreter hören!"</German></Key>
+    <!-- end of day: quits, too many mercs are dying -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"Carnage is one thing... But too many of us are coming home in a box. I'm out!"</English><German>"Gefängnis ist eine Sache... Aber zu viele von uns kommen in einer Kiste nach Hause. Ich bin raus!"</German></Key>
+    <!-- end of day: quits, too many changes to the team -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"New faces every day! It's like the sorting room at Christmas! I quit!"</English><German>"Jeden Tag neue Gesichter! Es ist wie der Sortierraum zu Weihnachten! Ich höre auf!"</German></Key>
+    <!-- end of day: quits, losing streak -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"This outfit couldn't win a raffle! I'm out of here!"</English><German>"Dieses Outfit konnte keine Verlosung gewinnen! Ich bin hier raus!"</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"People here work and don't get paid! I'm not sticking around till it's my check that bounces!"</English><German>"Die Leute hier arbeiten und werden nicht bezahlt! Ich bleibe nicht hier, bis es mein Scheck ist, der springt!"</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"What you did to MEMBER is a disgrace! I'm filing a grievance... and I'm leaving!"</English><German>"Was du MEMBER angetan hast, ist eine Schande! Ich beklage... und ich gehe!"</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"That's below scale! I'm union, I don't work for peanuts!"</English><German>"Ich bin Gewerkschaft, ich arbeite nicht für Erdnüsse!"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Wrong address. That shot'll never get there."</English></Key>
+  </Package>
+</Project>

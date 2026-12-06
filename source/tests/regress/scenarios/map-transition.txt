@@ -1,0 +1,25 @@
+# save combat-1
+# Enter the guard map from different tactical pointer positions, including a move through the
+# top strip during opening, then move to the same map tile.
+# Escape closes the first map. M closes the second.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 move 548 244
+27000 key 77 0
+27200 move 564 6
+29000 move 574 36
+31000 move 360 170
+32500 capture 1 0
+33500 key 27 0
+37500 capture 2 0
+38500 move 74 244
+39500 key 77 0
+43500 move 360 170
+45000 capture 3 0
+46000 key 77 0
+50000 capture 4 0
+51000 close 0 0

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I'll join! I always look forward to practicing medicine with Doctor Summers."</English><German>"Ich bin dabei! Ich freue mich immer darauf, mit Dr. Summers zusammenzuarbeiten." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Doctor Eli Summers is dead? Oh bloody hell... It wasn't long ago that we were discussing the possibility of opening a practice together."</English><German>"Doctor Eli Summers ist tot? Himmel noch mal, es ist noch gar nicht so lange her, da haben wir uns überlegt, eine Gemeinschaftspraxis zu eröffnen." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ihr Timing ist etwas ungünstig. Komme gerade von einem Einsatz... Meine Frau hat mir eine Liste mit Besorgungen in die Hand gedrückt, die mich garantiert noch eine Woche beschäftigen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich sehe nicht ein, warum ich kommen sollte... Sie haben hohe Verluste. Nicht mal Raffi, der Hexendoktor, hat so hohe Verluste!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Wenn Sie gelernt haben, Ihre Teammitglieder bei der Stange zu halten, werde ich diese Möglichkeit erwägen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Tut mir leid, aber ich arbeite für Geld - und ich bin stolz darauf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Man hat mich vor Ihnen gewarnt, also kostet es Sie das Doppelte des Üblichen .. dank MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Melden Sie sich nicht mehr! Ich habe gehört, was Sie mit MEMBER gemacht haben! Wir waren Kumpel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Raffi ist ein Quacksalber! Ein Buschmetzger! Sie haben wahrscheinlich keine Qualifikationen von ihm verlangt! Lassen Sie ihn gehen - dann bin ich dabei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie hätten mich nie feuern sollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich kriege auch andere Jobs! Ich bin ein Arzt mit Kanone! Es gibt überall Ärger und Krankheit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich bin drin! Setzen Sie mich ein, wie Sie wollen. Ich heile und töte - oder beides. Ihre Entscheidung... ich bin immer zufrieden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Einen Arzt reinzulegen, war nicht gerade das Klügste. Verdreifachen Sie den Betrag, den Sie mir schulden - und ich sehe darüber hinweg." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich will nicht mit Ihnen reden! Die Sache mit MEMBER war für mich einfach unerträglich - und dem habe ich nichts hinzuzufügen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Wie ich schon sagte: Sehr dumm!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich will diesen Verlierer erledigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Hier ist eine Ladung Blei, die mich sucht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich sitze im Kampf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Seht Euch das an!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Die Gegend sieht nach gewaltigem Ärger aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Meine Munition ist alle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich könnte Ihren Vermiform-Appendix auf einem Tablett servieren, aber das hier ist außerhalb meiner Fähigkeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Die anderen warten auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich mag das nicht... Ich mache es, aber vielleicht bin ich der Nächste?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich blute wie verrückt... Mein Puls ist schwach..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"HILFE! Ich kann nicht weiterschwimmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wir sind Sekunden zu spät! Sie haben sie kaltblütig ermordet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Das wird ihnen nicht leid tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Aehhhh.. Ich habe mich verlaufen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Such' dir wen anders... Bald!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding ist hin... Nutzlos." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Es gibt nichts Übleres als eine Ladehemmung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir können nicht gehen! Als Doktor wird es mich in gewaltige Schwierigkeiten bringen, die Verletzten nicht angemessen zu versorgen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Hoffentlich haben wir den Mikro-Veredler nicht zu spät gefunden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Irgendwas macht mich stutzig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Es ist Brenda! Aus medizinischer Sicht muß sie hier mindestens 30 Stunden gelegen haben, vielleicht länger..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das kann nur eines bedeuten..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Das sollte reichen! Wenigstens für diesen Sektor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich kann sie nicht öffnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben sie! Brenda Richards ist hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie zurückbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich gehe mit. Vielleicht braucht die Frau einen Arzt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich muß den Setzling hier wegbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Keine Zeit für Jubel... Hier wird alles explodieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Eines Tages werde ich meinen Enkeln von diesem Ort erzählen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich fühle mich dehydriert..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Es wird Zeit umzukehren! Wir sollten mit diesem Ding kein Risiko eingehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Der Tag ist fast vorbei und wir könnten noch auf Widerstand stoßen. Vielleicht sollten wir zum Lager zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Nicht zu zahlen, wird Ihren Ruf auch nicht verbessern. Das fällt alles auf Sie zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich gehe - und als erste Tat werde ich auf dem Festland das Söldnermagazin anrufen. Die werden in ihrer nächsten Ausgabe Ihre Verlustrate erwähnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich gehe! Ich habe genug von Ihrer Personalpolitik. Mit ständig wechselnden Leuten ist kein Kampf zu gewinnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Nun, da Bezahlung nur optional zu sein scheint, nehme ich den nächsten Flug hier raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich habe gesehen, was mit MEMBER passiert ist! Das war mein letzter Tag auf Metavira!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Raffi Leevon ist ein Quacksalber! Ich kann nicht zusammen mit ihm arbeiten! Schmeißen Sie ihn raus oder ich bin verschwunden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich kann nicht bleiben, nicht mit soviel Geld. Es ist nicht mehr sicher." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Sie sind unerfahren... ich verstehe das schon. Ich kann ein paar Fehler akzeptieren." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Sie suchen besser einen anderen Arzt." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Unlikely from here."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Ivan is a professional! I will go because he is there. Maybe I can pick-up a couple of pointers."</English><German>"Ivan ist ein Profi! Ich bin dabei, weil er dabei ist. Vielleicht kann ich was von ihm lernen." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"What a shame! I was just beginning to understand Ivan. You know, he was the most popular member of A.I.M.."</English><German>"So ein Mist! Ich hatte gerade gelernt, Ivan einigermaßen zu verstehen. Außerdem war er das beliebteste A.I.M.-Mitglied." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Nicht Sie! Sie stehen in dieser Ausgabe vom 'Söldner-Magazin'! Sind wirklich so viele gestorben?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Der Helikopterpilot macht ein Vermögen mit Ihnen! Leute kommen, Leute gehen. Nun... da muß ich mich nicht auch noch einmischen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Sie sind ein hoffnungloser Fall! Ich müßte eigentlich kommen, damit ich dabei bin, wenn es Ihnen nach der nächsten Pleite an den Kragen geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich habe Ihre Konten geprüft. Jedes Mal, wenn Ihr Name erwähnt wurde, haben die Leute nur gelacht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER nennt Sie den Schleudersitz! Ich soll das Doppelte nehmen, wenn ich mich von Ihnen verpflichten lasse!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Sie?! MEMBER war wirklich arm dran! Ist ein einfaches Grab denn zuviel verlangt?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Hören Sie - ich sagte, daß ich nie wieder für Sie arbeite! Und das meine ich so, wie ich es sage, also verärgern Sie mich nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich hoffe, Sie wissen was Sie tun... Ich werde nie wieder für Sie arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Manisches Metavira.... Ich bin dabei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie haben noch gewaltige Schulden bei mir! Wenn Sie mir die dreifache Summe bezahlen, werden wir vielleicht wieder Partner." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Zurück nach Metavira? Und dann? Denken Sie nur an MEMBER! Ich kann mir vorstellen, wie die Leiche jetzt aussieht! Danke - aber nein, danke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich sagte nichts von arbeiten, ich sprach nur von Schulden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe eine bestätigte Gegnersichtung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Ich ziehe Feuer auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Wenn ich hier fertig bin... gibt es einen Gegner weniger, der Ärger macht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Sieht aus, als wäre hier etwas..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Die Gegend ist irgendwie seltsam." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Mir geht das Blei aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Manchmal geht es, manchmal eben nicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wir stecken zusammen drin und wir gehen zusammen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Das ist extrem irregulär... Na gut..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Wenn nicht bald ärztliche Hilfe kommt, brauche ich keine mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich halte nicht mehr lange durch... Ich kann kein Wasser mehr sehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wir haben Brenda zu spät gefunden... Sie haben sie getötet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Sie war eine schöne Frau!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich habe Probleme mit der Richtung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Hey, nicht schubsen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding funktioniert nicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Meine Waffe hat Funktionsstörung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Niemand geht hier weg, bis wir die Verwundeten versorgt haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Jack wird begeistert sein, das Ding zurück zu bekommen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Da hängt ein Geruch dran... riecht nach Sprengstoff." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sie haben Brenda Richards ermordet und sie dann für uns zurückgelassen. Sie ist schon lange tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das gehört wohl Brenda." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich denke, das war der Letzte von ihnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Geht einfach nicht auf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben Brenda Richards gerettet. Sie ist hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie zurück zum Lager eskortieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich mache es. Bei mir ist sie sicher!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich hoffe, der Baum ist wichtig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er wird alles in Stücke blasen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Es war eine lange Tour, aber gute Arbeit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich fühle mich schwach. Ich brauche eine Pause." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir sollten das hier zu Jack bringen, ehe noch etwas passiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten eine Route zum Lager sichern, ehe es dunkel wird. Es ist schon spät." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Früher oder später mußte das passieren! Sie zahlen nicht? Dann werde ich nicht für Sie arbeiten." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich müßte wahnsinnig sein, um hier zu bleiben. Ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich habe alles gesehen, was ich sehen muß. Etwas mehr Einsatz für die Leute im Feld würde Ihnen ganz gut tun." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ich gehe! Sie sind ein hoffnungsloser Fall! Weiter habe ich nichts zu sagen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sie haben wohl Probleme mit der Bank... darum kann ich auch nicht bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich würde bleiben, wenn Sie nur etwas Respekt für MEMBER gezeigt hätten! Aber nach dieser Wassergeschichte muß ich einfach von hier verschwinden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Es gibt Probleme zu Hause. Ich muß gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"OK! Ich mache weiter... aber nur noch dieses Mal!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Soll das ein ernsthaftes Angebot sein?" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"That would take a little more than good shooting."</English></Key>
+  </Package>
+</Project>

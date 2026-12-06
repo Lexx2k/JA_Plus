@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPlus tactical camo mask editor</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; color: #eeeee4; background: #171913; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { max-width: 1300px; margin: auto; padding: 18px 22px; }
+  header { border-bottom: 1px solid #44493a; }
+  h1 { margin: 0; font-size: 24px; }
+  h2 { margin: 0 0 6px; font-size: 15px; }
+  p { color: #bcc3b2; margin: 7px 0 12px; }
+  button, select, input { font: inherit; }
+  button, select, input[type=number] {
+    color: inherit; background: #2f3527; border: 1px solid #5b654e; border-radius: 4px; padding: 5px 9px;
+  }
+  button { cursor: pointer; }
+  button[aria-pressed=true], button[aria-current=true] { border-color: #b6c693; background: #414f33; }
+  button:disabled { opacity: .48; cursor: default; }
+  input[type=number] { width: 5em; }
+  input[type=range] { width: 6em; accent-color: #b6c693; }
+  .bar, .tools, .views { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bar + .bar { margin-top: 9px; }
+  .bar label, .tools label { display: inline-flex; gap: 5px; align-items: center; }
+  .views { align-items: flex-start; gap: 14px; margin: 14px 0 8px; }
+  .panel { flex: 0 1 auto; max-width: 100%; }
+  .work { overflow: auto; max-width: calc(100vw - 44px); border: 1px solid #505848; }
+  .art { position: relative; background: #40473c; }
+  .art canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { image-rendering: pixelated; }
+  #mask { touch-action: none; cursor: crosshair; }
+  #grid { position: absolute; inset: 0; pointer-events: none; background-image:
+    linear-gradient(to right,#ffffff26 1px,transparent 1px),
+    linear-gradient(to bottom,#ffffff26 1px,transparent 1px); }
+  .frame-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .frame-nav button { min-width: 44px; min-height: 36px; font-size: 19px; line-height: 1; }
+  .frame-nav output { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill,minmax(64px,1fr)); gap: 5px;
+    max-height: 340px; overflow-y: auto; padding: 3px; }
+  #gallery button { min-width: 0; padding: 4px 2px; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #gallery canvas { display: block; width: 58px; height: 50px; margin: auto; background: #40473c; }
+  #gallery .edited { border-bottom-color: #51d0a6; box-shadow: inset 0 -2px #51d0a6; }
+  #message { color: #edbe8c; min-height: 1.4em; margin-bottom: 0; }
+  .legend { color: #bcc3b2; font-size: 13px; }
+  .touch-tools { display: none; }
+  @media (any-pointer: coarse) { .touch-tools { display: inline-flex; gap: 5px; } }
+  @media (max-width: 600px) {
+    header, main { padding: 12px; }
+    .work { max-width: calc(100vw - 24px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tactical camo mask editor</h1>
+  <p>Left-click to mark exposed skin and right-click to clear it. Save one guide with all your edits.</p>
+  <div class="bar">
+    <label>Facing <select id="facing"></select></label>
+    <button id="previous" type="button" aria-label="Previous frame">←</button>
+    <label>Frame <input id="frame" type="number" min="0" max="227" value="0"></label>
+    <button id="next" type="button" aria-label="Next frame">→</button>
+    <button id="open" type="button">Open guide</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="save" type="button">Save guide</button>
+  </div>
+  <p id="message" role="status">Loading sprite frames…</p>
+</header>
+<main>
+  <div class="bar">
+    <span class="touch-tools" aria-label="Touch brush">
+      <button id="paint" type="button" aria-pressed="true">Paint</button>
+      <button id="erase" type="button" aria-pressed="false">Erase</button>
+    </span>
+    <label>Brush <select id="size"><option value="1">1 px</option><option value="2">2 px</option><option value="3">3 px</option></select></label>
+    <button id="undo" type="button" title="Ctrl+Z">Undo</button>
+    <button id="redo" type="button" title="Ctrl+Shift+Z">Redo</button>
+    <button id="reset" type="button">Reset frame</button>
+    <label><input id="show-mask" type="checkbox" checked> Mask overlay</label>
+    <label><input id="show-grid" type="checkbox"> Pixel grid</label>
+  </div>
+  <div class="bar">
+    <label>Zoom <input id="zoom" type="range" min="4" max="14" value="10"></label>
+    <label>Tileset <select id="palette"></select></label>
+    <label>Colors <select id="colors">
+      <option value="-1">Source palette</option><option value="1" selected>Standard merc</option>
+      <option value="2">Dark body preset</option><option value="3">Selected merc</option><option value="4">Red uniform</option>
+      <option value="5">Bare scalp</option>
+    </select></label>
+    <label>Preview strength <input id="strength" type="range" min="0" max="100" value="55"><output id="strength-value">55%</output></label>
+  </div>
+  <div class="views">
+    <section class="panel"><h2>Original</h2><div class="work"><div class="art"><canvas id="original" aria-label="Original tactical sprite" role="img"></canvas></div></div></section>
+    <section class="panel"><h2>Skin mask</h2><div class="work"><div class="art">
+      <canvas id="mask" aria-label="Editable skin mask"></canvas><div id="grid" hidden></div>
+    </div></div>
+      <nav class="frame-nav" aria-label="Mask frame navigation">
+        <button id="mask-previous" type="button" aria-label="Previous frame" title="Previous frame (←)">←</button>
+        <output id="mask-frame" aria-live="polite"></output>
+        <button id="mask-next" type="button" aria-label="Next frame" title="Next frame (→)">→</button>
+      </nav>
+    </section>
+    <section class="panel"><h2>Camo preview</h2><div class="work"><div class="art"><canvas id="draft" aria-label="True-color camo preview" role="img"></canvas></div></div></section>
+  </div>
+  <p id="status" class="legend" aria-live="polite"></p>
+  <h2>Frames for this facing</h2>
+  <div id="gallery" aria-label="Sprite frames"></div>
+  <p class="legend">A teal underline marks an edited frame. Use ← and → for frames and ↑ and ↓ for facing.</p>
+</main>
+<script>
+  'use strict';
+  const data = /* REVIEW_DATA */ null;
+  const $ = id => document.getElementById(id);
+  const directions = ['North','Northeast','East','Southeast','South','Southwest','West','Northwest'];
+  const framesPerFacing = 228, smallFrames = 67, smallSize = 400, largeSize = 896;
+  const facingSize = smallFrames * smallSize + (framesPerFacing - smallFrames) * largeSize;
+  const format = 'ja-tactical-camo-mask-v1', seed = 'skin-ranges-v1';
+  const storage = 'japlus-' + format;
+  const edits = new Map(), undo = new Map(), redo = new Map();
+  const canvases = ['original','mask','draft'].map($);
+  const same = (a,b) => a.length === b.length && a.every((value,i) => value === b[i]);
+  const decode = str => Uint8Array.from(atob(str), char => char.charCodeAt(0));
+  const encode = bytes => btoa(String.fromCharCode(...bytes));
+  let bank, facing = 4, number = 0, current, mask, stroke, touchMode = 'paint', thumbnails = [];
+
+  function readFrame(direction, number) {
+    const small = number < smallFrames;
+    const offset = direction * facingSize + (small ? number * smallSize :
+      smallFrames * smallSize + (number - smallFrames) * largeSize);
+    const pixels = bank.subarray(offset, offset + (small ? smallSize : largeSize));
+    const filler = pixels.every(value => value === pixels[0]);
+    return { pixels, width: small ? 20 : 32, height: small ? 20 : 28, filler };
+  }
+
+  function protectedPixel(index) {
+    return index === 24 || index === 28 || (index >= 1 && index <= 10) || index >= 245;
+  }
+
+  function estimate(frame) {
+    return frame.pixels.map(index => !frame.filler && !protectedPixel(index) &&
+      ((index >= 60 && index <= 77) || (index >= 87 && index <= 97) || (index >= 99 && index <= 101)) ? 255 : 0);
+  }
+
+  function key() { return facing * framesPerFacing + number; }
+  function label(n) { return String(n).padStart(3, '0'); }
+  function showMessage(message) { $('message').textContent = message; }
+
+  function paintImage(canvas, frame, overlay, marks) {
+    const { width, height, pixels } = frame;
+    const thumb = canvas.width !== width || canvas.height !== height;
+    const left = thumb ? Math.floor((canvas.width - width) / 2) : 0;
+    const top = thumb ? Math.floor((canvas.height - height) / 2) : 0;
+    const context = canvas.getContext('2d');
+    const image = context.createImageData(width, height);
+    const palette = data.palettes[Number($('palette').value)];
+    const remap = data.remaps[Number($('colors').value)];
+    const bareScalp = remap?.[1] === 62 && remap[2] === 65 && remap[10] === 78;
+    const strength = Number($('strength').value) / 100;
+    if (!frame.filler) for (let i = 0; i < pixels.length; i++) {
+      const source = pixels[i], out = i * 4;
+      if (source === 24) continue;
+      if (source === 28) { image.data[out + 3] = 110; continue; }
+      const rgb = (remap ? remap[source] : source) * 3;
+      const amount = bareScalp && source >= 1 && source <= 10 ? 1 : (marks?.[i] ?? 0) / 255;
+      for (let channel = 0; channel < 3; channel++) {
+        const base = palette[rgb + channel];
+        const tint = overlay === 'mask' ? [26, 235, 181][channel] : base * [0.46, 0.62, 0.50][channel];
+        const alpha = overlay === 'mask' ? amount * 0.68 : overlay === 'camo' ? amount * strength : 0;
+        image.data[out + channel] = Math.round(base + (tint - base) * alpha);
+      }
+      image.data[out + 3] = 255;
+    }
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.putImageData(image, left, top);
+  }
+
+  function updateStatus() {
+    $('undo').disabled = !(undo.get(key())?.length);
+    $('redo').disabled = !(redo.get(key())?.length);
+    $('reset').disabled = !edits.has(key());
+    $('previous').disabled = $('mask-previous').disabled = number === 0;
+    $('next').disabled = $('mask-next').disabled = number === framesPerFacing - 1;
+    $('mask-frame').value = label(number) + ' / ' + label(framesPerFacing - 1);
+    const source = number < 182 ? 'Base game' : number < 196 ? 'Crouched firing' : 'Added weapon animations';
+    const selected = mask.reduce((n,value) => n + (value !== 0), 0);
+    $('status').textContent = `${source} · ${current.width} × ${current.height} px · ${current.filler ? 'Placeholder frame' : selected + ' marked pixels'} · ${edits.size} frames edited`;
+    for (let i = 0; i < thumbnails.length; i++) {
+      thumbnails[i].classList.toggle('edited', edits.has(facing * framesPerFacing + i));
+      thumbnails[i].setAttribute('aria-current', i === number ? 'true' : 'false');
+    }
+  }
+
+  function draw() {
+    const zoom = Number($('zoom').value);
+    for (const canvas of canvases) {
+      if (canvas.width !== current.width) canvas.width = current.width;
+      if (canvas.height !== current.height) canvas.height = current.height;
+      canvas.parentElement.style.width = current.width * zoom + 'px';
+      canvas.parentElement.style.height = current.height * zoom + 'px';
+    }
+    $('grid').hidden = !$('show-grid').checked;
+    $('grid').style.backgroundSize = zoom + 'px ' + zoom + 'px';
+    paintImage($('original'), current);
+    paintImage($('mask'), current, $('show-mask').checked ? 'mask' : '', mask);
+    paintImage($('draft'), current, 'camo', mask);
+    $('strength-value').value = $('strength').value + '%';
+  }
+
+  function buildGallery() {
+    thumbnails = Array.from({ length: framesPerFacing }, (_, i) => {
+      const button = document.createElement('button'), canvas = document.createElement('canvas');
+      canvas.width = 32; canvas.height = 28;
+      canvas.setAttribute('aria-hidden', 'true');
+      paintImage(canvas, readFrame(facing, i));
+      button.type = 'button';
+      button.append(canvas, label(i));
+      button.onclick = () => selectFrame(facing, i);
+      return button;
+    });
+    $('gallery').replaceChildren(...thumbnails);
+  }
+
+  function selectFrame(direction, frame) {
+    const changed = !current || facing !== direction;
+    facing = (direction + directions.length) % directions.length;
+    number = Math.max(0, Math.min(framesPerFacing - 1, frame));
+    current = readFrame(facing, number);
+    mask = (edits.get(key()) ?? estimate(current)).slice();
+    $('facing').value = facing;
+    $('frame').value = number;
+    if (changed) buildGallery();
+    draw(); updateStatus();
+  }
+
+  function guide() {
+    return { format, seed, source: data.version, frames: [...edits].sort(([a],[b]) => a-b).map(([id, mask]) => ({
+      facing: Math.floor(id / framesPerFacing), frame: id % framesPerFacing, mask: encode(mask),
+    })) };
+  }
+
+  function loadGuide(value) {
+    if (value?.format !== format || value.seed !== seed || value.source !== data.version || !Array.isArray(value.frames)) {
+      throw Error('This guide does not match the sprite bank or mask estimates on this page.');
+    }
+    const loaded = new Map();
+    for (const entry of value.frames) {
+      const { facing, frame } = entry;
+      if (!Number.isInteger(facing) || facing < 0 || facing >= directions.length ||
+          !Number.isInteger(frame) || frame < 0 || frame >= framesPerFacing) throw Error('The guide contains an invalid frame.');
+      const id = facing * framesPerFacing + frame, sprite = readFrame(facing, frame), bytes = decode(entry.mask);
+      if (bytes.length !== sprite.pixels.length || loaded.has(id) ||
+          bytes.some((on, i) => (on !== 0 && on !== 255) || (on && (sprite.filler || protectedPixel(sprite.pixels[i]))))) {
+        throw Error('The guide contains invalid mask pixels.');
+      }
+      loaded.set(id, bytes);
+    }
+    edits.clear(); undo.clear(); redo.clear();
+    for (const [id, bytes] of loaded) edits.set(id, bytes);
+  }
+
+  function saveEdit() {
+    if (same(mask, estimate(current))) edits.delete(key());
+    else edits.set(key(), mask.slice());
+    try { localStorage.setItem(storage, JSON.stringify(guide())); } catch { /* Save guide is available without local storage. */ }
+    updateStatus();
+  }
+
+  function push(map, bytes) {
+    if (!map.has(key())) map.set(key(), []);
+    const stack = map.get(key());
+    stack.push(bytes);
+    if (stack.length > 40) stack.shift();
+  }
+
+  function restore(from, to) {
+    const bytes = from.get(key())?.pop();
+    if (!bytes) return;
+    push(to, mask);
+    mask = bytes;
+    saveEdit(); draw();
+  }
+
+  function dab(x,y,paint) {
+    const size = Number($('size').value);
+    for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) {
+      const px = x + dx - Math.floor(size / 2), py = y + dy - Math.floor(size / 2);
+      if (px < 0 || px >= current.width || py < 0 || py >= current.height) continue;
+      const at = py * current.width + px;
+      if (!protectedPixel(current.pixels[at])) mask[at] = paint ? 255 : 0;
+    }
+  }
+
+  function follow(event) {
+    const bounds = $('mask').getBoundingClientRect();
+    const x = Math.max(0, Math.min(current.width - 1, Math.floor((event.clientX - bounds.left) * current.width / bounds.width)));
+    const y = Math.max(0, Math.min(current.height - 1, Math.floor((event.clientY - bounds.top) * current.height / bounds.height)));
+    const [sx,sy] = stroke.last ?? [x,y];
+    const steps = Math.max(Math.abs(x - sx), Math.abs(y - sy), 1);
+    for (let i = 0; i <= steps; i++) dab(Math.round(sx + (x-sx)*i/steps), Math.round(sy + (y-sy)*i/steps), stroke.paint);
+    stroke.last = [x,y];
+    draw();
+  }
+
+  function endStroke(event) {
+    if (!stroke || stroke.pointer !== event.pointerId) return;
+    if (!same(stroke.before, mask)) {
+      push(undo, stroke.before); redo.delete(key()); saveEdit();
+    }
+    stroke = null;
+  }
+
+  function init() {
+    directions.forEach((name, i) => $('facing').add(new Option(name, i)));
+    data.palettes.forEach((_, i) => $('palette').add(new Option('Tileset ' + i, i)));
+    $('facing').onchange = () => selectFrame(Number($('facing').value), number);
+    $('frame').onchange = () => selectFrame(facing, Math.round(Number($('frame').value)) || 0);
+    $('previous').onclick = $('mask-previous').onclick = () => selectFrame(facing, number - 1);
+    $('next').onclick = $('mask-next').onclick = () => selectFrame(facing, number + 1);
+    for (const id of ['paint','erase']) $(id).onclick = () => {
+      touchMode = id;
+      $('paint').setAttribute('aria-pressed', touchMode === 'paint');
+      $('erase').setAttribute('aria-pressed', touchMode === 'erase');
+    };
+    for (const id of ['zoom','show-grid','show-mask','strength']) $(id).oninput = draw;
+    for (const id of ['palette','colors']) $(id).onchange = () => { draw(); buildGallery(); updateStatus(); };
+    $('mask').onpointerdown = event => {
+      if (stroke || current.filler || (event.button !== 0 && event.button !== 2)) return;
+      event.preventDefault();
+      $('mask').setPointerCapture(event.pointerId);
+      const paint = event.button === 0 && (event.pointerType !== 'touch' || touchMode === 'paint');
+      stroke = { pointer: event.pointerId, before: mask.slice(), paint };
+      follow(event);
+    };
+    $('mask').onpointermove = event => { if (stroke?.pointer === event.pointerId) follow(event); };
+    $('mask').onpointerup = event => {
+      if (stroke?.pointer === event.pointerId) follow(event);
+      endStroke(event);
+    };
+    $('mask').onpointercancel = $('mask').onlostpointercapture = endStroke;
+    $('mask').oncontextmenu = event => event.preventDefault();
+    $('undo').onclick = () => restore(undo, redo);
+    $('redo').onclick = () => restore(redo, undo);
+    $('reset').onclick = () => { push(undo, mask); redo.delete(key()); mask = estimate(current); saveEdit(); draw(); };
+    $('open').onclick = () => $('file').click();
+    $('file').onchange = async () => {
+      try {
+        const file = $('file').files[0];
+        if (!file) return;
+        loadGuide(JSON.parse(await file.text())); selectFrame(facing, number); saveEdit();
+        showMessage('Opened ' + file.name + '.');
+      } catch (error) { showMessage(error.message); }
+      finally { $('file').value = ''; }
+    };
+    $('save').onclick = () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(guide(), null, 2) + '\n'], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url; link.download = 'tactical-camo-mask-guide.json'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showMessage('Saved the mask guide.');
+    };
+    document.addEventListener('keydown', event => {
+      const command = event.ctrlKey || event.metaKey, k = event.key.toLowerCase();
+      if (event.target.matches('input,select,textarea') || event.altKey || stroke) return;
+      if (command && (k === 'z' || k === 'y')) {
+        event.preventDefault();
+        if (k === 'y' || event.shiftKey) restore(redo, undo); else restore(undo, redo);
+      } else if (!command && k.startsWith('arrow')) {
+        event.preventDefault();
+        if (k === 'arrowleft' || k === 'arrowright') selectFrame(facing, number + (k === 'arrowleft' ? -1 : 1));
+        else selectFrame(facing + (k === 'arrowup' ? -1 : 1), number);
+      }
+    });
+    try {
+      const stored = localStorage.getItem(storage);
+      if (stored) loadGuide(JSON.parse(stored));
+      showMessage('');
+    } catch (error) { showMessage(error.message); }
+    selectFrame(facing, number);
+  }
+
+  (async () => {
+    try {
+      const stream = new Blob([decode(data.bytes)]).stream().pipeThrough(new DecompressionStream('deflate'));
+      bank = new Uint8Array(await new Response(stream).arrayBuffer());
+      if (bank.length !== facingSize * directions.length) throw Error('Unexpected sprite bank size.');
+      init();
+    } catch (error) { showMessage('Could not open the sprite bank. ' + error.message); }
+  })();
+</script>
+</body>
+</html>

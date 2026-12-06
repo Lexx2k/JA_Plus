@@ -1,0 +1,25 @@
+# save combat-1
+# windows
+# env JA_PORTRAIT_GROW_TEST=3000
+# The speech portrait (docs\portrait-grow.md): 3 s after the tactical map first takes input the
+# merc in slot 0 speaks a field line (test switch); his face grows over his box (from about
+# 19830 ms, two frames per step), Enter at 23000 ends the speech and it shrinks back.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+9000 capture 1 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+19820 capture 2 0
+19854 capture 3 0
+19888 capture 4 0
+19922 capture 5 0
+19990 capture 6 0
+23000 key 13 0
+23034 capture 7 0
+23068 capture 8 0
+23102 capture 9 0
+23187 capture 10 0
+26000 capture 11 0
+27000 close 0 0

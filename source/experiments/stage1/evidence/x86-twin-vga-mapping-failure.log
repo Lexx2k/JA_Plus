@@ -1,0 +1,28 @@
+64-bit experiment host, image base 0F480000, pointer size 4
+Could not map VGA memory at 0xA0000: 487
+  00010000 + 00080000 state 10000 type 0 protect 1 allocation base 00000000
+  00090000 + 00011000 state 1000 type 40000 protect 2 allocation base 00090000
+  000A1000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  000B0000 + 00001000 state 1000 type 40000 protect 4 allocation base 000B0000
+  000B1000 + 00001000 state 2000 type 40000 protect 0 allocation base 000B0000
+  000B2000 + 0000E000 state 10000 type 0 protect 1 allocation base 00000000
+  000C0000 + 0002A000 state 1000 type 40000 protect 2 allocation base 000C0000
+  000EA000 + 00046000 state 10000 type 0 protect 1 allocation base 00000000
+  00130000 + 00004000 state 1000 type 40000 protect 2 allocation base 00130000
+  00134000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000
+  00140000 + 00002000 state 1000 type 20000 protect 4 allocation base 00140000
+  00142000 + 0000E000 state 10000 type 0 protect 1 allocation base 00000000
+  00150000 + 00011000 state 1000 type 40000 protect 2 allocation base 00150000
+  00161000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  00170000 + 00011000 state 1000 type 40000 protect 2 allocation base 00170000
+  00181000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  00190000 + 00003000 state 1000 type 40000 protect 2 allocation base 00190000
+  00193000 + 0000D000 state 10000 type 0 protect 1 allocation base 00000000
+  001A0000 + 00014000 state 1000 type 40000 protect 2 allocation base 001A0000
+  001B4000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000
+  001C0000 + 00014000 state 1000 type 40000 protect 2 allocation base 001C0000
+  001D4000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000
+  001E0000 + 0000A000 state 1000 type 40000 protect 2 allocation base 001E0000
+  001EA000 + 00006000 state 10000 type 0 protect 1 allocation base 00000000
+  001F0000 + 0000D000 state 1000 type 40000 protect 2 allocation base 001F0000
+  001FD000 + 00003000 state 10000 type 0 protect 1 allocation base 00000000

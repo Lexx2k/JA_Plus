@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"You no so good boss... But Raffi dere! Raffi very funny guy. Okay, Fidel come too!"</English><German>"Du nicht so guter Boss... Aber Raffi da! Raffi sehr lustiger Kerl. Okay, Fidel auch!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Raffi very funny guy... It no be same now!"</English><German>"Raffi lustiger Kerl ... Es wird nie mehr sein dasselbe!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich nix wollen! Ich wollen Geld. Sie nix wen bezahlt." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich gehen Metavira. Vielleicht Glück... sehen Hurl Cutter sterben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich weiß, Sie mich wollen. Ich nix gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Das nie passiert... vielleicht Fehler?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ja... ich arbeiten für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Geld! Sie mir schulden! Ich wollen dreimal, sonst nix für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Sehr nett... jetzt gehen weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich sehe Mann hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Jemand schießt auf mich hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Der Mann erledigt bald!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehen was hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Wir nix dumm. Gefährlich Ort!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauchen mehr Kugeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich kann das nix gut!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Fidel wichtig für Team! Ich muß mit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Laß mich... Ich beschäftigt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Wenn kann bewegen Arm... Erschieße mich..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich nix ertrinken! Große Schlangen...." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Sie Frau getötet! Sie uns gehört und Frau getötet." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Santino tot Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich will weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich sehe später, nicht?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding nix geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Diese Waffe nix geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Da wer blutet noch! Wir nix gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Die dumm! Warum wichtig Ding bei Kleinkind?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Bombe! Aber kein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sie gelegt Doktor hier. Vor viele, viele Tage." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Frau braucht Hilfe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir alle erledigt haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ich Frau haben! Sie okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß Frau bringen Lager!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Mir... Mir bringen Frau!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich Baum haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier viel Bombe... Schnell weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir geschafft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Mir schwitzen wie Hund!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Zurück jetzt! Ding viel wichtig." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Bald zurück! Bald Nacht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie haben einen Fehler gemacht... einen üblen Fehler!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Ich gebe Hurl Cutter einen Grund zu weinen. So ein Baby!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich nix mögen Ort. Ich gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Das gut! Ich bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Sie machen noch besser, ja?" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"No shot! You want Fidel throw a rock?"</English></Key>
+  </Package>
+</Project>

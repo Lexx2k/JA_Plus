@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Your record gives me pause. But Doctor Highball is with you, and I never pass up the chance to practice alongside him. I'll be there shortly!"</English><German>"Ihre Platte gibt mir Pause. Aber Doktor Highball ist bei Ihnen, und ich übergebe nie die Chance, an seiner Seite zu üben. Ich werde in Kürze da sein!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Doctor Highball was a highly-regarded physician, a close personal friend and a damn fine hunter!"</English><German>"Doctor Highball war ein angesehener Arzt, ein enger Freund von mir und ein verdammt guter Jäger!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich war erst Arzt und dann Söldner! Ich schließe mich niemandem an, bei dem ich nicht überzeugt bin, daß er zahlen kann. Im Moment bin ich nicht von Ihnen überzeugt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Laut MEMBER haben Sie einen ganz bestimmten Ruf, was persönliche Bindungen zum Personal angeht. Meine Dienste kosten Sie das Doppelte!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Sicher wollen Sie keinen Arzt bei Ihren Flußabenteuern dabei haben. Glauben Sie, ich hätte nicht von MEMBER gehört?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Schizo Bonner hat ein medizinisches Problem, daß nicht auf ein Schlachtfeld gehört! Ich kann nicht bei Ihnen unterschreiben, solange er da ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Das Kurzzeitgedächtnis ist immer das Erste! Als praktizierender Arzt empfehle ich Ihnen einen Besuch bei Ihrem Hausarzt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich nehme an, daß dieser Vorfall nicht in meine Akten kommt. Eigentlich bestehe ich darauf, daß diese Sache nirgendwo erwähnt wird!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich bin sobald als möglich da!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Ich gebe Ihnen noch eine Chance, wenn Sie das Geld, das Sie mir schulden, verdreifachen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich war dabei, als Sie MEMBER zu Wasser gelassen haben! Ich komme nicht wieder zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Im Namen aller Ärzte überall auf der Welt: Danke und auf Wiedersehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Gegner gesichtet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"S.O.S..... Chirurg wird beschossen! Brauche Hilfe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich habe hier Gegner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich bin auf etwas gestoßen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Irgendwas stimmt hier ganz und gar nicht! Wir sollten vorsichtig sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich habe keine Kugeln mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich habe das schon oft gemacht... Irgendwas ist daneben gegangen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ich wußte nicht, daß wir gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Abscheulich, aber ich tue es!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Habe lebensbedrohliche Verletzungen... Weiß nicht, wie lange ich noch habe..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich werde panisch... Kriege keine Luft..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Es gibt nichts mehr, was wir für Brenda noch tun können. Unsere Chance ist vertan. Sie haben uns gehört und sie getötet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich bezweifle, daß sich Jack davon jemals erholt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich habe Probleme!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Nein, ich werde nicht husten! Diese Doktorwitze sind langsam wirklich eine Qual!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich brauche wohl Ersatz... Das Ding tut es nicht mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Mist... Meine Waffe klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Niemand mit etwas Anstand würde die Verwundeten zurücklassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Hmmm... Sieht ja nicht besonders aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich denke, das sollte jemand anders machen! Meine Hände sind Gold wert." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Es ist offensichtlich, daß Brenda schon eine Weile liegt. Es ist auch offensichtlich, daß sie erwürgt wurde." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Wie ist das wohl hierhin gekommen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Das sollte es gewesen sein. Wir kontrollieren den Sektor." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich habe keinen Erfolg." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Sie lebt! Wir haben Brenda Richards gerettet! Sie ist in Sicherheit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Man sollte sie sofort ins Lager bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich übernehme das. Vielleicht braucht sie einen Arzt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Dem Baum darf nichts passieren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Santino ist wahnsinnig! Er will uns alle ins Grab bringen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Darüber werden Zeitungen noch in Jahren schreiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Es ist die Hitze... Sie macht mich fertig..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Laßt uns sofort ins Lager zurückkehren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Der Tag nähert sich dem Ende. Zeit, umzukehren." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Hören Sie auf zu grinsen! Mit mir können Sie so etwas nicht machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Hätte ich von Ihren Zahlungsschwierigkeiten gewußt, wäre ich nie gekommen. Jetzt muß ich den ganzen Weg zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich bin Arzt! Ich kann nicht zulassen, daß mein Name mit dem in Verbindung gebracht wird, was Sie als Begräbnis bezeichnen. Die Geschichte von MEMBER wird nicht unbekannt bleiben." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Solange Schizo auf der Insel ist, kann ich nicht bleiben. Der Kerl ist labil genug, um eingesperrt zu werden." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Dieser Ort ist eine Goldmine! Schade, daß ich weg muß." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Nur damit das klar ist: ich bleibe nur aus humanitären Gründen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das ist mitleiderregend!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I can't get enough of a shot from here."</English></Key>
+  </Package>
+</Project>

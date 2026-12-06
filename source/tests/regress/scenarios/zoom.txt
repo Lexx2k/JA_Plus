@@ -1,0 +1,72 @@
+# save combat-1
+# windows
+# env JA_ZOOM_STATS=1
+# Loads the combat save and zooms the map out and in with the wheel: aims and fires zoomed
+# out, scrolls zoomed out (arrow keys, the left edge), changes the view mode zoomed out (Page Up,
+# Page Down), ends the turn zoomed out (the enemies move and shoot), goes on to the sector overview
+# with Insert at the furthest level and back, zooms in at the pointer and opens the options screen.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+26500 move 294 170
+27000 wheel 0 1
+28000 capture 2 0
+28500 move 300 176
+28800 rdown 300 176
+28950 rup 300 176
+29500 down 300 176
+29650 up 300 176
+32000 capture 3 0
+32500 wheel 0 1
+33500 capture 4 0
+34000 wheel 0 1
+35000 capture 5 0
+36000 key 39 0
+36500 key 40 0
+37500 capture 6 0
+38000 move 0 200
+39500 move 320 200
+40000 capture 7 0
+41000 key 33 0
+42500 capture 8 0
+43000 key 33 0
+44500 capture 9 0
+45000 key 34 0
+45500 key 34 0
+47000 capture 10 0
+48000 move 126 10
+48200 down 126 10
+48350 up 126 10
+53000 capture 11 0
+58000 capture 12 0
+63000 capture 13 0
+64000 wheel 0 1
+65100 wheel 0 1
+66200 wheel 0 1
+67300 wheel 0 1
+68400 wheel 0 1
+69500 wheel 0 1
+70600 wheel 0 1
+71700 capture 14 0
+72800 wheel 0 1
+73900 capture 20 0
+75000 key 45 0
+76500 capture 21 0
+78000 wheel 1 0
+79500 capture 15 0
+80000 move 200 150
+80500 wheel 1 0
+81500 capture 16 0
+82000 wheel 1 0
+83000 capture 17 0
+84000 move 426 10
+84200 down 426 10
+84350 up 426 10
+86000 capture 18 0
+87000 key 27 0
+88500 capture 19 0
+90000 close 0 0

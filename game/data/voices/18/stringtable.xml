@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"TAK KAK GRUNTY MO~ [PY*,  OCTAPAC |A@T BCE MO} PO@EM C BAM}, } P}COE[}HC K BAE~ KOMAH[E."</English></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Y GRUNTY @} @O}E BO|O{HOCT} B TO~ }PME. KAKA {AOCT TO OH @ Y@}T."</English></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"NYET!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"NYET!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"NYET!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"NYET!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"NYET, MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"NYET, RUBEN!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"NYET!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"NYET... MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"CÇAC}@O!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"TOHY!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"ÇOMO*}TE MHE!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"BRENDA {}BA." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"[OCB}[AH}... MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"NYET..." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>" HE B}{Y E}."</English></Key>
+  </Package>
+</Project>

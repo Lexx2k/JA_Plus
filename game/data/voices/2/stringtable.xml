@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Since my old friend Leon's a working for ya, I think I'll takes the assignment."</English><German>"Da mein alter Freund Leon für dich arbeitet, denke ich, ich sollte annehmen." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"After all dese years, it's hards to believe that my old friend, Leon, is finally gone!"</English><German>"Nach all den Jahren kann ich kaum glauben, daß mein alter Freund Leon nicht mehr da ist!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Sie brauchen mehr Erfahrung, Junge! Es gibt nicht Besseres als diese altmodischen Kämpfe, bei denen man die Sauerei, die man gemacht hat, selber wegmachen muß." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Der Tod kann schön sein... Solange er den Gegner trifft! Darum bleibe ich lieber hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Nein! Ich sehne mich nicht nach Konflikten, wenn ich nicht mal sicher bin, daß ich sie bis zum Ende austragen kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Ich kann nicht kommen. Denn das Einzige, was Sie haben ist Peeech!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich arbeite nur für Geld! Und ich habe den Eindruck, daß Sie in leichten Finanzschwierigkeiten sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Sie haben MEMBER gefeuert... Wir waren sehr lange befreundet, fast wie Brüder. Ich verdopple meinen Sold!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Nein, Sir! So wie Sie mit MEMBER umgegangen sind, sollten Sie erst einmal Respekt vor den Toten lernen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Nicht solange Ivan, dieser elende Kommunist, für Sie arbeitet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie erinnern sich nicht? Sie sind der einzige, der jemals Samuel R. Garver gefeuert hat - und Sie wissen es nicht mehr!?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Was denken Sie eigentlich, wer Sie sind?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Geben Sie mir eine Sekunde um zu packen - ich bin sofort da!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie schulden mir noch Geld! Verdreifachen Sie den Betrag und wir vergessen die Vergangenheit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich... kann nicht zurück! Ich habe die Geschichte mit MEMBER mit angesehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich kann das Geschehene nicht vergessen, obwohl mich das Geld schon reizt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Kinder, ich hab' einen dieser Baumdiebe gefunden! Direkt vor mir. Ein hübsches stehendes Ziel." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Ich hab' einen dieser Baumdiebe gefunden, Kinder! Er schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Kinder, hier geht es ausgesprochen dreckig zur Sache.... Da bekommt das Leben eine vollkommen neue Bedeutung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hab' vielleicht was gefunden, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Hab' den Eindruck, daß es hier 'ne Überraschung gibt. Vorsicht, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"'Nen paar Kugeln wären nicht übel, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Kinder, ich weiß, wie es geht. Ich hab' nur nicht mehr die Finger für sowas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wir sind ein Team, Kinder. Wir leben und sterben zusammen. Wenn wir gehen, gehen wir gemeinsam." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Wie Sie wollen... Ich soll den Kerl bearbeiten? Hab' ich kein Problem mit..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich hab' was abgekriegt, Kinder! Ich lieg' hier und sterbe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich sinke, Kinder! Ich sinke SCHNELL!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Schlechte Nachrichten, Kinder. Die junge Lady ist tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Kinder, ich sag's Euch. Santino ist total verrückt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich hab' hier wohl 'was verwechselt, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Halt' deine Finger bei dir!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich krieg's nicht ans Laufen, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Im unpassendsten Moment will die Flinte nicht mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir können nicht unsere Verletzten hierlassen, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Jack hat bestimmt Freude an dem Ding hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich würd' vorsichtig sein, Kinder... Ich hab' 'nen mieses Gefühl." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ich hab' schlechte Neuigkeiten, Kinder. Die Lady ist seit Tagen tot. Wir hatten keine Chance." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ich weiß nicht, ob das gut oder schlecht ist, aber ich hab den Kittel der jungen Lady gefunden, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Schätze, wir haben hier jetzt alles im Griff, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Da rührt sich gar nichts, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben sie! Sie lebt... Brenda Richards lebt, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wir sollten die junge Lady zu ihrem Vater bringen, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich nehm' sie. Bei mir ist sie sicher!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich hab' den Baum... Zeit zu verduften!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Werd' mich beeilen... Ehe ich hier eingetütet werde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir haben's, Kinder... Die Insel gehört jetzt Jack!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin zu müde, Kinder... Ich hab' mir 'ne Pause verdient!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Das sieht extrem wichtig aus... Wir sollten schnell zurück, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten uns über den Heimweg Gedanken machen. Wird bald dunkel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sohn... So etwas macht man nicht so einfach! Schulden... sind Schulden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Irgendetwas läuft hier schief. Und ich bringe meinen hübschen Kentucky Hintern hier raus, ehe Sie ihn mir abschießen lassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Sie scheinen die Sache nicht ernst zu nehmen. Wie sollen wir vernünftig arbeiten, wenn Sie ständig das Team ändern?! Ich kann nicht mehr hier bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ich muß einfach gehen, wenn ich mir diese Vorstellung so ansehe. Ich habe schließlich einen Ruf zu verlieren." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Samuel R. Garver braucht sich sowas nicht gefallen zu lassen! Vielleicht komme ich wieder, wenn so etwas nicht mehr passiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Sohn... Was Sie mit MEMBER angestellt haben, läßt mir nur eine... Alternative: Ich nehme den nächsten Vogel hier raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Hätte ich gewußt, daß Sie diesen elenden Ivan anheuern, hätte ich Sie aufgehalten. Hier ist kein Platz für uns beide. Der Kommie oder ich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Mein Glückstag... Ich gehe hier weg." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Scheint, als ob ich Sie mag... Machen wir einen neuen Anfang." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das kann nicht Ihr Ernst sein!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Can't hit him from here."</English></Key>
+  </Package>
+</Project>

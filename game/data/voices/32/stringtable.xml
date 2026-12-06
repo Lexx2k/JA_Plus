@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Hamous be new guy... I go with you. Maybe he need help!"</English><German>"Hamous ist neu bei Ihnen ... Ich dabei. Vielleicht braucht Hilfe!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Hamous be nice, simple man... He no last very long in dis business."</English><German>"Hamous sehr netter, einfacher Mann. Er nicht lange im Geschäft gewesen." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Nix gut! Stinkende Leichen! Ich nix gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Nein Danke! Ich besser Arbeit, Schirme vermieten an Strand!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Tag und Tag nix gut für Sie... Ich nix gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich nix arbeiten für Sie... Sie nix zahlen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER sagen Sie nix gut Job! Sie zahlen zwei Mal und ich gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Das wahr? MEMBER tot, und Sie werfen Leiche in Wasser? Sein Sünde, oder?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Der Smoke Kerl, kein Spaß! Ich nix mit ihm!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie mich anbetteln, auf Inseln gehen - nix gut aussehen für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Das okay! Ich Ärger machen für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ja! Ich wollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie nix gezahlt! Kosten dreifach Geld, arbeiten für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich nix gehen! In Wasser... Sie geworfen MEMBER! Ich wissen... Ich sehen... Ich erinnern!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich nehmen Geld! Nächstes Mal gleich zahlen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Mann träumt, ich denke... Loch reinmachen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Jemand auf mich schießt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Mann tot... Bald!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehen was." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich nicht mag Ort!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Schlecht! Mehr Kugeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Manchmal machen ich gutt! Manchmal nix gutt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ich muß zu Team, bevor geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Okay..... Ich töte eins von uns!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich sterben, Amigos! Kann nix gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Zu müde zu schwimmen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Sie getötet Mädchen! Hörte Schrei! Jetzt-Sie tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich kriege Santino!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich brauch Hilfe, Amigo!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Du einer von lustige Mann, ja?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das kein gut Zeug!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Mein Waffe kaputt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir Doktor holen für Kranke... Sonst nicht gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Für wichtig Ding, sieht nix gut aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das sehr gefährlich." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Arm Mädchen tot! Wir keine Chance. Sie lang tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Lady in viel Schwierigkeit." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir alle haben, ich denke." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Zu schwer." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Lady okay... Jetzt sicher!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wir müssen Lady bringen zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich gehe mit Lady. Sie dann okay." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich bringe Pflanze." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er verrückt... Er morden alle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir fertig... Metavira jetzt okay... Jack glücklich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich laufen zuviel. Pause!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Sehr wichtig! Das müssen Jack Richards sehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Vielleicht schießen auf Weg zurück! Gutes Sache - jetzt gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Das nicht nett... Warum nicht zahlen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Metavira voll Leichen! Leichen von Freund! Ich gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Viele neue Gesichter oft! Ich heimgehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Wenn Sie kein Pech, ich kommen wieder. Wir würfeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sie nix zahlen niemand! Ich nix bleiben! Sie zahlen, ich kommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich gesehen, was mit MEMBER! Sie geworfen Leiche in Fluß! Ich gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Smoke Peterson ein Tag hier... ein Tag zu viel! Er glauben, er komisch, ich glauben, er verrückt! Ich gehen, wenn er bleibt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich hören... Sie reden!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Too much in the way, amigo. I no shoot from here."</English></Key>
+  </Package>
+</Project>

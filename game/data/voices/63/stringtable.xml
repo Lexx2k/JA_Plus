@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Still! Sehe Bösen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Böser schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Böser muß sterben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehen was." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Böse Geister um uns!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich hilflos... Keine Kugeln." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich keine Hilfe." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ich muß Weg zeigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Böser Geister führen Euch, aber ich gehorchen.." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Mein Geist geht... Ich sterben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Großer Wassergeist rufen mich..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Geist von Miss Brenda hier. Sie nicht lang tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich habe Medizin für Mister Jack." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich brauchen Führer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Böse Geister in Euch..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Kaputt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Waffe nix schießt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir nix lassen schwache Geister hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Wir spät finden das..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich fühlen Gefahr..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Miss Brenda Geist fort. Weit fort... Seit vielen Monden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Miss Brenda in Gefahr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Die Bösen sind fort." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Box bleiben zu." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Makiwahan Frau beschützt. Miss Brenda okay." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Miss Brenda heimgehen. Mister Jack warten." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich! Mister Jack wollen das!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich Fallow nehmen. Große Macht..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Mister Lucas... Böse... Schnell gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Metavira nicht mehr böse..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Pause machen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Mister Jack froh sein, zu sehen das. Müssen zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Bald gehen... Schnell dunkel." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"No good shot here."</English></Key>
+  </Package>
+</Project>

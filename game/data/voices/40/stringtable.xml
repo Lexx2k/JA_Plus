@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Biff's with you? Cool! He said he'd show me the ropes. Okay, I'm in!"</English><German>"Biff ist bei dir? Cool! Er sagte, er würde mir die Seile zeigen. Okay, ich bin dabei!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Biff! Biff! Come in, Biff... He's dead? Who's going to show me the ropes? And who's going to play checkers with me?"</English><German>"Biff! Biff! Komm schon, Biff ... Er ist tot? Wer soll mir denn jetzt alles zeigen? Und wer spielt jetzt Mau-Mau mit mir?" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER erzählte mir, daß bei Ihnen die Leute grundlos fliegen. Da muß ich dann leider das Doppelte des üblichen Preises nehmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich kann nicht! Nicht, nach dem, was Sie mit MEMBER gemacht haben. Sie sollten die Toten heimbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie waren mein erster Auftraggeber und bin ich raus! Für immer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Bitte.... Geben Sie mir nur noch eine Chance! Es ist doch mein erster Einsatz! Ich kann es noch besser... Ich schwör's!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Tatsächlich? Sie wollen mich? Sicher, ich komme!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Ich weiß nicht wie ich es sagen soll, aber Sie schulden mir noch Geld. Wenn es denn recht ist, müssen Sie mir schon das Dreifache des Betrages zahlen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich kann nicht hier bleiben und ich komme auch nicht wieder! Nicht, nachdem ich gesehen habe, was mit MEMBER passiert ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Es war vielleicht mein erster Auftrag, aber etwas Respekt habe ich trotzdem verdient!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe einen Gegner gesichtet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Oh mein Gott! Er schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Dieser Kriegskram ist ganz schön übel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich habe was gefunden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Es ist vielleicht mein erster Einsatz, aber ich erkenne Gefahr, wenn sie da ist! Hier ist was faul!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich habe keine Munition!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich brauche noch etwas Übung." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Nur weil mir schlecht ist, braucht ihr mich nicht hierzulassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich hoffe, es ist okay, einen von uns zu erledigen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich liege hier in meinem eigenen Blut und sterbe! Ich sterbe bei meinem ersten Einsatz!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe... Bin erschöpft... Ich kann nicht länger schwimmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Ich bin sicher, daß ich sie schreien gehört habe! Sie haben sie eben erst umgebracht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Oh mein Gott!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Bin desorientiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Und das soll der offizielle Söldner-Handschlag sein?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich weiß nicht, was da nicht stimmt, aber es klappt nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Oh mein Gott! Meine Waffe feuert nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir müssen uns um die Verletzten kümmern." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Das nenne ich Glück! Beim meinem ersten Einsatz so etwas Wichtiges zu finden wird meiner Karriere helfen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Wir sollten jemanden holen, der sich mit Sprengstoff auskennt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Wie scheußlich! Davon stand nichts in den Anwerbungsunterlagen! Brenda Richards ist schon lange tot..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Jack Richards wird das sehen wollen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Alles scheint still!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich kann das nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben es geschafft! Wir haben Jacks Tochter gerettet! Sie scheint in guter Verfassung." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie ins Lager bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich melde mich freiwillig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Dafür riskiere ich mein Leben?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Ich muß hier schnell weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Es geschafft zu haben ist ein ziemlich gutes Gefühl!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Gott... bin ich durstig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir müssen das sofort zu Richards bringen. Laßt uns umkehren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Ich weiß nicht, wie wir zurückkommen. Es wird spät." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Das ist mein erster Einsatz! Tun Sie mir das nicht an!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich verpatze nicht gerne meinen ersten Einsatz, aber nachdem, was Sie mit MEMBER gemacht haben, kann ich nicht bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_7"><German>"Sie dürfen es keinem weitersagen! Ich will keine Schwierigkeiten! Es sieht aus wie folgt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_8"><German>"MEMBER redet ständig von Abzug... es sterben einfach zu viele." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_9"><German>"MEMBER mag nicht, wie Sie Ihre Leute behandeln." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_10"><German>"MEMBER geht vielleicht schon morgen. Es heißt, Sie hätten keine Chance, hier zu gewinnen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_11"><German>"MEMBER beklagt sich über die schlechte Bezahlung." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich kann nicht zu viel verlangen! Es ist ja erst mein erster Einsatz!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Also, ich weiß nicht..." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Let me move over a bit. I'll have a shot then."</English></Key>
+  </Package>
+</Project>

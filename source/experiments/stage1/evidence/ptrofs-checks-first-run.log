@@ -1,0 +1,84 @@
+chk-m64-menu: exit 0 after 23.83 s
+  Probe closed the game; 631642091 timer checks, 169 guest callbacks, last guest position 00000000
+chk-ptrofs-menu: exit 0 after 23.59 s
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 628945572 timer checks, 169 guest callbacks, last guest position 00000000
+chk-ptrofs-menu-gap2100: exit 0 after 23.59 s
+  ptrofs: guest window 00007FF59E170000-00007FF69E16FFFF, image 00007FF621570000-00007FF621BFA000 = guest 83400000-83A8A000, VGA 00007FF59E210000 = guest 000A0000, arena 00007FF621C00000 = guest 83A90000 (512 MB)
+  Probe closed the game; 610635996 timer checks, 169 guest callbacks, last guest position 00000000
+chk-ptrofs-menu-block4g: exit 0 after 23.55 s
+  ptrofs: blocked 4095 MB below 4 GB in 2 ranges (JA_PTROFS_BLOCK_LOW4G)
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 621048223 timer checks, 169 guest callbacks, last guest position 00000000
+  chk-ptrofs-menu/cap-1.bmp == chk-m64-menu/cap-1.bmp (byte-identical)
+  chk-ptrofs-menu-gap2100/cap-1.bmp == chk-m64-menu/cap-1.bmp (byte-identical)
+  chk-ptrofs-menu-block4g/cap-1.bmp == chk-m64-menu/cap-1.bmp (byte-identical)
+  chk-m64-menu/cap-1.bmp == fix-llasm-menu/cap-1.bmp (byte-identical)
+chk-m64-newgame: exit 0 after 40.34 s
+  Probe closed the game; 1202948427 timer checks, 240 guest callbacks, last guest position 00000000
+chk-ptrofs-newgame: exit 0 after 40.47 s
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 1197092737 timer checks, 240 guest callbacks, last guest position 00000000
+chk-ptrofs-newgame-gap2100: exit 101 after 0.06 s
+  ptrofs: could not reserve 00007FF59E170000-00007FF621570000 below the image: 487
+  ptrofs: could not reserve 00007FF59E170000-00007FF621570000 below the image: 487
+chk-ptrofs-newgame-block4g: exit 0 after 41.03 s
+  ptrofs: blocked 4095 MB below 4 GB in 2 ranges (JA_PTROFS_BLOCK_LOW4G)
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 1211864082 timer checks, 230 guest callbacks, last guest position 00000000
+  chk-ptrofs-newgame/cap-1.bmp == chk-m64-newgame/cap-1.bmp (byte-identical)
+  chk-ptrofs-newgame/cap-2.bmp == chk-m64-newgame/cap-2.bmp (byte-identical)
+  chk-ptrofs-newgame/cap-3.bmp == chk-m64-newgame/cap-3.bmp (byte-identical)
+node:fs:622
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'C:\c\Users\<user>\AppData\Local\Temp\claude\38419762afa30dce\1cd63f19-789c-4ab7-adb0-2eb2ca30813e\scratchpad\stage1\runs\chk-ptrofs-newgame-gap2100\cap-*.bmp'
+    at Object.openSync (node:fs:622:18)
+    at Object.readFileSync (node:fs:488:35)
+    at <scratch>\stage1\ptrofs\pixdiff.js:3:50
+    at Array.map (<anonymous>)
+    at Object.<anonymous> (<scratch>\stage1\ptrofs\pixdiff.js:3:38)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\c\\Users\\<user>\\AppData\\Local\\Temp\\claude\\38419762afa30dce\\1cd63f19-789c-4ab7-adb0-2eb2ca30813e\\scratchpad\\stage1\\runs\\chk-ptrofs-newgame-gap2100\\cap-*.bmp'
+}
+
+Node.js v24.19.0
+  chk-ptrofs-newgame-gap2100/cap-*.bmp != chk-m64-newgame/cap-*.bmp: 
+  chk-ptrofs-newgame-block4g/cap-1.bmp == chk-m64-newgame/cap-1.bmp (byte-identical)
+  chk-ptrofs-newgame-block4g/cap-2.bmp == chk-m64-newgame/cap-2.bmp (byte-identical)
+  chk-ptrofs-newgame-block4g/cap-3.bmp == chk-m64-newgame/cap-3.bmp (byte-identical)
+  chk-m64-newgame/cap-1.bmp == fix-llasm-newgame/cap-1.bmp (byte-identical)
+  chk-m64-newgame/cap-2.bmp == fix-llasm-newgame/cap-2.bmp (byte-identical)
+  chk-m64-newgame/cap-3.bmp == fix-llasm-newgame/cap-3.bmp (byte-identical)
+chk-m64-tactical: exit 0 after 33.75 s
+  Probe closed the game; 866852465 timer checks, 2023 guest callbacks, last guest position 00000000
+chk-ptrofs-tactical: exit 0 after 33.45 s
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 870364213 timer checks, 2022 guest callbacks, last guest position 00000000
+chk-ptrofs-tactical-gap2100: exit 0 after 33.41 s
+  ptrofs: guest window 00007FF59E170000-00007FF69E16FFFF, image 00007FF621570000-00007FF621BFA000 = guest 83400000-83A8A000, VGA 00007FF59E210000 = guest 000A0000, arena 00007FF621C00000 = guest 83A90000 (512 MB)
+  Probe closed the game; 844851979 timer checks, 2022 guest callbacks, last guest position 00000000
+chk-ptrofs-tactical-block4g: exit 0 after 33.45 s
+  ptrofs: blocked 4095 MB below 4 GB in 2 ranges (JA_PTROFS_BLOCK_LOW4G)
+  ptrofs: guest window 00007FF620570000-00007FF72056FFFF, image 00007FF621570000-00007FF621BFA000 = guest 01000000-0168A000, VGA 00007FF620610000 = guest 000A0000, arena 00007FF621C00000 = guest 01690000 (512 MB)
+  Probe closed the game; 861555741 timer checks, 2023 guest callbacks, last guest position 00000000
+  chk-ptrofs-tactical/cap-1.bmp == chk-m64-tactical/cap-1.bmp (byte-identical)
+  chk-ptrofs-tactical/cap-2.bmp == chk-m64-tactical/cap-2.bmp (byte-identical)
+  chk-ptrofs-tactical/cap-3.bmp == chk-m64-tactical/cap-3.bmp (byte-identical)
+  chk-ptrofs-tactical-gap2100/cap-1.bmp == chk-m64-tactical/cap-1.bmp (byte-identical)
+  chk-ptrofs-tactical-gap2100/cap-2.bmp == chk-m64-tactical/cap-2.bmp (byte-identical)
+  chk-ptrofs-tactical-gap2100/cap-3.bmp == chk-m64-tactical/cap-3.bmp (byte-identical)
+  chk-ptrofs-tactical-block4g/cap-1.bmp == chk-m64-tactical/cap-1.bmp (byte-identical)
+  chk-ptrofs-tactical-block4g/cap-2.bmp == chk-m64-tactical/cap-2.bmp (byte-identical)
+  chk-ptrofs-tactical-block4g/cap-3.bmp == chk-m64-tactical/cap-3.bmp (byte-identical)
+  chk-m64-tactical/cap-1.bmp == fix-llasm-tactical/cap-1.bmp (byte-identical)
+  chk-m64-tactical/cap-2.bmp == fix-llasm-tactical/cap-2.bmp (byte-identical)
+  chk-m64-tactical/cap-3.bmp == fix-llasm-tactical/cap-3.bmp (byte-identical)

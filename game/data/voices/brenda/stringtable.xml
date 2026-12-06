@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_BRE_0"><German>"Ich will mich ja nicht einmischen, aber mein neues Labor ist in Sektor 28. Ich bin meinen Forschungen schon zu lang fern geblieben. </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_1"><German>Wenn Sie den Zugang dazu wieder sichern könnten, wüßte ich das sehr zu schätzen." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_2"><German>"Gott sei Dank, endlich sind Sie hier! Ich weiß nicht, wie lange ich noch durchgehalten hätte! Wir sollten verschwinden, ehe sie wiederkommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_3"><German>"Mein Vater ist vor Sorge bestimmt schon ganz krank. Ich muß sofort ins Lager. Bitte beschützen Sie mich." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_4"><German>"Einige der Fallow-Bäume sind mit einem tödlichen Virus infiziert. Wenn wir die Infektion nicht aufhalten, werden vielleicht alle Bäume zerstört. </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_5"><German>Wir haben dieses Virus schon einmal gesehen. Wir haben ein Gegengift aus den Wurzeln der Pomillia-Blume hergestellt. Hoffentlich hat Lucas nicht schon die Reste gefunden." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_6"><German>"Lucas hat meine Aufzeichnungen ergänzt. Er hat aufgrund meiner Arbeit eine Möglichkeit entwickelt, den Fallow-Baum zu reproduzieren. </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_7"><German>Seinen Notizen zufolge hat er einen Fallow-Schößling entdeckt. Wenn wir den finden würden, wären wir viel weiter!" </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_10"><German>"Unsere schlimmsten Befürchtungen wurden bestätigt. Lucas vergiftet unseren Wasservorrat. Mein Vater bittet Sie, daß Sie unsere Quelle sichern." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_11"><German>"Meine Arbeit hat zwischen dem Feuer und Lucas einige Rückschläge erlitten. Wenn ich Zugang zu meinem Labor hätte, könnte ich sofort wieder an die Arbeit gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_12"><German>"Gott sei Dank, endlich sind Sie hier! Ich weiß nicht, wie lange ich noch durchgehalten hätte! Wir sollten verschwinden, ehe sie wiederkommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_13"><German>"In der Zwischenzeit werde ich versuchen, das Gegengift aus den mitgebrachten Pomillablumen herzustellen." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_14"><German>"Ich werde versuchen, ein Gegengift aus den Pomilliablumen herzustellen, die Sie heute mitgebracht haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_15"><German>"In der Zwischenzeit werde ich versuchen, das Gegengift aus den mitgebrachten Pomillablumen herzustellen. Aber ohne meine Aufzeichnungen kann das sehr lange dauern." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_16"><German>"Ich werde versuchen, ein Gegengift aus den Pomilliablumen herzustellen, die Sie heute mitgebracht haben. Aber ohne meine Aufzeichnungen kann das sehr lange dauern." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_17"><German>"Gute Neuigkeiten! Die Fallow-Bäume sind nicht mehr in Gefahr! Das Gegengift scheint gewirkt zu haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_18"><German>"Ich glaube, ich habe das Gegengift. Ich weiß aber nicht, ob es wirkt. Erst wenn die Einheimischen es heute abend einsetzen, können wir sicher sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_19"><German>"Die Aufzeichnungen sind das Ergebnis jahrelanger Arbeit. Lucas muß sie gestohlen haben, ehe er mein Labor niederbrannte. Hoffentlich ist es noch vollständig." </German></Key>
+    <Key ID="STR_JAP_VOICE_BRE_20"><German>"Ich bin sicher, daß es meine Aufzeichnungen waren. Lucas hat sie geholt, ehe er mein Labor niederbrannte. Er scheint das seit langer Zeit geplant zu haben." </German></Key>
+  </Package>
+</Project>

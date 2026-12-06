@@ -1,0 +1,13 @@
+--- third_party/SR/SR/SR_main.c
++++ sr-src-list/SR_main.c
+@@ -245,8 +245,8 @@
+ {
+ 	num_sections = 0;
+ 	SR_CodeBase = NULL;
+-	list_invalid_code_fixups = 0;
+-	invalid_code_fixups_name = NULL;
++	list_invalid_code_fixups = 1;
++	invalid_code_fixups_name = "invalid_code_fixups.txt";
+ 	list_data_to_code_fixups = 0;
+ 	data_to_code_fixups_name = NULL;
+ 

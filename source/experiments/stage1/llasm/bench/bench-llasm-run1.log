@@ -1,0 +1,8 @@
+== nocheck
+llasm sprintf: 3000000 calls in 1207.1 ms = 402.4 ns per call (0 timer checks), result "123456 hello beef    42|z"
+llasm remap_rect: 4000 x 64000 pixels in 379.8 ms = 1.48 ns per pixel (0 timer checks), checksum 8160000
+exit 0
+== check
+llasm sprintf: 3000000 calls in 1467.6 ms = 489.2 ns per call (453000000 timer checks), result "123456 hello beef    42|z"
+llasm remap_rect: 4000 x 64000 pixels in 402.2 ms = 1.57 ns per pixel (255996000 timer checks), checksum 8160000
+exit 0

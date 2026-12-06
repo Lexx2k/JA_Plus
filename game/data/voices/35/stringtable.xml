@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Normally, I would say no, however I would love to see Vicki... I wonder just how far she has advanced on her dad's car."</English><German>"Spontan würde ich nein sagen. Doch es wäre großartig, Vicki einmal wiederzusehen. Ich frage mich, wie weit sie mit dem Auto Ihres Vaters ist." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Victoria Waters has died? It is indeed a sad day for all who had made her acquaintance."</English><German>"Victoria Waters ist tot? Das ist wirklich ein Trauertag für jeden, der je ihre Bekanntschaft gemacht hat." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich kann Ihnen nicht helfen! Es sterben einfach zu viele Leute ohne Grund!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Die meisten Söldner, die Sie anheuern, werden von Ihnen gefeuert! Warum sollte ich bei Ihnen einsteigen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER sprach von Ihrer Vorliebe für Entlassungen. Sie sollten Ihr Angebot durch Verdoppelung des Solds attraktiver machen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Vielleicht bringt Sie meine Absage dazu, darüber nachzudenken, wie Sie MEMBER behandelt haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich habe nicht die Absicht, für Sie auf Metavira oder irgendwo anders zu arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich übertreibe wohl nicht, wenn ich sage, daß dies auf Gegenseitigkeit beruht! </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich verspreche Ihnen, Sie werden es nicht bereuen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Ich verlange das Dreifache von dem, was Sie mir schulden, ehe ich auch nur darüber nachdenke! Sie hätten eben gleich bezahlen sollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Vielleicht haben wir uns bei der Geschichte mit MEMBER falsch verstanden. Als ich sagte, ich komme nicht wieder, meinte ich... ICH KOMME NIE WIEDER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Wie ich sagte, Sie hätten sofort bezahlen sollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Gegner in Sicht! Er scheint mich nicht zu bemerken." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Scheinbar bin ich entdeckt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich bin in einen Kampf verstrickt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehe hier etwas Interessantes." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Hier ist Vorsicht geboten. Rückendeckung wäre auch nicht schlecht..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Metavira ohne Munition ist nicht gerade das Paradies!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich war sicherlich der Richtige. Ich weiß nicht, was hier daneben gegangen ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wolltet ihr etwa ohne mich gehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Sehr unethisch, aber ich tue es!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Kann meine Beine nicht fühlen... Werde bewußtlos..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe... Ich ertrinke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Oh... Wie schrecklich... Ich habe sie eben noch schreien gehört. Und nun ist sie tot! Wie schrecklich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ein schrecklicher Verlust!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich bitte um etwas Hilfe..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Wie lange habe ich darauf schon gewartet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das muß erstmal repariert werden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich muß meine Waffe besser pflegen! Sie klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Was wird aus den Verletzten? Wir können nicht gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Mit etwas Ausrüstung, könnte ich so etwas auch bauen! So etwas kann einen einen Arm oder ein Bein kosten." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Alles sehr suspekt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Wir haben Brenda gefunden. Aber sie ist leider tot. Die Hitze und die lange Zeit haben ihrer Schönheit sehr zugesetzt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Die Frage ist doch, ob sie uns ein Zeichen geben wollte oder ob das als Ablenkung gedacht ist?!?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich freue mich, mitteilen zu dürfen, daß der Sektor gesichert ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich krieg's nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Gute Nachrichten! Wir haben Brenda Richards! Sie lebt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand von uns wird Miss Richards ins Lager bringen müssen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Bei mir ist sie definitiv sicher." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Die Sprößling ist wahrscheinlich das wichtigste Stück Pflanze auf dem ganzen Planeten..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Sollte mich beeilen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ich war noch nie so stolz auf eine erledigte Arbeit." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin erschöpft." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir müssen damit sofort umkehren. Wir sollten es keinerlei Gefahr aussetzen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es ist schon spät. Vielleicht ist es angebracht, über den Rückweg nachzudenken." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Wenn Sie sparen wollten, warum haben Sie nicht einen mit Spitzengehalt betrogen? Ich habe so etwas nicht verdient!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Es scheint, daß schlechtes Management zum Ende zu vieler Söldner geführt hat. Ich reiche meinen Abschied ein." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich gehe! Persönliche Beziehungen scheinen nicht Ihre Stärke zu sein. Wenn Sie sich ändern, komme ich vielleicht wieder." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Vielleicht zwingt mein Abschied Sie dazu, mal über MEMBER nachzudenken. Nur damit Sie es wissen... Ich komme nicht wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich muß nach Hause..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Das ist eine Ausnahme! Normalerweise ist Geld kein Ersatz für gute Entscheidung." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Einige Änderungen im Ihrem Verhalten könnten Sie vor einer Bestechung bewahren." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I can't see enough of him to shoot."</English></Key>
+  </Package>
+</Project>

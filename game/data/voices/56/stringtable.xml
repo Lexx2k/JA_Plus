@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Aye... I still say some idiot put you in charge. But my old chess buddy Wally signed on, and I'm not letting him go alone. I'll come."</English><German>"Aye... ich sage immer noch, dass ein Idiot dich das Sagen hat, aber mein alter Schachkumpel Wally hat unterschrieben, und ich lasse ihn nicht alleine gehen."</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Aye... Poor Wally probably never saw what hit him."</English><German>"Der arme Wally hat wahrscheinlich nicht mal gesehen, was ihn getroffen hat." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER sagt, daß Sie ein Diktator, ein kleiner Tyrann sind, der Leute nach Gutdünken feuert! Da kostet Sie das Ganze schon das Doppelte! Und ich bleibe so vorsichtig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Die Geschichten über MEMBER kann ich kaum glauben. Ich muß Ihr Angebot ablehnen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich war da. Es war Sommer, die Aussicht wunderschön, die Luft mild - und dann hat irgendein Idiot Sie zum Anführer gemacht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Sagen Sie mir nur eins... welcher Idiot hat Sie ans Ruder gebracht?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Es tut gut, die Jungs wiederzusehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie haben mich reingelegt! Sie wollen mich wieder? Zahlen Sie das Dreifache!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich habe es bereits erwähnt... direkt nachdem Sie diese scheußliche Sache mit MEMBER gemacht haben. Lassen Sie mich in Ruhe. Nochmal zum Mitschreiben: HAUEN SIE AB!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"So! Das wird Ihnen eine Lehre sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe einen gefunden! Ich sollte ihn heimschicken, ehe er merkt, daß ich hier bin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Irgendein Primat feuert auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Hier will einer sterben! Den Wunsch kann ich ihm erfüllen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier ist etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Augen auf! Irgendwas macht mich hier nervös." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche Nachschub!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich sage, was Sie hören wollen. Aber heulen Sie mir hierüber nicht die Ohren voll!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ich sollte mich dem Team anschließen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"So was wird mich zur Legende machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich habe keine Schmerzen... Seltsam... Schickt lieber schnell einen Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe!!! Zu müde... um das Ufer zu err..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wenn wir nur eine Minute früher gekommen wären. Vielleicht würde sie noch leben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich will ein Stück von ihm!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich bin... verwirrt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"NEIN! Kein GÜRTEL! Ein französischer Rückenhalter!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Dieses Zeug ist in diesem Zustand unbrauchbar!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich hab eine Kugel in der Kammer stecken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir müssen die Verwundeten versorgen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Der Fund von diesem Ding sollte etwas Aufsehen erregen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Sprengfalle! Definitiv eine Sprengfalle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ich bin kein Arzt, aber Brenda Richards ist schon sehr lange tot. Wir hatten nie eine Chance." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Vermutlich ihr Kittel... Vermutlich ist sie in Schwierigkeiten." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Dieser Sektor gehört uns!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Absolut zu!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ich habe die junge Lady. Brenda Richards ist in Sicherheit." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie zurückbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Jack würde mich erwarten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Dieser Baum ist wichtiger als irgendein Leben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Santino ist ausgeflippt! Er wird alles zerstören!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ein schönes Stück Arbeit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Die Hitze bringt mich um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir dürfen mit dem Ding nichts riskieren. Wir sollten unmittelbar zum Lager zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Der Tag ist vorbei und wir brauchen einen Weg zurück zum Lager. Wir sollten uns in Marsch setzen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Weinen Sie nicht um mich! Ich bin froh dieser Supermarkt-Operation den Rücken kehren zu können!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Hätte ich es nicht selbst gesehen, ich würde nicht glauben, was Sie mit MEMBER gemacht haben! Das war einfach ekelhaft! Ich gehe - und fragen Sie nie wieder nach mir!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_7"><German>"So.... Sie wollen wissen, was die Leute sagen, wenn Sie nicht da sind? Nun..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_8"><German>"MEMBER sagte etwas über die Verluste unter Ihrem Kommando." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_9"><German>"MEMBER sagt, daß Sie uns schlecht behandeln und keine Loyalität kennen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_10"><German>"MEMBER will morgen gehen, wenn Sie wieder versagen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_11"><German>"MEMBER erzählt allen, daß Sie nicht zahlen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Sie scheinen mich wirklich zu brauchen. Also tue ich Ihnen den Gefallen und bleibe hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Soll das ein Angebot sein?" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I wouldn't take that shot from this position."</English></Key>
+  </Package>
+</Project>

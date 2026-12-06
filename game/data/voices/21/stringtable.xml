@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"You've got that young babe, Cynthia Guzzman, on your team, right? It doesn't matter how things are going, sonny, I'm on the way!"</English><German>"Du hast diese Kleine, Cynthia Guzzman, in deinem Team, stimmt's? Egal, was mich erwartet, ich bin auf dem Weg!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"They killed Fox! Nobody ever filled a uniform like she did, and nobody ever will!"</English><German>"Sie haben Fox getötet! Niemand hat jemals eine Uniform so ausgefüllt wie sie, und das wird auch niemand mehr!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ich bin erfahren genug - und darum muß ich auch nicht jedem Job nachlaufen. Sie sind noch nicht lange dabei... Ich behalte Sie im Auge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich bin nicht interessiert! Ich war in der Normandie! Wir haben nicht halb soviele verloren wie Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Loyalität ist eine wichtige Sache, Sohn... vor allem für die Alten. Ich werde über Ihr Angebot nachdenken, wenn Sie ein Team zusammen haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Sohn... Haben Sie auch nur eins der wichtigen Bücher gelesen? Wenn ja, dann würden Sie vielleicht mal nachdenken und nicht soviel Unsinn machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich will nicht erzählen, was mit Lee passierte, als er mich bei Gettysburg versuchte reinzulegen... Also lehne ich am Besten ab." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER sprach bei unserem letzten Treffen über Sie. Ich muß meinen Sold verdoppeln." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Nach der Sache mit MEMBER sollte ich nicht mal mit Ihnen reden! Bis dann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Seit Patton vergaß, wo er seine Panzer geparkt hatte, habe ich nicht mehr so viel Vergeßlichkeit bei einem Anführer gesehen! Ich war schon auf Metavira!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Sind Sie wirklich so naiv, Sonnyboy?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Bereit, wenn Sie es sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie haben mich reingelegt! Meine Vergeßlichkeit kostet Sie das Dreifache!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Wenn Sie geglaubt haben, ich würde die Geschichte mit MEMBER vergessen, haben Sie sich vertan!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich nehme das Geld, aber die Erinnerung bleibt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich weiß nicht, ob er schläft, Kinder, aber ich würde ihn auf die Bretter schicken." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Kinder, ich hab hier einen, der schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich bin bis zum Hals in Kampf, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Kinder, hier drüben ist irgendwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich bin schon lange im Geschäft, Kinder. Irgendwas stinkt hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Kinder, ich hab' keinen Schuß mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Kinder, das ist nicht mein Ding. Und um ehrlich zu sein, selbst wenn, meine Hände entwickeln in letzter Zeit ein Eigenleben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Der alte Mann würde gern zum Rest der Truppe aufschließen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Kinder, Ich lehne es nicht ab, aber ich muß sagen, daß ich in all den Jahren im Geschäft nie etwas in dieser Art tun mußte!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Kinder, ich blute echt gut! Das könnte das Ende einer langen und illustren Karriere sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Kinder, es gab Zeiten, da habe ich die doppelte Strecke hingelegt... Aber jetzt bin ich müde... Ich schaffe es nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Schlechte Nachrichten... Brenda Richards ist tot, Kinder. Sie müssen gewußt haben, daß wir kommen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Wir haben jetzt eine Rechnung offen, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Tut mir leid, wenn ich störe, aber ich weiß beim besten Willen nicht mehr, wo ich hin soll!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Das ist Plastik..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich kann damit nichts anfangen, es arbeitet nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich brauche Feuerschutz! Meine Flinte hat 'nen Hänger!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir gehen nirgendwo hin, solange es hier noch Verwundete gibt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Alle suchen nach diesem Mikro-Ding. Schätze, der alte Mann mußte kommen und es finden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich denke, es wird hochgehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Wir hatten keine Chance. Brenda Richards ist seit Tagen tot, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Wenn das ihr Kittel ist, hat sie sicher ein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Alles klar, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich bin zu alt für sowas!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Gott sei Dank... Brenda lebt, Kinder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Irgendwer muß sie in Sicherheit bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich mache es! Ich bin der Älteste des Teams!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Wir müssen das Ding hier wegbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Die haben hier Sprengstoff gestapelt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ich hätte meine Karriere nicht besser beenden können!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich brauche eine Bahre! Meine Beine sind weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Jack wird das sehen wollen! Wir kehren besser um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es wird dunkel, Kinder. Wir brauchen einen Weg zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Unfaßbar! Ich werde ausgenommen! Kurz vor der Rente - und Sie haben die Hände in meinen Taschen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Im ersten, dem echten Krieg, hatten wir eine gute Lösung für Kommandeure, die für zuviele Tote verantwortlich waren... Leider kann ich Sie nur verlassen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich bin raus, Sohn! Diese Operation ist Kinderkram. Wenn Sie wissen, wen Sie im Team haben wollen, dann schreien Sie einfach!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Sie brauchen nicht mich, Sie brauchen einen Glücksbringer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sohn, wir sind hier nicht an der Börse. Sie müssen zahlen, wenn die Rechnungen fällig sind. Wenn Sie das verstanden haben, sagen Sie Bescheid." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich bleibe nicht bei jemandem, der solche Sachen wie bei MEMBER macht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Leider habe ich einen Arzttermin, Sohn. Vielleicht sehen wir uns wieder." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ein doppelter Tageslohn - für einen Tag - wird meiner Rente definitiv weiterhelfen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das nicht gut genug, Sohn." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I've been doing this long enough to pass on that shot."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="MickySubtitles">
+    <!-- first meeting (one at random) -->
+    <Key ID="STR_JAP_VOICE_MICKY_0"><English>"Micky O'Brien's the name. I be passin' through. Carry the very best in the necessities of death. Aye, our lot be a tragic but profitable one!" </English><German>"Micky O'Brien ist mein Name. Ich bin gerade auf der Durchreise. Hab immer das Feinste an Sterbebedarf dabei. Aye, unser Los ist tragisch, aber profitabel!" </German></Key>
+    <!-- first meeting (one at random) -->
+    <Key ID="STR_JAP_VOICE_MICKY_1"><English>"Micky O'Brien. There be no E in the Micky. There be no M-O-U-S-E either! When ya be findin' yourself short of the necessities, ya be findin' me to be a friend indeed!" </English><German>"Micky O'Brien. Ohne 'E' in Micky. Und auch ohne M-O-U-S-E! Wenn du was in dieser Hinsicht brauchst, findest du in mir immer einen echten Freund!" </German></Key>
+    <!-- first meeting (one at random) -->
+    <Key ID="STR_JAP_VOICE_MICKY_2"><English>"Aye! All this travel be wearin' me thin! But it be fate when ya be offerin' fine arms at a discount in a world filled with too much distance between wars. You can call me Micky." </English><German>"Diese Reiserei hält mich dünn! Wäre fatal für jemanden, der feinste Waffen im Sonderangebot hat, wenn zuviel Zeit zwischen den Kriegen verginge. Kannst mich Micky nennen." </German></Key>
+    <!-- first meeting (one at random) -->
+    <Key ID="STR_JAP_VOICE_MICKY_3"><English>"Aye! Ya found me! Me glowin' recommendations always leave a clear trail. Micky O'Brien. I be the man to get ya out of a pinch. Save ya more than a dollar, or two. Don't ya know?" </English><German>"Aye! Du hast mich gefunden! Ich bin dir wohl weiterempfohlen worden. Micky O'Brien. Ich bin der Mann, der dir aus der Klemme hilft. Sparst bei mir mehr als nur ein, zwei Dollar. Verstanden?" </German></Key>
+    <!-- first meeting (one at random) -->
+    <Key ID="STR_JAP_VOICE_MICKY_4"><English>"Micky O'Brien. One-stop shoppin' for mercenaries and the like. I buy high, sell low, and still manage to make a wee buck! I do it by not payin' me taxes, and I pass the savings on to you." </English><German>"Micky O'Brien. Anlauf- punkt für Söldner und die, die es werden wollen. Kaufe hoch, verkaufe niedrig, und mach trotzdem 'nen Gewinn! Zahl keine Steuern, und du hast den Vorteil." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_5"><English>"Aye! Ya be back! If I recall correctly, ya failed to purchase the last time. Perhaps, ya were unaware of me ironclad guarantee. Applies to all firearms, don't ya know?" </English><German>"Da bist du wieder! Wenn ich mich recht erinnere, hast du letztes Mal nichts genommen. Vielleicht in Unkenntnis meiner Garantie. Gilt für alle Feuerwaffen, wußtest du das?" </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_6"><English>"I met you before, haven't I? Don't believe ya decided to purchase. Can't say I envy someone of your stature. Aye! All those important decisions to make." </English><German>"Ich hab dich mal gesehen, richtig? Glaub nicht, daß du was erstanden hast. Kann nicht sagen, daß ich jemand von deinem Kaliber beneide. Immer diese Entscheidungen." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_7"><English>"I knew, ya be back! I gave ya me first-time buyer special discount. Aye! I usually save great deals like that for me annual holiday clearance." </English><German>"Ich wußte, du kommst wieder! Ich hab dir meinen Erstkauf-Sonderrabatt gegeben. Aye! Große Geschäfte wie dieses bewahre ich mir sonst immer für meinen jähr- lichen Ausverkauf auf." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_8"><English>"Aye! The look of a satisfied customer. It warms me heart! Makes me proud to be servin' the public. But I can't be givin' her away all the time, ya know." </English><German>"Aye! Der Blick eines zufriedenen Kunden. Das wärmt mein Herz! Macht mich stolz, dem Volk zu dienen. Aber ich kann nicht immer alles für lau geben, weißt du." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_9"><English>"You's be back! In search of me top-of-the-line stock, no doubt. Aye! I make the weest of margins despite some nasty legal bills. Ya see any lawyers, put a bullet in 'em, would ya!" </English><German>"Du bist zurück! Wegen meines Top-Angebots, kein Zweifel. Ich mach ein paar unbedeutende Gewinne, indem ich lästige Gesetze ignoriere. Wenn du 'nen Anwalt siehst, gib ihm die Kugel!" </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_10"><English>"You gotta be makin' this quick. I be in a bit of rush. Have to be in the Middle East before sundown. They be important clients. Been the backbone of me business for years." </English><German>"Bitte beeil dich. Ich hab 'nen Termin. Muß vor Sonnenuntergang im Mittleren Osten sein. Sind wichtige Klienten. Sind seit Jahren das Rückgrat des Geschäfts." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_11"><English>"I thought, perhaps, I might have seen you sooner. Or perhaps, it was simply wishful thinkin' then. Anyhow, it gives me pleasure to be seein' ya at all." </English><German>"Ich hab gedacht, daß ich dich vielleicht eher wiederseh. Vielleicht war das auch nur Wunschdenken. Wie auch immer, ich freue mich, dich zu sehen." </German></Key>
+    <!-- greeting on a later visit: met fewer than 3 times; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_12"><English>"It be with our good fortune that we meet again. I been keepin' me eyes open for somethin' real special for ya!" </English><German>"Es ist eine gute Fügung, daß wir uns wiedertreffen. Ich hab meine Augen nach was wirklich Besonderem für dich offengehalten!" </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_13"><English>"Aye! Me looker friend. You know ya have to spend money to make money. It be a proven truth. Anyhow, ya won't be wantin' to walk away with your hands empty this time." </English><German>"Aye! Mein suchender Freund. Du weißt, du mußt Geld anlegen, um Geld zu verdienen. Hat sich stets bewahrheitet. Wie auch immer, du wirst diesmal nicht mit leeren Händen fortgehen mögen." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_14"><English>"Aye! Ya been a tough sell in the past. Keep it between you and I, and I be waivin' me delivery charges for ya. Put me in the poor house to do it, but it might give ya the convincin' ya need." </English><German>"Aye! Du warst ein harter Kunde. Wenn du's für dich behältst, vergeß ich meine Frachtkosten für dich. Wird mich ins Armenhaus bringen, aber vielleicht überzeugt dich das." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_15"><English>"Aye! The penny-pincher! Ya given me poor accountant a death wish! I sense a dire need for a quick nip of the drink before we go any further." </English><German>"Aye! Der Pfennigfuchser! Du treibst mich noch in den Ruin! Ich fühle, daß ich dringend einen kleinen Schluck brauche, bevor wir weitermachen." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_16"><English>"Aye! Ya be lookin' to nickel and dime, I bet! I be holdin' the line with you this time! Or I be back on the front line before ya know it." </English><German>"Aye! Ich wette, du drehst wieder jeden Pfennig dreimal um! Diesmal halt ich aber mit! Oder ich bin schneller weg, als du gucken kannst." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_17"><English>"How goes by ya? Here's hopin' the Gods of gore be findin' themselves on your side." </English><German>"Wie geht es dir? Ich hoffe, du hast die Götter des geronnenen Blutes auf deine Seite gebracht." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_18"><English>"Aye! We find ourselves with opportunity again! The right tools for the job be half the battle, ya know? I only be tellin' ya, because I care." </English><German>"Aye! Und wieder haben wir günstige Angebote! Das richtige Werkzeug für einen Job ist das halbe Gefecht, nicht wahr? Ich sag dir das nur, weil ich mir Sorgen mache." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_19"><English>"Aye! Me day's a wee brighter already! I always be lookin' forward to runnin' into ya and doing a wee bit of business." </English><German>"Aye! Ein Sonnenstrahl erhellt meinen Tag! Ich hatte so gehofft, dir wieder über den Weg zu laufen und ein kleines Geschäftchen zu machen." </German></Key>
+    <!-- greeting on a later visit: met fewer than 8 times; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_20"><English>"Aye! I managed to slip ya into me busy schedule. Customers like you be hard to come by. I be grateful!" </English><German>"Aye! Ich hab dich noch so grad in meinen vollen Terminplan bekommen. Kunden wie du sind so schwer zu fassen. Ich bin richtig dankbar!" </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_21"><English>"I keep seein' ya, but ya never buy! Ya wouldn't be checkin' me pricin' for me competition, now would ya? Ya should buy this time, and put me mind at ease." </English><German>"Ich seh dich so oft, aber du kaufst gar nichts! Du brauchst mich doch wohl nicht nur für Preisver- gleiche mit der Konkur- renz, oder? Solltest diesmal was nehmen, nur um mich zu beruhigen." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; never bought -->
+    <Key ID="STR_JAP_VOICE_MICKY_22"><English>"Aye! Let me guess... You just be lookin'. Ya shop like me mum! Checkin' the display window. Dreamin' of the day ya can actually part with the cash." </English><German>"Laß mich raten. Willst dich nur umschauen. Kaufst ein wie meine Mutti! Prüft alle Schaufenster-Auslagen. Ich träume von dem Tag, an dem wir ins Geschäft kommen." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_23"><English>"Aye! You again! You be nothin' but a bullet vulture. Lurkin' around waitin' to pounce on a deal. Pickin' through the leftovers of the serious-minded buyers!" </English><German>"Aye! Du schon wieder! Du bist wie ein Geschoß- geier. Hängst herum und liegst auf der Lauer, um dich dann auf ein Angebot zu stürzen. Wühlst in den Resten der seriösen Käufer!" </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; got bargains -->
+    <Key ID="STR_JAP_VOICE_MICKY_24"><English>"How did I know you be showin' up? Must be a bloody wizard! When I see you, I always be losin' me shirt. I be hittin' the drink a wee bit harder since makin' your acquaintance." </English><German>"Woher wußte ich, daß du hereinschaust? Muß magische Kräfte haben! Bringst mich noch um mein letztes Hemd. Seit ich deine Bekanntschaft gemacht habe, greif ich öfter zu einem Drink." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_25"><English>"Hello again. Always a pleasure to be servicin' your needs. No dickerin'! You be the type who knows value! There be no need to spend our lives negotiatin' then." </English><German>"Hallo. Es ist immer eine Freude, dir zu Diensten zu sein. Kein Gefeilsche! Du bist der Typ, der wahre Werte erkennt! Es gibt doch keinen Grund, sein ganzes Leben zu verhandeln." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; fair deals -->
+    <Key ID="STR_JAP_VOICE_MICKY_26"><English>"Good day! I made a special trip in to see ya! Caught the red-eye last night. Perhaps, it shows? Well... Let's be down to the necessities then." </English><German>"Guten Tag! Ich hab diesen Trip nur wegen dir gemacht! Hab letzte Nacht ein bißchen tief ins Glas geschaut. Sieht man's noch? Nun ... Laß uns zum Thema kommen." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_27"><English>"Aye! Me favorite customer! Took a shinin' to ya the first time we had the pleasure of meetin'. You been takin' me on the pricin', but I don't mind losin' a dollar or two with you." </English><German>"Mein liebster Kunde! Mochte dich vom Augen- blick an, als wir das erste Mal das Vergnügen hat- ten. Drückst die Preise, doch bei dir macht's mir nichts aus, ein, zwei Dollar zu verlieren." </German></Key>
+    <!-- greeting on a later visit: met 8 times or more; overpaid -->
+    <Key ID="STR_JAP_VOICE_MICKY_28"><English>"Aye! I be glad to still see you're alive and in business. There be hope for me yet!" </English><German>"Aye! Ich bin so glücklich, dich noch am Leben und im Geschäft zu sehen. Es gibt also noch Hoffnung für mich!" </German></Key>
+    <!-- greeting after a lost mission -->
+    <Key ID="STR_JAP_VOICE_MICKY_29"><English>"You be lookin' like a customer in need of some cheerin' up. Your troubles really be our troubles, ya know. Let me see if we can bring a smile to your face, then." </English><German>"Siehst aus wie ein Kunde, der ein wenig Ansporn braucht. Deine Probleme sind unsere Probleme, das weißt du doch. Mal sehn, ob ich nicht ein Lächeln auf dein Gesicht zaubern kann." </German></Key>
+    <!-- greeting after a lost mission -->
+    <Key ID="STR_JAP_VOICE_MICKY_30"><English>"You be hurtin'. It be me business to know me customers. Me heart aches with their sufferings, don't ya know." </English><German>"Du bist verletzend. Es ist mein Geschäft, meine Kunden zu kennen. Mein Herz schmerzt, wenn ich euch leiden sehe, weißt du." </German></Key>
+    <!-- greeting after a lost mission -->
+    <Key ID="STR_JAP_VOICE_MICKY_31"><English>"Ya don't want to be doubtin' yourself, do ya? Nay! What ya want to be doin' is improving your lot. Takin' matters into your own hands with a wise purchase, or two." </English><German>"Du willst doch nicht an dir selbst zweifeln, oder? Nein! Du willst sicher dein Los verbessern. Die Angelegenheit mit ein oder zwei klugen Einkäufen in die eigene Hand nehmen." </German></Key>
+    <!-- greeting after a lost mission -->
+    <Key ID="STR_JAP_VOICE_MICKY_32"><English>"The other lads be much better equipped. It be quite apparent. Fortunately, ya and I be friends, and there be nothin' I'd like better than to set ya up proper." </English><German>"Die anderen Jungs sind viel besser ausgerüstet. Das ist doch offensichtlich. Zum Glück sind wir zwei Freunde, und es gibt nichts, was ich mir mehr wünsche, als daß du gut aussiehst." </German></Key>
+    <!-- greeting after a lost mission -->
+    <Key ID="STR_JAP_VOICE_MICKY_33"><English>"We're gonna have to be quick! I really don't want to be seen talkin' to ya. But if you're lookin' to better your reputation, you're gonna be needin' the tools." </English><German>"Wir müssen schnell machen! Ich möchte nicht, daß man mich mit dir reden sieht. Doch wenn du deine Reputation verbessern willst, brauchst du diese Werkzeuge." </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_34"><English>"I got a couple of things for ya. You be the last stop on me run today.  Passed through Iraq this morn, and they picked me clean. Pay a good buck those bloody guys!" </English><German>"Ich hab ein paar Sachen für dich. Du bist heute der letzte auf meiner Runde. War heute morgen im Irak, und die haben mich ausgeräumt. Zahlen gut, diese blutgierigen Typen!" </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_35"><English>"Okay, me offerings be a wee bit slim today. Ya caught me between shipments. Anyhow, you never know it could just suit your fancy." </English><German>"Okay, mein Angebot ist heute ein wenig dünn. Hast mich genau zwischen zwei Lieferungen erwischt. Wie auch immer, man weiß nie, was für dich dabei ist." </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_36"><English>"Brought ya two of the basic's today. You can never overlook the basics, ya know." </English><German>"Hab dir heute zwei Grundausrüstungen mitgebracht. Du darfst nie die Grundausrüstung vergessen, weißt du." </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_37"><English>"It be tough keepin' me supply routes open! There be new borders poppin' up every bloody day. But I did go a wee bit out of me way, and dig up these two lovelies for ya!" </English><German>"Es ist hart, meine Nach- schubwege offen zu halten! Jeden verdamm- ten Tag gibt es neue Grenzen. Aber ich habe einen kleinen Umweg ge- macht und diese Schön- heiten ausgegraben!" </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_38"><English>"I be havin' troubles with me back, ya know. Couldn't cart around me full selection of goods. But I brought ya two of the best." </English><German>"Ich habe Probleme mit meinem Rücken, weißt du. Kann nicht meine gesamte Auswahl herumkarren. Aber ich habe dir zwei meiner Besten mitgebracht." </German></Key>
+    <!-- size of the lot: size 1 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_39"><English>"It be a rare day indeed that I have the privilege of offerin' two lovely gems such as these." </English><German>"Es sind seltene Tage, an denen ich das Privileg habe, dir zwei solche Juwelen wie diese anbieten zu dürfen." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_40"><English>"The bloody shame of it be that me contact never showed last night. But I brought ya some of me personal stock. A few things I was keepin' as souvenirs." </English><German>"Verdammte Schande, daß mich mein Kontakt letzte Nacht versetzt hat. Doch ich habe dir was aus meinem Lager mitgebracht. Ein paar Dinge, die ich als Andenken behalten habe." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_41"><English>"I don't want to be gettin' into any long or incriminatin' stories. But it suffices to say things didn't go as planned. I be tellin' ya. This be the best I could do." </English><German>"Ich will dir keine langen, belastenden Geschichten erzählen. Aber es genügt wohl zu sagen, daß die Dinge nicht so laufen wie geplant. Ich sag's dir. Das ist das Beste, was ich kriegen konnte." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_42"><English>"Put together a few of the everyday things for ya. You can never have enough of 'em, ya know? Because ya be using 'em every day." </English><German>"Habe ein paar allgemeine Sachen für dich zusammengestellt. Du kannst nie genug davon haben, weißt du? Eben weil du sie jeden Tag benutzt." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_43"><English>"Trust me when I tell ya, ya be needin' a some of these things. I once stood in your shoes. I know what I be talkin' about." </English><German>"Vertrau mir, wenn ich dir sage, daß du ein paar von den Dingern brauchst. Ich habe einst selbst in deinen Stiefeln gestanden. Ich weiß, wovon ich rede." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_44"><English>"It all be Commander choice. Ya won't be findin' any of this stuff at the corner store, ya know? And there be enough of it to keep the smile on your face." </English><German>"Das ist die Kommandanten-Auswahl. Diese Sachen findest du nicht an jeder Ecke, weißt du? Und es gibt genug davon, um dir dein Lächeln zu bewahren." </German></Key>
+    <!-- size of the lot: size 2 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_45"><English>"Aye! I got enough goodies for ya today to capture most of the third world!" </English><German>"Aye! Ich habe heute genug Waren für dich, um die ganze dritte Welt zu erobern!" </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_46"><English>"I acquired plenty of things for ya. Not the kind of stuff that be fillin' body bags, but plenty of things none-the-less." </English><German>"Ich habe viele Sachen für dich besorgt. Nicht das Zeug, das Leichensäcke füllt, aber nichtsdestoweniger viele schöne Sachen." </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 1 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_47"><English>"Aye! I started the day with seven full truckloads of wares, only to run into some militia in Tennessee. This be what I have left." </English><German>"Aye! Ich habe den Tag mit sieben vollen Lkw-Ladungen begonnen, nur um eine Miliz in Tennessee zu versorgen. Das ist alles, was über ist." </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_48"><English>"I managed to put together a lovely package. Contains quite a few of the essentials, you know. The bread and butter of the mercenary business." </English><German>"Ich habe dir ein nettes Paket zusammengestellt. Sind ein paar der wichtigsten Dinge drin, weißt du. Das Brot und die Butter des Söldnergeschäfts." </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 2 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_49"><English>"Picked up a rather quick deal and thought of you immediately. It be a wee bit of a mixed bag, but a man did give up his life for it." </English><German>"Habe ein recht gutes Geschäftchen gemacht und sofort an dich gedacht. Ist zwar eine bunte Mischung, aber ein Mann gab sein Leben dafür." </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_50"><English>"I got a vast variety of the most sought after weapons of war. I be truly out doing me-self this time. I should consider puttin' me-self together a catalogue." </English><German>"Ich habe eine große Auswahl der meistbe- gehrten Kriegswaffen an Land gezogen. Das wird mir schon fast zuviel. Ich sollte mich aufraffen, mir einen Katalog zusammenzustellen." </German></Key>
+    <!-- size of the lot: size 3 of 3 (small to large), premium level 3 of 3 -->
+    <Key ID="STR_JAP_VOICE_MICKY_51"><English>"Ya know the first thing I did when I landed upon this lovely find? Picked me-self up a bottle of the finest Whiskey. Tappin' a supply like this could be worth a diplomatic postin'." </English><German>"Weißt du, was ich mit diesem wundervollen Fund machte? Hab mir den feinsten Whiskey rausgepickt. An einer solchen Quelle kann man mehr verdienen als jeder Diplomat." </German></Key>
+    <!-- claimed condition: class 5 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_52"><English>"The stuff be mint! I can even get ya the boxes they came in." </English><German>"Das Zeug ist tadellos! Ich kann dir sogar die Transportkisten besorgen." </German></Key>
+    <!-- claimed condition: class 5 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_53"><English>"The stuff be right off the factory floor. Watched it bein' made me-self!" </English><German>"Die Sachen kommen direkt aus der Produktion. Hab selber zugesehen!" </German></Key>
+    <!-- claimed condition: class 5 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_54"><English>"The stuff came right out of the showcase. There was alarms on it and everythin'!" </English><German>"Das Zeug kommt direkt aus dem Musterkoffer. Mit Warnungen drauf und allem!" </German></Key>
+    <!-- claimed condition: class 4 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_55"><English>"The stuff came directly from an Army base that be closin'. They won't be needin' it. It be slightly used, but all the assembly's been done for ya!" </English><German>"Die Sachen kamen direkt aus 'ner Armeebasis, die geschlossen wurde. Die werden sie nicht mehr brauchen. Sind leicht gebraucht, dafür sind sie schon montiert!" </German></Key>
+    <!-- claimed condition: class 4 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_56"><English>"I hesitate to be referrin' to the stuff as used. I sold it to a lad two days before the cease-fire. Been stashed ever since." </English><German>"Ich würde das Zeug nicht als gebraucht bezeichnen. Ich habe es 'nem Jungen zwei Tage vor Einstellung des Feuers verkauft. Hat seitdem nur herumgelegen." </German></Key>
+    <!-- claimed condition: class 4 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_57"><English>"Most of the stuff came from a Senior's gun and defense club. It be me understandin' that they only used it on Sundays." </English><German>"Das meiste von dem Zeug kommt aus einem Altherren Schieß- und Verteidigungsclub. So wie ich es sehe, wurde es nur sonntags benutzt." </German></Key>
+    <!-- claimed condition: class 3 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_58"><English>"The stuff be very usable. The previous owners be willin' to attest to that." </English><German>"Die Sachen sind sehr brauchbar. Der Vorbesitzer wird es dir bestätigen." </German></Key>
+    <!-- claimed condition: class 3 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_59"><English>"The stuff be in average shape. But it does have a glorious history." </English><German>"Das Zeug ist in durchschnittlichem Zustand. Aber es hat eine ruhmreiche Geschichte." </German></Key>
+    <!-- claimed condition: class 3 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_60"><English>"The stuff has been makin' a tour of the underground. Probably used in the commitment of a couple of crimes, but there be no extra charge for that." </English><German>"Die Sachen haben eine Tour durch den Untergrund gemacht. Kann sein, daß sie bei kriminellen Handlungen eingesetzt wurden, doch das kostet nicht extra." </German></Key>
+    <!-- claimed condition: class 2 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_61"><English>"It be second market stuff, maybe third, but personally I like to think of it as being thoroughly tested." </English><German>"Ist aus zweiter Hand, vielleicht aus dritter, aber ich persönlich denke, daß das Zeug sehr gründlich getestet worden ist." </German></Key>
+    <!-- claimed condition: class 2 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_62"><English>"Regrettably, the only way to get it across the border was to cram it into the bellies of a herd of bovines. They were pretty upset, I be tellin' ya!" </English><German>"Bedauerlicherweise mußten wir den Kram, um ihn über die Grenze zu bringen, in eine Herde Rinderbäuche stopfen. Die waren ziemlich sauer, sag ich dir!" </German></Key>
+    <!-- claimed condition: class 2 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_63"><English>"The stuff came from New York, so ya have to accept the fact that it be used a wee bit." </English><German>"Das Zeug kommt von New York, also mußt du mit dem Fakt leben, daß es ein klein wenig gebraucht ist." </German></Key>
+    <!-- claimed condition: class 1 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_64"><English>"They be excellent testin' material for any mechanic. You be knowin' how much talent ya be gettin' for your money, this way!" </English><German>"Das ist exzellentes Testmaterial für Mechaniker. Damit findest du sehr schnell raus, wieviel Talent du für dein Geld bekommst!" </German></Key>
+    <!-- claimed condition: class 1 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_65"><English>"Unfortunately, the Welshman who sold them to me hid them at the bottom of lake." </English><German>"Unglücklicherweise hat der Waliser, von dem ich den Kram gekauft habe, sein Versteck auf dem Grund eines Sees." </German></Key>
+    <!-- claimed condition: class 1 of 5 (5 = mint) -->
+    <Key ID="STR_JAP_VOICE_MICKY_66"><English>"They make lovely conversation pieces and add an element of decor to any office." </English><German>"Die Dinger sorgen für jede Menge Gesprächsstoff und sind echte Dekorstücke für jedes Büro." </German></Key>
+    <!-- asking price for the lot ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_67"><English>"And all I be askin' for the lot be $AMOUNT$." </English><German>"Und alles, was ich dafür haben will, ist $AMOUNT$." </German></Key>
+    <!-- asking price for the lot ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_68"><English>"And I be willin' to let it go for a steal. Say $AMOUNT$." </English><German>"Und ich bin bereit, es für fast nichts wegzugeben. Sagen wir $AMOUNT$." </German></Key>
+    <!-- asking price for the lot ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_69"><English>"Might we have a deal then at $AMOUNT$." </English><German>"$AMOUNT$, und wir kommen ins Geschäft." </German></Key>
+    <!-- asking price for the lot ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_70"><English>"And because she be such a glorious day I be lettin' her go for $AMOUNT$." </English><German>"Und weil es so ein ruhmreicher Tag war, geb ich's dir für $AMOUNT$." </German></Key>
+    <!-- asking price for the lot ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_71"><English>"And because it be you, I be willin' to swallow a loss at $AMOUNT$." </English><German>"Und weil du's bist, geb ich's dir mit Verlust für $AMOUNT$." </German></Key>
+    <!-- reaction to the bid: no bid -->
+    <Key ID="STR_JAP_VOICE_MICKY_72"><English>"Aye! I was sure you were the man for the goods. This comes as a wee bit of a surprise!" </English><German>"Aye! Ich dachte, du wärst der richtige Mann für diese Sachen. Das überrascht mich jetzt aber ein wenig!" </German></Key>
+    <!-- reaction to the bid: no bid -->
+    <Key ID="STR_JAP_VOICE_MICKY_73"><English>"I went through quite a bit of trouble for ya! I be thinkin' twice about it the next time!" </English><German>"Ich habe deinetwegen ein paar Probleme bekommen! Das werde ich mir demnächst aber zweimal überlegen!" </German></Key>
+    <!-- reaction to the bid: no bid -->
+    <Key ID="STR_JAP_VOICE_MICKY_74"><English>"Aye! Nothin' that catches your fancy? Perhaps another time then." </English><German>"Aye! Nichts dabei, was dich interessiert? Vielleicht nächstes Mal." </German></Key>
+    <!-- reaction to the bid: no bid -->
+    <Key ID="STR_JAP_VOICE_MICKY_75"><English>"I resent luggin' this stuff to and fro just so lads like you can turn your noses up at her! You go on then, but don't be cryin' to me when ya run short!" </English><German>"Ich mag das gar nicht, daß ich den Kram für euch Typen hin und her schleppen muß, nur damit ihr die Nase rümpft! Mach weiter so, aber ruf nicht nach mir, wenn du nichts mehr hast!" </German></Key>
+    <!-- reaction to the bid: no bid -->
+    <Key ID="STR_JAP_VOICE_MICKY_76"><English>"Aye! A bloody discriminatin' buyer! May ya find yourself without bullet or bandage in a dogfight of death!" </English><German>"Aye! Ein echt diskriminierender Käufer! Mögest du ohne eine einzige Kugel in einen Kampf auf Leben und Tod geraten!" </German></Key>
+    <!-- reaction to the bid: insulting, refused at once -->
+    <Key ID="STR_JAP_VOICE_MICKY_77"><English>"Aye! I suppose you'd like me to wrap it up and put it under the tree, as well! Go on then..." </English><German>"Aye! Soll ich es dir auch noch hübsch verpacken und unter den Baum legen? Nun hör aber auf ..." </German></Key>
+    <!-- reaction to the bid: insulting, refused at once -->
+    <Key ID="STR_JAP_VOICE_MICKY_78"><English>"Aye! Another bloody Scot! I be done with you, laddie!" </English><German>"Aye! Noch so ein verdammter Schotte! Ich bin fertig mit dir, Kumpel!" </German></Key>
+    <!-- reaction to the bid: insulting, refused at once -->
+    <Key ID="STR_JAP_VOICE_MICKY_79"><English>"I paid bloody more for the stuff then that, ya thievin' bastard!" </English><German>"Da hab ich ja selber mehr Geld für das Zeug bezahlt, du Dieb!" </German></Key>
+    <!-- reaction to the bid: below the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_80"><English>"Wasn't quite what I'd asked, you know. The stuff was union made. Wasn't built by bloody children in some Banana Republic. I be in touch..." </English><German>"Ist nicht ganz das, was ich wollte, weißt du. Das Zeugs kommt aus den Staaten. Ist nicht von so 'n paar Kindern in 'ner Bananenrepublik zusammengepfuscht. Wir bleiben in Kontakt ..." </German></Key>
+    <!-- reaction to the bid: below the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_81"><English>"We're a wee bit shy of me askin' price. Perhaps you be findin' yourself a wee bit shy of the funds. Since it be you, I give it me fair consideration." </English><German>"Wir sind also ein wenig zu schüchtern, nach dem Preis zu fragen. Vielleicht bist du auch ein wenig knapp bei Kasse. Aber weil du es bist, werde ich wohlwollend sein." </German></Key>
+    <!-- reaction to the bid: below the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_82"><English>"Aye! I think ya got me wrong. I need a swig of me drink to quell the offense and steady me nerves, then, maybe, I be seein' ya in a different light." </English><German>"Hast mich falsch ver- standen. Ich brauch einen tüchtigen Drink, um diese Kränkung zu verkraften und meine Nerven zu beruhigen. Vielleicht seh ich dich dann in einem anderen Licht." </German></Key>
+    <!-- reaction to the bid: exactly the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_83"><English>"Aye! You count on me to set ya up with a nice package. Now that I know it be of interest, I be in touch with ya." </English><German>"Aye! Du erwartest, daß ich dir ein nettes Paket zusammenstelle. Jetzt, wo ich weiß, daß du dich dafür interessierst, bleibe ich in Kontakt mit dir." </German></Key>
+    <!-- reaction to the bid: exactly the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_84"><English>"I be tellin' ya where we stand shortly. Ya didn't seem to have a problem meetin' the price, did ya?" </English><German>"Ich sag dir Bescheid, wie es aussieht. Du hast doch wohl keine Probleme mit dem Preis, oder?" </German></Key>
+    <!-- reaction to the bid: exactly the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_85"><English>"Ya couldn't find it in your heart to go up a measly dollar. Aye! I be lettin' ya know." </English><German>"Du kannst es nicht übers Herz bringen, einen schäbigen Dollar draufzulegen. Aye! Ich werd's dich wissen lassen." </German></Key>
+    <!-- reaction to the bid: up to 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_86"><English>"We have ourselves a serious buyer here! And as fate would have it, I have me-self one over there also. I be tellin' ya where ya stand in a moment." </English><German>"Hier haben wir einen ernsthaften Käufer! Und wie das Schicksal so spielt, habe ich da drüben noch einen. Ich sag dir in einem Moment, wo du stehst." </German></Key>
+    <!-- reaction to the bid: up to 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_87"><English>"There appears to be a line-up for the stuff. To be hasty would be foolish. I be takin' the offer under consideration." </English><German>"Die stehen Schlange nach dem Zeugs. Jede Hast wäre Dummheit. Ich denk über dein Angebot nach." </German></Key>
+    <!-- reaction to the bid: up to 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_88"><English>"Aye! I can see you really want it! Here's hopin' I be able to use that piece of knowledge to me benefit!" </English><German>"Aye! Ich seh schon, du willst das wirklich haben! Da kommt doch Hoffnung auf, daß ich diese Gewißheit zu meinem Vorteil ausnutzen kann!" </German></Key>
+    <!-- reaction to the bid: above 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_89"><English>"I seem to have misread the market for the stuff. I be checkin' me calculations, and gettin' back to ya." </English><German>"Ich habe den Markt für dieses Zeugs wohl falsch eingeschätzt. Ich prüfe meine Kalkulation und melde mich wieder bei dir." </German></Key>
+    <!-- reaction to the bid: above 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_90"><English>"Aye! They be beauties. Hurts me to be givin' her up. Have to give it proper consideration. Perhaps another be willin' to pay more. I be lettin' ya know." </English><German>"Aye! Das sind Schönheiten. Schmerzt mich, sie wegzugeben. Muß ich genau überlegen. Vielleicht würde jemand anderes mehr zahlen. Ich sag dir Bescheid." </German></Key>
+    <!-- reaction to the bid: above 125 % of the asking price -->
+    <Key ID="STR_JAP_VOICE_MICKY_91"><English>"I be handin' ya the stuff on the spot, but the shoppers be hungry. It be a sellers market indeed, you know?" </English><German>"Ich würde dir den Kram gerne sofort geben, aber die Nachfrage ist riesig. Wir haben einen Verkäufermarkt, weißt du?" </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_92"><English>"Aye! I be takin' a bath on the deal, you know. But I'm tired of lugging the crap around. Ya can have it." </English><German>"Aye! Bei dem Deal gehe ich baden, weißt du. Aber ich bin's leid, das Zeugs mit mir herumzuschleppen. Du kannst es haben." </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_93"><English>"I be givin' it to you at an unbelievable discount, but ya must spread the word about Micky O'Brien. Premium wares at pricin' so low ya swear I be stealin' the stuff." </English><German>"Ich geb dir den Kram mit einem unglaublichen Rabatt, aber du mußt über Micky O'Brien reden. Erstklassige Ware zu so niedrigen Preisen, daß ich sie stehlen gehen muß." </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_94"><English>"Sometimes ya get exactly what ya ask for. And this be one of those times for me. Ya be the proud owner of a lovely package." </English><German>"Manchmal bekommst du genau das, was du gefordert hast. Und dies ist so eine Situation. Du bist der stolze Besitzer eines hübschen Paketes." </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_95"><English>"Aye! I should have asked for more. It be the bloody drink, ya know! I didn't get a bloody chance to have one. Take your stuff and be gone then!" </English><German>"Aye! Ich hätte mehr fordern sollen. Das macht der verdammte Alkohol! Ich hatte nicht die geringste Chance, einen zu heben. Nimm den Kram und hau ab!" </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_96"><English>"Perhaps, ya paid a wee bit more than you wanted, but over time ya be realizin' the true value of your decision. It be yours, and I be thankin' ya!" </English><German>"Vielleicht hast du ein wenig mehr gezahlt, aber mit der Zeit wirst du den wahren Wert deiner Entscheidung erfassen. Es ist dein, und dafür dank ich dir!" </German></Key>
+    <!-- sold (chosen by how the bid compared) -->
+    <Key ID="STR_JAP_VOICE_MICKY_97"><English>"Aye! I almost feel bad takin' this much money from you for the stuff. Almost! But just so there's no hard feelings, I be makin' it up to ya the next time." </English><German>"Aye! Ich fühl mich schon fast schlecht, wenn ich soviel Geld von dir nehme. Fast! Und damit es kein böses Blut gibt, gleich ich's dir nächstes Mal aus." </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_98"><English>"Aye! It be a waste of time listenin' to you lads. I won't be lettin' her go that cheap!" </English><German>"Aye! Es ist Zeitverschwendung, euch Typen zuzuhören. Das laß ich doch nicht billig weggehen!" </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_99"><English>"Dealin' with you be like watchin' turtles sprint. I can't take it no more. Ya can forget we ever spoke." </English><German>"Mit dir zu verhandeln ist wir ein Schildkrötenrennen. Ich halt's nicht mehr aus. Vergiß das Gespräch." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_100"><English>"Aye! The fish they be hungry. I got me a couple of bites at $AMOUNTBID$. I be givin' ya another crack at her. It simply be part of me nature." </English><German>"Aye! Die Leute sind ganz heiß drauf. Ich hab schon Gebote von $AMOUNTBID$. Ich geb dir noch 'ne Chance. So bin ich nun mal." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_101"><English>"$AMOUNTBID$ appears to be a popular bid. I be givin' a listen to anyone willin' to do better." </English><German>"$AMOUNTBID$ ist das übliche. Ich werd jedem zuhören, der drüber geht." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_102"><English>"I got a couple of people offerin' me $AMOUNTBID$. So what do ya say we do it again? And we use that amount as a guide." </English><German>"Ich kenn da jemanden, der bietet mir $AMOUNTBID$. Was sagst du dazu? Wir nehmen den Betrag als Richtwert." </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_103"><English>"If ya be findin' yourself with a burden of goods and you be in need of some quick cash, I be willin' to work somethin' out in your favor." </English><German>"Solltest du mal zuviel Brauchbares haben und Bares benötigen, würde ich dir gerne ein gefälliges Angebot machen." </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_104"><English>"Let me lighten your pockets for ya! I be willin' to give ya a good dollar for your extra stuff. Lightenin' pockets be me speciality, ya know." </English><German>"Laß mich dich entlasten! Ich bin bereit, dir 'nen guten Dollar für alles zu geben, was du über hast. Entlastung ist meine Spezialität, weißt du." </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_105"><English>"I be willin' to buy your surplus equipment, ya know? Nobody be offerin' a better price. At least not in these parts!" </English><German>"Ich bin bereit, deine überschüssige Ausrüstung zu kaufen, weißt du? Keiner macht dir einen besseren Preis. Jedenfalls nicht dafür!" </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_106"><English>"Don't forget me buyin' side of the business. If you don't have a use for somethin', someone else does. Course, I not be lookin' to buy your crap, ya know!" </English><German>"Vergiß nicht, daß ich auch ankaufe. Wenn du für etwas keinen Gebrauch hast, vielleicht braucht's jemand anders. Natürlich kauf ich nicht deinen Schund - ist klar!" </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_107"><English>"I be payin' cash, you know? Willin' to buy just about anythin' of value. Be payin' top dollar!" </English><German>"Ich zahle bar, weißt du? Ich bin bereit, alles von Wert zu kaufen. Zahle Top-Preise!" </German></Key>
+    <!-- closing remark after a sale: he also buys -->
+    <Key ID="STR_JAP_VOICE_MICKY_108"><English>"If you be lookin' to sell somethin' remember Micky O'Brien. Purchaser of pretty much everythin' but rocks! I can get me own rocks!" </English><German>"Wenn du was verkaufen willst, erinner dich an Micky O'Brien. Kaufe so ziemlich alles außer Felsbrocken! Kann mir meine eigenen Felsbrocken besorgen!" </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_109"><English>"I be in a generous frame of mind. I be givin' ya $BUYAMOUNT$." </English><German>"Hab heute meinen Großzügigen. Ich geb dir $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_110"><English>"Because it be you, I be willin' to part with $BUYAMOUNT$." </English><German>"Weil du's bist, geb ich dir dafür $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_111"><English>"I can't believe I be offerin' this, but I be willin' to give ya $BUYAMOUNT$." </English><German>"Ich kann nicht glauben, daß ICH so ein Angebot mache, aber ich zahle dir $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_112"><English>"I had a bit of the drink. I know I be regrettin' it tomorrow. But I be lettin' ya take advantage of me. Here's $BUYAMOUNT$." </English><German>"Ich hatte einen kleinen Drink. Ich weiß, morgen werde ich es bereuen. Doch ich laß dir den Vorteil. Hier sind $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_113"><English>"Aye! The best I can give ya be $BUYAMOUNT$." </English><German>"Aye! Das höchste, was ich dir geben kann, ist $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: his offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_114"><English>"I never be seein' a dime on this deal, but I be willin' to pay ya $BUYAMOUNT$." </English><German>"Bei dem Deal mach ich keinen Penny, aber ich geb dir $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: refuses the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_115"><English>"What do ya propose I do with that? Because I know what I be proposin' you be doin' with it!" </English><German>"Was schlägst du vor, soll ich damit tun? Ich weiß, was ich dir vorschlagen würde, damit zu tun!" </German></Key>
+    <!-- selling to Micky: refuses the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_116"><English>"I only buy what I believe I can sell." </English><German>"Ich kaufe nur, wovon ich glaube, daß ich es auch wieder verkaufen kann." </German></Key>
+    <!-- selling to Micky: refuses an item with something attached: one piece at a time (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_117"><English>"Aye! I might be interested. But I want to see it one piece at a time. Ya get things separated and proper, and I be havin' a look at her." </English><German>"Aye! Ich könnte interessiert sein. Aber ich will jedes Teil einzeln sehen. Du bringst die Dinger einzeln und ordentlich, und ich schau's mir an." </German></Key>
+    <!-- selling to Micky: refuses an item with something attached: one piece at a time (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_118"><English>"Aye! Just what part be ya lookin' to sell? You figure it out, and I be givin' one part at a time me proper consideration." </English><German>"Aye! Was willst du denn nun verkaufen? Du suchst es aus, und ich geb dir für jedes Teil einzeln mein ehrliches Angebot." </German></Key>
+    <!-- selling to Micky: refuses a vest with filled pockets (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_119"><English>"You be a fool if ya think I be touchin' that. Looks heavy. Best be gettin' everythin' out of the pockets! Good boobytraps come disguised as gifts, ya know?" </English><German>"Bist verrückt, wenn du glaubst, ich faß das an. Sieht schwer aus. Holst am besten alles raus aus den Taschen! Gute Sprengfallen werden oft als Geschenke getarnt!" </German></Key>
+    <!-- selling to Micky: refuses a vest with filled pockets (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_120"><English>"Ya be wantin' to clean out the pockets. I be allergic to the lint." </English><German>"Du solltest die Taschen leeren. Ich bin allergisch gegen das Material." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_121"><English>"Another one of me clients be willin' to pay $AMOUNTBID$. It be one of your competitors." </English><German>"Ein anderer Klient zahlt mir $AMOUNTBID$. Es ist einer deiner Konkurrenten." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_122"><English>"Aye! The market conditions be changin'. I been offered $AMOUNTBID$." </English><German>"Aye! Die Marktlage hat sich geändert. Ich hab schon Angebote von $AMOUNTBID$." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_123"><English>"Aye! A cat fight! A couple of buyers willin' to go the distance. Money be damned! Me highest bid be $AMOUNTBID$." </English><German>"Aye! Die Ware ist heiß umkämpft. Ein paar Käufer wollen nicht locker lassen. Scheiß auf die Kohle! Mein höchstes Angebot ist $AMOUNTBID$." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_124"><English>"Me best offer be $AMOUNTBID$! Can't say I be surprised." </English><German>"Mein höchstes Angebot ist $AMOUNTBID$! Nichts, was mich umhaut." </German></Key>
+    <!-- another round: the rival's leading bid ($AMOUNTBID$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_125"><English>"One of me more serious buyers be willin' to pay $AMOUNTBID$!" </English><German>"Einer meiner besten Käufer zahlt mir $AMOUNTBID$!" </German></Key>
+    <!-- another round: new minimum ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_126"><English>"So now I be lookin' for at least $AMOUNT$. Can ya really afford to let 'em have it?" </English><German>"Ich brauch mindestens $AMOUNT$. Kannst du es dir leisten, auf den Deal zu verzichten?" </German></Key>
+    <!-- another round: new minimum ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_127"><English>"And with that in mind, the price I be now askin' for this rare package is $AMOUNT$." </English><German>"Wenn ich das so bedenke, fordere ich für dieses seltene Paket einen Preis von $AMOUNT$." </German></Key>
+    <!-- another round: new minimum ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_128"><English>"If ya want to stay in it, it be costin' ya $AMOUNT$." </English><German>"Wenn du's behalten willst, kostet's dich $AMOUNT$." </German></Key>
+    <!-- another round: new minimum ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_129"><English>"So I can't be seein' me-self takin' anythin' less than $AMOUNT$." </English><German>"Ich kann's mir nicht leisten, weniger zu nehmen als $AMOUNT$." </German></Key>
+    <!-- another round: new minimum ($AMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_130"><English>"If ya want to make the deal. I be listenin' to offers of $AMOUNT$, or better." </English><German>"Wenn du das Geschäft machen willst: Ich warte auf Gebote von mindestens $AMOUNT$." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_131"><English>"Aye! You don't have the heart for it, do ya?" </English><German>"Aye! Den Mut hast du nicht, oder?" </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_132"><English>"Aye! Must say I be feelin' disappointed. Ya didn't give it a fair chance!" </English><German>"Aye! Ich muß sagen, ich bin enttäuscht. Du hast mir keine faire Chance gegeben!" </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_133"><English>"Aye! Ya must be in a rush to be goin' somewhere. Hope ya have everythin' ya need." </English><German>"Aye! Du hast es wohl eilig. Ich hoffe, du hast alles, was du brauchst." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_134"><English>"Ya know what the sad thing be? Ya only regret the ones ya don't purchase. Aye! And the regret can be awful painful." </English><German>"Weißt du, was traurig ist? Dir wird es um jedes Teil leid tun, das du nicht gekauft hast. Aye! Und Reue kann schrecklich schmerzhaft sein." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_135"><English>"I have to tell ya, quitters never win! Ya might want to consider that the next time." </English><German>"Ich muß dir sagen, wer aufgibt, gewinnt nicht! Bedenke das beim nächstenmal." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_136"><English>"You were doin' fine! I had me fingers crossed tightly for ya! It be hurtin' me to hand the stuff over to somebody else." </English><German>"Das hast du gut gemacht! Ich habe dir die ganze Zeit fest die Daumen gedrückt! Es hätte mir weh getan, die Sachen jemand anderem zu geben." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_137"><English>"Aye! What a shame! And ya looked so serious, too! I was just about to fill in your name on the warranty card." </English><German>"Aye! Welche Schande! Und du hast so seriös ausgesehen! Ich wollte gerade deinen Namen in die Garantiekarte eintragen." </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_138"><English>"Ya got a sudden case of the willies! Aye! It happens sometimes when the stakes grow too rich!" </English><German>"Du hast einen plötzlichen Anfall von Bammel! Aye! Das passiert manchmal, wenn der Einsatz zu hoch wird!" </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_139"><English>"I misread you! I believed you to be in it to the end. Aye! Misreadin' people can be a problem. Me first wife comes to mind!" </English><German>"Ich hab dich falsch verstanden! Ich dacht, du hältst bis zum Ende mit. Aye! Leute mißzuverstehen kann echt ein Problem sein. Da fällt mir meine erste Frau zu ein!" </German></Key>
+    <!-- another round: the player drops out -->
+    <Key ID="STR_JAP_VOICE_MICKY_140"><English>"Ya shouldn't be allowin' yourself to be scared off. Others are simply more aware of its value." </English><German>"Du solltest nicht so schüchtern sein. Andere wissen den Wert der Ware weitaus mehr zu schätzen." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_141"><English>"Aye! Mustn't be spendin' a dollar more than we need to, don't ya know. Ya be hearin' from me, when ya be hearin' from me." </English><German>"Aye! Keiner will mehr ausgeben als unbedingt nötig. Du hörst von mir, wenn du von mir hörst." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_142"><English>"You be a contender. A wee bit hesitant, but you remain a contender none-the-less. You be hearin' from me." </English><German>"Du bist ein ernsthafter Kandidat. Ein klein wenig unschlüssig, aber du bleibst nichtsdestoweniger ein Kandidat. Du hörst von mir." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_143"><English>"Ya kept yourself in the race, but who wouldn't at such a fine price. I be in touch with ya." </English><German>"Du hältst dich selber im Rennen, aber wer würde das nicht, bei so einem guten Preis. Ich bleib in Kontakt mit dir." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_144"><English>"Pleased to see the price be still of interest. Nearly. I be gettin' back to ya." </English><German>"Freut mich, daß der Preis immer noch interessant ist. Wirklich. Ich komm auf dich zurück." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_145"><English>"Ya be offerin' enough to receive me consideration." </English><German>"Du bietest genug an, um meinen Vorstellungen zu entsprechen." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_146"><English>"Aye! We want to nail her, don't we? Perhaps, I be settin' me prices too low! I be lettin' ya know." </English><German>"Aye! Laß es uns festmachen, oder? Vielleicht setz ich meine Preise zu tief an! Ich laß es dich wissen." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_147"><English>"Mother of pearl! I be puttin' together more packages like this lickety-split! Your offer be worthy. I be lettin' ya know where ya stand rather quickly." </English><German>"Heiliges Kanonenfutter! Ich werd noch mehr Pakete zusammenstellen als diesen Kleinkram! Dein Angebot sollte gut sein. Ich werd dir sehr schnell mitteilen, wo du stehst." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_148"><English>"Aye! Ya have a keen eye! A very keen eye indeed! I won't keep ya waitin' too long." </English><German>"Aye! Du hast ein scharfes Auge! Wirklich ein sehr scharfes Auge! Ich werde dich nicht zu lange warten lassen." </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_149"><English>"Aye! I admire that! Someone who knows what they want be halfway to gettin' it! I be checkin' with me other customers, and lettin' ya know!" </English><German>"Aye! Ich bewundere das! Jemand, der weiß, was er will, hat es schon halb in der Tasche! Ich prüf das mit meinen Lieferanten und laß es dich wissen!" </German></Key>
+    <!-- another round: the player stays in -->
+    <Key ID="STR_JAP_VOICE_MICKY_150"><English>"Aye! A mighty fair offer! Makes me feel kinda appreciated. Ya be hearin' from me soon!" </English><German>"Aye! Ein wirklich faires Angebot! Könnte mir gefallen. Du wirst bald von mir hören!" </German></Key>
+    <!-- selling to Micky: said first when the same item is offered again (costs patience) -->
+    <Key ID="STR_JAP_VOICE_MICKY_151"><English>"Like I be tellin' ya..." </English><German>"Wie ich's dir gesagt hab ..." </German></Key>
+    <!-- closing remark after a sale -->
+    <Key ID="STR_JAP_VOICE_MICKY_152"><English>"If ya be havin' any problems with the stuff. Ya be sure to make the Bureau of Better Business aware. Just tell 'em Micky sent ya! They know me file." </English><German>"Wenn du mit dem Zeug Probleme hast, dann melde es dem Verbraucherschutz. Sag ihnen nur, Micky schickt dich! Die kennen mich da schon." </German></Key>
+    <!-- closing remark after a sale -->
+    <Key ID="STR_JAP_VOICE_MICKY_153"><English>"Aye! I'm quite sure ya be satisfied. I know... I am!" </English><German>"Aye! Ich bin sicher, du wirst zufrieden sein. Ich weiß, daß ich es bin!" </German></Key>
+    <!-- closing remark after a sale -->
+    <Key ID="STR_JAP_VOICE_MICKY_154"><English>"Can ya do me a wee favor? If in your travels ya run into that lassie called Scope. The one who worked for the Brits. Can ya rough her up for me?" </English><German>"Kannst du mir einen Gefallen tun? Wenn du auf deinen Reisen dieser Scope über den Weg läufst - die, die für die Briten arbeitet - misch sie für mich auf!" </German></Key>
+    <!-- closing remark after a sale -->
+    <Key ID="STR_JAP_VOICE_MICKY_155"><English>"Aye! You made a wise purchase!" </English><German>"Aye! Du hast klug eingekauft!" </German></Key>
+    <!-- closing remark after a sale -->
+    <Key ID="STR_JAP_VOICE_MICKY_156"><English>"Ya be takin' care of yourself! I be lookin' forward to doin' business with you again." </English><German>"Paß gut auf dich auf! Ich würd gern wieder Geschäfte mit dir machen." </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_157"><English>"Aye! I be a puttin' a wee bit of spit and polish to her, and she be just like new." </English><German>"Aye! Nur ein wenig polieren, und sie sieht wieder aus wie neu." </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_158"><English>"Aye! I be doin' ya a favor buyin' her. Don't be tellin' anyone how much I gave ya! I consider you to be a friend, ya know?" </English><German>"Aye! Ich mach dir 'nen besonderen Preis. Sag bloß niemandem, wieviel ich dir gegeben hab! Ich betrachte dich als einen Freund, weißt du?" </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_159"><English>"Don't be spendin' it all in the same place now." </English><German>"Gib nicht gleich alles auf einmal aus, okay?" </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_160"><English>"Aye! The pleasure was all mine." </English><German>"Aye! Es war mir ein Vergnügen." </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_161"><English>"I gave ya a pretty penny! The quality was a wee bit less than believed." </English><German>"Ich hab dir gutes Geld gegeben! Die Qualität war ein wenig schlechter, als ich dachte." </German></Key>
+    <!-- selling to Micky: remark after buying the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_162"><English>"You be back before you know it! I've seen that look in the eyes before. Ya never get rid of the thirst!" </English><German>"Du wirst schnell wieder hier sein! Ich hab diesen Blick in deinen Augen schon mal gesehen. Du wirst den Durst nicht los!" </German></Key>
+    <!-- selling to Micky: goodbye (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_163"><English>"It seems ya won't be needin' me services for a wee while. Here's wishin' ya the top of the day. And to doin' business in the future." </English><German>"Sieht aus, als bräuchtest du meine Dienste für eine Weile nicht. Ich wünsch dir alles Gute. Und daß wir wieder Geschäfte machen." </German></Key>
+    <!-- selling to Micky: goodbye (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_164"><English>"Aye! The timin' be great! I'm headed home to see me mum. But I be back in a wee bit. And so will you!" </English><German>"Aye! Tolles Timing! Ich fahr nach Hause, meine Mutti besuchen. Aber ich bin schon bald zurück. Und du ebenfalls!" </German></Key>
+    <!-- selling to Micky: the player turns his offer down (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_165"><English>"You be dreamin' if ya figure ya be gettin' more." </English><German>"Du träumst, wenn du meinst, du kriegst mehr." </German></Key>
+    <!-- selling to Micky: the player turns his offer down (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_166"><English>"I guess you be keepin' her then." </English><German>"Ich denke, du behältst sie dann." </German></Key>
+    <!-- selling to Micky: the player turns his offer down (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_167"><English>"I offered ya a fair price considerin' me bar tab and all." </English><German>"Ich hab dir einen fairen Preis gemacht, wenn ich meine Mittel berücksichtige." </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_168"><English>"I can't be lettin' her go for less than me askin' price." </English><German>"Ich kann sie nicht für weniger weggeben." </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_169"><English>"Ya made it tough, but I must be walkin' away." </English><German>"Du machst es mir schwer, aber ich muß gehen." </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_170"><English>"Aye! Me answer be no!" </English><German>"Aye! Meine Antwort ist nein!" </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_171"><English>"I hope I kept ya waitin' long enough! If I had anymore time ya'd still be waitin'! You'll not be gettin' it!" </English><German>"Ich hoffe, ich hab dich lange genug warten lassen! Wenn ich mehr Zeit hätte, würdest du immer noch warten! Du kriegst es nicht!" </German></Key>
+    <!-- bid refused -->
+    <Key ID="STR_JAP_VOICE_MICKY_172"><English>"Thanks! But no thanks!" </English><German>"Danke! Aber danke nein!" </German></Key>
+    <!-- selling to Micky: no demand for the item this mission (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_173"><English>"I wouldn't be havin' any use for those at the moment." </English><German>"Ich hätte dafür zur Zeit keinen Bedarf." </German></Key>
+    <!-- selling to Micky: no demand for the item this mission (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_174"><English>"Nay! I be tryin' to get rid of some of those me-self." </English><German>"Nee! Ich versuch selbst, 'n paar davon loszuwerden." </German></Key>
+    <!-- selling to Micky: no demand for the item this mission (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_175"><English>"I be sorry, but there be no market for those right now!" </English><German>"Tut mir leid, aber dafür gibt's im Moment keinen Markt!" </German></Key>
+    <!-- selling to Micky: no demand for the item this mission (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_176"><English>"Aye! I only be gettin' stuck with her! And I have a long road to travel." </English><German>"Aye! Damit bleib ich bloß hängen! Und ich hab 'nen langen Weg vor mir." </German></Key>
+    <!-- selling to Micky: no demand for the item this mission (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_177"><English>"I wouldn't even know where to store 'em! I be findin' me-self with plenty right now." </English><German>"Ich wüßte nicht mal, wo ich's unterbringen soll! Ich hab schon so viel dabei." </German></Key>
+    <!-- selling to Micky: the player asks far too much (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_178"><English>"Aye! I haven't be havin' that much of the drink!" </English><German>"Aye! Ganz so viel hab ich doch noch nicht getrunken!" </German></Key>
+    <!-- selling to Micky: the player asks far too much (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_179"><English>"Aye! Ya be crazy! I can have a truckload of those here in a hour." </English><German>"Aye! Du bist verrückt! Ich kann davon 'ne Lkw-Ladung in 'ner Stunde hier haben." </German></Key>
+    <!-- selling to Micky: the player asks far too much (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_180"><English>"It ain't a bloody work of art, ya know!" </English><German>"Ist nicht gerade ein Kunstwerk, weißt du!" </German></Key>
+    <!-- selling to Micky: the player asks far too much (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_181"><English>"Even with a gun to me bleeding head, I wouldn't be givin' ya that!" </English><German>"Selbst wenn du mir 'ne Kanone an den Kopf hältst, würd ich dir das nicht geben!" </German></Key>
+    <!-- selling to Micky: the player asks far too much (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_182"><English>"Ya only be seein' that if we be dealing in pesos." </English><German>"Das würd ich dir höchstens in Pesos bezahlen." </German></Key>
+    <!-- selling to Micky: raised offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_183"><English>"I gave her a quick eye! I could be willin' to part with $BUYAMOUNT$!" </English><German>"Ich hab's mir kurz angesehen! Ich gebe dir dafür $BUYAMOUNT$!" </German></Key>
+    <!-- selling to Micky: raised offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_184"><English>"Just so ya don't be breakin' into tears, I be goin' as high as $BUYAMOUNT$." </English><German>"Auch wenn du in Tränen ausbrichst, ich gehe nicht höher als $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: raised offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_185"><English>"Ya be killin' me here, don't ya know? How ya feel about $BUYAMOUNT$?" </English><German>"Du bringst mich um, weißt du? Was hältst du von $BUYAMOUNT$?" </German></Key>
+    <!-- selling to Micky: raised offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_186"><English>"I hate to be encouraging ya, but on this one occasion then, I be givin' ya $BUYAMOUNT$." </English><German>"Ich hasse es, dich zu ermutigen, aber diesmal geb ich dir $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: raised offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_187"><English>"What do ya say we call her a day at $BUYAMOUNT$?" </English><German>"Okay, wie wär's mit $BUYAMOUNT$?" </German></Key>
+    <!-- selling to Micky: accepts the player's price (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_188"><English>"I be takin' it. Aye! Just below the pockets!" </English><German>"Ich nehm's. Aye! Direkt unter die Gürtellinie!" </German></Key>
+    <!-- selling to Micky: accepts the player's price (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_189"><English>"After checkin' me other pocket we have a deal." </English><German>"Ich schau noch mal in meine andere Tasche, dann machen wir den Deal." </German></Key>
+    <!-- selling to Micky: accepts the player's price (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_190"><English>"Aye! Ya be a tough dealer. Ya squeezed every last bit out of me!" </English><German>"Aye! Du bist ein knallharter Händler. Du quetschst auch den letzten Tropfen aus mir heraus!" </German></Key>
+    <!-- selling to Micky: accepts the player's price (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_191"><English>"I be taking her this time. Cause I know ya need the funds." </English><German>"Ich nehm's diesmal. Weil ich weiß, daß du das Geld brauchst." </German></Key>
+    <!-- selling to Micky: accepts the player's price (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_192"><English>"Aye! I be buying her. I have to find me a real sucker if I be seein' a dime on this deal." </English><German>"Aye! Ich kauf's. Ich muß 'nen richtigen Trottel finden, wenn ich daran 'nen Penny verdienen will." </German></Key>
+    <!-- selling to Micky: refuses a broken item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_193"><English>"It be broken, but I do admire the attempt." </English><German>"Es ist kaputt, aber kein schlechter Versuch." </German></Key>
+    <!-- selling to Micky: refuses the item (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_194"><English>"I be sure you be needing that more I!" </English><German>"Ich glaub, das brauchst du nötiger als ich!" </German></Key>
+    <!-- selling to Micky: out of patience, walks away (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_195"><English>"I had me fill. And if I be runnin' into another like you, it be being a bloody long day!" </English><German>"Mir reicht's. Und wenn mir noch so einer wie du über den Weg läuft, wird das ein verdammt langer Tag!" </German></Key>
+    <!-- selling to Micky: out of patience, walks away (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_196"><English>"I not be here simply for your convenience, ya know? I must be makin' a living, so I be leavin'!" </English><German>"Ich bin nicht zu deinem Vergnügen hier, weißt du? Ich muß mein Geld verdienen, also gehe ich!" </German></Key>
+    <!-- selling to Micky: out of patience, walks away (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_197"><English>"This be gettin' bloody annoyin', don't ya know? I have other places to be." </English><German>"Das wird verdammt lästig, weißt du? Ich muß noch woanders hin." </German></Key>
+    <!-- selling to Micky: out of patience, walks away (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_198"><English>"You be wastin' me time! I be on me way then!" </English><German>"Du verschwendest meine Zeit! Ich muß dann los!" </German></Key>
+    <!-- selling to Micky: out of patience, walks away (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_199"><English>"What a thorn in me side you be! I have no more time for this!" </English><German>"Du bist wirklich unerträglich! Ich hab keine Zeit mehr dafür!" </German></Key>
+    <!-- selling to Micky: final offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_200"><English>"$BUYAMOUNT$ be the best I can do! The choice be yours..." </English><German>"$BUYAMOUNT$ ist das höchste, was ich bieten kann! Du hast die Wahl ..." </German></Key>
+    <!-- selling to Micky: final offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_201"><English>"Ya gonna have to take it or leave it! I won't be givin' ya anymore than $BUYAMOUNT$." </English><German>"Du kannst es nehmen oder liegen lassen! Ich geb dir nicht mehr als $BUYAMOUNT$." </German></Key>
+    <!-- selling to Micky: final offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_202"><English>"$BUYAMOUNT$ be all I got on me! So, there be no point in asking for more!" </English><German>"$BUYAMOUNT$ ist alles, was ich hab! Es lohnt also nicht, mehr zu fordern!" </German></Key>
+    <!-- selling to Micky: final offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_203"><English>"$BUYAMOUNT$ be me final offer. Ya'll have to make up your mind." </English><German>"$BUYAMOUNT$ ist mein letztes Angebot. Du mußt dich entscheiden." </German></Key>
+    <!-- selling to Micky: final offer ($BUYAMOUNT$) (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_204"><English>"$BUYAMOUNT$ be more than fair! Either ya need it or ya don't!" </English><German>"$BUYAMOUNT$ ist mehr als fair! Entweder brauchst du's, oder nicht!" </German></Key>
+    <!-- selling to Micky: final offer, 10 % off because the gun is jammed ($BUYAMOUNT$) -->
+    <Key ID="STR_JAP_VOICE_MICKY_205"><English>"I can only give ya $BUYAMOUNT$! I'm sure you're aware the gun be jammed. It will need to be serviced." </English><German>"Ich kann dir nicht mehr geben als $BUYAMOUNT$! Du weißt ja wohl, daß die Waffe klemmt. Die muß repariert werden." </German></Key>
+    <!-- selling to Micky: the player asks too much, asks him to be reasonable (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_206"><English>"If ya want to get anythin' at all, you're gonna have to be puttin' your feet back on the ground." </English><German>"Wenn du überhaupt was kriegen willst, mußt du die Füße schon auf dem Boden behalten." </German></Key>
+    <!-- selling to Micky: the player asks too much, asks him to be reasonable (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_207"><English>"I don't really need it, ya know! But if you're willin' to be more reasonable, I be willin' to work somethin' out." </English><German>"Ich brauch's eigentlich nicht, weißt du! Aber wenn du mir ein wenig entgegenkommst, laß ich mir was einfallen." </German></Key>
+    <!-- selling to Micky: the player asks too much, asks him to be reasonable (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_208"><English>"Have ya lost your mind? Ya ain't sellin' the crown jewels, ya know! Try askin' for something I be willin' to consider." </English><German>"Hast du den Verstand verloren? Du verkaufst hier nicht die Kronjuwelen, klar! Mach ein Angebot, dem ich auch zustimmen kann." </German></Key>
+    <!-- selling to Micky: the player asks too much, asks him to be reasonable (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_209"><English>"If ya want this discussion to be goin' anywhere, ya'll be wantin' to be more reasonable." </English><German>"Wenn du diese Diskussion fortsetzen willst, mußt du vernünftig werden." </German></Key>
+    <!-- selling to Micky: the player asks too much, asks him to be reasonable (by wording) -->
+    <Key ID="STR_JAP_VOICE_MICKY_210"><English>"Doubt I could even sell her for that! If you're lookin' for money, ya'd best be droppin' your askin' price!" </English><German>"Ich glaub nicht mal, daß ich sie dafür verkaufen könnte! Wenn du Geld brauchst, mußt du deine Preisvorstellungen senken!" </German></Key>
+  </Package>
+</Project>

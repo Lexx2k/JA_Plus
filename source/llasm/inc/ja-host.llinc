@@ -1,0 +1,62 @@
+;; ja-host.llinc: procedures of the llasm build that the host provides (source\host\host-llasm.c
+;; has the C side). Included at the end of ja.llasm by source\build\build-llasm.ps1.
+
+;; ja_guest_call: C calls a game routine by its address through c_ja_guest_call (host-llasm.c).
+extern ja_call_address
+proc ja_guest_call global c_ja_guest_call
+    load tmp1, ja_call_address, 4
+    tcall tmp1
+endp
+
+;; int386 (instruction_replacements.sci, loc_85D4A)
+funcv ja_int386_dispatch $
+proc ja_int386_proc
+    call ja_int386_dispatch $
+    POP tmp1
+    tcall tmp1
+endp
+
+;; The timer and sound-library routines of the game jump here (external_procedures.sci); each
+;; calls thunk_<name> in host-llasm.c with the CPU block and returns to the game's caller.
+macro HOST_THUNK name
+funcv thunk_\name $
+proc \name
+    call thunk_\name $
+    POP tmp1
+    tcall tmp1
+endp
+endm
+
+HOST_THUNK win_register_timer
+HOST_THUNK win_set_timer_period
+HOST_THUNK win_set_timer_frequency
+HOST_THUNK win_start_timer
+HOST_THUNK win_release_timer
+HOST_THUNK win_audio_shutdown
+HOST_THUNK win_exit_game
+HOST_THUNK win_install_digital
+HOST_THUNK win_install_midi
+HOST_THUNK win_alloc_sample
+HOST_THUNK win_init_sample
+HOST_THUNK win_sample_address
+HOST_THUNK win_sample_type
+HOST_THUNK win_start_sample
+HOST_THUNK win_end_sample
+HOST_THUNK win_sample_rate
+HOST_THUNK win_sample_volume
+HOST_THUNK win_sample_loops
+HOST_THUNK win_sample_status
+HOST_THUNK win_sample_ready
+HOST_THUNK win_sample_load
+HOST_THUNK win_digital_volume
+HOST_THUNK win_midi_volume
+HOST_THUNK win_alloc_sequence
+HOST_THUNK win_init_sequence
+HOST_THUNK win_start_sequence
+HOST_THUNK win_end_sequence
+HOST_THUNK win_sequence_volume
+HOST_THUNK win_sequence_status
+HOST_THUNK win_sequence_position
+
+;; the game's keyed sprite copy, in C for speed (host-llasm.c, thunk_ja_blit_keyed)
+HOST_THUNK ja_blit_keyed

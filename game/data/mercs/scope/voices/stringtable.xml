@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 1 -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"An exceptionally high number of mercenaries have died under your command. I think I'll play it safe and decline!"</English><German>"Ungewöhnlich viele Söldner sind unter Ihrem Kommando gestorben. Ich gehe besser auf Nummer Sicher und schlage Ihr Angebot ab!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"Assignments with you appear to be little more than short stopovers. I'll have to decline, I'm looking for an assignment with substance."</English><German>"Einsätze mit Ihrem Team dauern meist nicht länger als ein Kurzurlaub. Ich muß absagen, ich suche nach einer Aufgabe, die mich fordert." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"I'm declining! You do not appear to be the objective-driven commander I'm in search of. Or at least not one who's very successful."</English><German>"Nein, lieber nicht! Sie sind nicht der zielstrebige Commander, den ich mir vorstelle. Oder zumindest kein sehr erfolgreicher." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"If I recall correctly, you and I had some problems and parted ways. I have no intention of reliving the experience."</English><German>"Wenn ich mich recht erinnere, hatten wir beide ein paar Problemchen und gingen daher getrennte Wege. Ich habe nicht die Absicht, diese Erinnerun- gen aufleben zu lassen." </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"I just arrived! What precisely is going on?"</English><German>"Ich bin gerade angekommen! Was ist hier eigentlich los?" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"I am anxious to get out there. Every assignment is another opportunity to stay sharp!"</English><German>"Ich bin schon ganz verrückt darauf. Jeder Einsatz ist eine gute Gelegenheit, fit zu bleiben!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"Detected an enemy. Remain unnoticed!"</English><German>"Feind gesichtet! Bin unentdeckt!" </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"I'm under fire."</English><German>"Auf mich wird gefeuert." </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"I have encountered resistance."</English><German>"Stoße hier auf Widerstand." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"I've discovered something of interest."</English><German>"Hier ist was von Interesse." </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"The earth shows the classic signs of an attempt at concealment."</English><German>"Der Boden hat die klassischen Anzeichen einer Falle." </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Request ammunition."</English><German>"Bitte um Munition." </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"I apologize, but I must inquire as to why you chose me of all people?"</English><German>"Tut mir leid, aber wieso haben Sie gerade mich ausgewählt?" </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"We'll have to fall into formation if we're pulling out."</English><German>"Wir müssen uns erst formieren, bevor wir ausrücken." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"I have never been allowed this opportunity before."</English><German>"Diese Möglichkeit wurde mir voher nie gewährt." </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Give my dog...tags to my father, I'm not going to make it."</English><German>"Sagt meinem Vater, er soll sich um den Hund kümmern. Ich schaff's nicht." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I'm unable...to stay afloat much longer, Commander!"</English><German>"Ich ... kann mich nicht über Wasser halten, Commander!" </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Sorry Commander, could you reissue my orders?"</English><German>"Tut mir leid, Commander, könnten Sie das wiederholen?" </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Only two men have ever pulled that stunt on me. One I married... The other I killed!"</English><German>"Das haben nur zwei Männer bei mir versucht. Einen hab ich geheiratet. Den anderen umgebracht!" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"This equipment is substandard."</English><German>"Diese Ausrüstung liegt unter dem Durchschnitt." </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Biscuits! My gun appears to have jammed!"</English><German>"Mist! Mein Gewehr hat sich verklemmt!" </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"It requires the expertise of someone well versed in explosives."</English><German>"Hier muß jemand ran, der was von Sprengstoff versteht." </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"I hope you are as pleased with the outcome as I, Commander."</English><German>"Hoffe, Sie sind genauso zufrieden wie ich, Commander." </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"I am unable to move it."</English><German>"Bewegt sich kein Stück." </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Request a respite."</English><German>"Bitte um Verschnaufpause." </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"I believe our allotted time will be expiring shortly."</English><German>"Ich glaub, wir haben nicht mehr viel Zeit zur Verfügung." </German></Key>
+    <!-- Deadly Games line 1 -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"I am concerned about the extreme number of casualties we're suffering. Concerned enough to leave until I hear of a significant decrease."</English><German>"Ich bin besorgt über die extrem hohen Verluste im Feld. Jedenfalls besorgt genug, daß ich erst zurückkomme, wenn sich etwas ganz Entscheiden- des geändert hat!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"Assemble a team you are prepared to build into a cohesive unit and perhaps I will return. For the moment, I can't handle all these personnel changes."</English><German>"Wenn Sie es geschafft haben, eine Einheit zu- sammenzustellen, bin ich vielleicht bereit zu- rückzukommen. Im Mo- ment habe ich genug von dem Personalwechsel." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"I'm afraid... I can stay with you no longer. I was hoping you were capable of commanding a unit to success."</English><German>"Ich fürchte ... ich kann nicht länger bleiben. Ich hatte gehofft, Sie seien in der Lage, eine Truppe zum Erfolg zu führen." </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"An unexpected emergency has come up. It seems my eldest son is running an extremely high fever, and I am needed at home immediately."</English><German>"Ein Notfall! Sieht aus, als hätte mein ältester Sohn extrem hohes Fieber. Ich muß mich umgehend auf den Weg nach Hause machen!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"I can live with that."</English><German>"Damit kann ich leben." </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"I'm afraid I'm not familiar with your record. Establish yourself first, and I shall consider your offer."</English><German>"Ich fürchte, ich kenne Ihre Akte nicht. Stellen Sie sich zuerst ein, und ich werde Ihr Angebot in Betracht ziehen."</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"I'll have to decline. You have a reputation for not paying your mercenaries, and I have children to feed."</English><German>"Du hast den Ruf, deine Söldner nicht zu bezahlen, und ich habe Kinder zu ernähren."</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"You dismissed MEMBER without cause. I'll consider it, but only at double my usual fee."</English><German>"Du hast MEMBER ohne Grund entlassen. Ich werde es in Betracht ziehen, aber nur bei doppelter Gebühr."</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"I'll have to decline. The disposal of MEMBER was a disgrace, and I shan't serve under such a command."</English><German>"Die Entsorgung von MEMBER war eine Schande, und ich werde nicht unter einem solchen Befehl dienen."</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me money. I'll consider returning, provided you pay triple the amount owed, in advance."</English><German>"Du schuldest mir immer noch Geld. Ich werde darüber nachdenken, zurückzukommen, vorausgesetzt du bezahlst den dreifachen geschuldeten Betrag im Voraus."</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was there, and I witnessed what happened to MEMBER. I have no intention of returning."</English><German>"Ich war dort, und ich habe erlebt, was mit MEMBER passiert ist. Ich habe nicht die Absicht, zurückzukehren."</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Thank you for settling the account. However, I've decided to decline. Cheerio!"</English><German>"Vielen Dank für die Abrechnung. Allerdings habe ich beschlossen, ablehnen. Cheerio!"</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"We're too late, Commander... Brenda Richards has just been killed!"</English><German>"Wir sind zu spät, Commander... Brenda Richards wurde gerade getötet!"</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Biscuits! That was entirely unnecessary!"</English><German>"Biskuits! Das war völlig unnötig!"</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"We have wounded, Commander. I won't pull out until they've been attended to."</English><German>"Wir haben verwundet, Commander. Ich werde nicht rausziehen, bis sie versorgt wurden."</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"I've discovered something of interest. I believe this is the device Jack is after."</English><German>"Ich habe etwas Interessantes gefunden. Ich glaube, das ist das Gerät, das Jack sucht."</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"I've located Brenda, Commander. I regret to report she's been dead for some time."</English><German>"Ich habe Brenda gefunden, Commander. Ich bedauere, dass sie seit einiger Zeit tot ist."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"A lab coat. It most likely belongs to Doctor Richards. They've taken her."</English><German>"Ein Labormantel, der wahrscheinlich Doktor Richards gehört, sie haben sie mitgenommen."</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"I've located Brenda Richards, Commander! She's alive!"</English><German>"Ich habe Brenda Richards gefunden, Commander! Sie lebt!"</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Someone will have to escort her back to the compound."</English><German>"Jemand muss sie zurück zur Basis begleiten."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll escort her, Commander. She'll be quite safe with me."</English><German>"Ich eskortiere sie, Commander. Sie wird bei mir sicher sein."</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've secured the sapling. Request we withdraw immediately!"</English><German>"Ich habe das Säubern gesichert. Bitten wir uns sofort zurückzuziehen!"</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"The building's been rigged, Commander! We must evacuate at once!"</English><German>"Das Gebäude wurde manipuliert, Commander! Wir müssen sofort evakuieren!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"Objective accomplished, Commander! The island is ours!"</English><German>"Ziel erreicht, Commander, die Insel gehört uns!"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Commander, this should be delivered to the compound immediately."</English><German>"Commander, das sollte sofort an die Verbindung geliefert werden."</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"I was led to believe I'd be paid, Commander. This is entirely unacceptable!"</English><German>"Ich wurde zu der Annahme gebracht, dass ich bezahlt werde, Commander. Das ist völlig inakzeptabel!"</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"Too many mercenaries are going unpaid. I'm leaving before I find myself among them."</English><German>"Zu viele Söldner werden unbezahlt. Ich gehe, bevor ich mich unter ihnen wiederfinde."</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"I saw what was done to MEMBER. It was a disgrace, and I'm afraid I can stay with you no longer."</English><German>"Ich sah, was MEMBER angetan wurde. Es war eine Schande, und ich fürchte, ich kann nicht mehr bei dir bleiben."</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"I'm afraid that offer is quite inadequate, Commander."</English><German>"Ich fürchte, dieses Angebot ist ziemlich unzureichend, Commander."</German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Since I'm relatively new, and seeing that Sidney found you to be a suitable employer, I'll place my faith in his judgement."</English><German>"Da ich relativ neu bin und Sidney mir sagte, Sie seien ein angenehmer Arbeitgeber, will ich mich ganz nach seinem Urteil richten." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"I've only know Sidney Nettleson for a short time. Yet, the news of his death disturbs me as if I had known him all my life."</English><German>"Ich kannte Sidney Nettleson noch nicht lange. Doch die Nachricht von seinem Tod schockt mich, als wären wir alte Freunde." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Are you quite sure? I haven't a clear shot from here."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,11 @@
+--- third_party/SR/SR/SR_defs.h
++++ SR_defs.h (llasm build)
+@@ -45,7 +45,7 @@
+ #define OUT_LLASM 7
+ #define OUT_X64 8
+ 
+-#define OUTPUT_TYPE  OUT_X86
++#define OUTPUT_TYPE  OUT_LLASM
+ 
+ 
+ #if (OUTPUT_TYPE != OUT_ORIG)

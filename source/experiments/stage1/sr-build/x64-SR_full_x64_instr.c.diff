@@ -1,0 +1,15 @@
+--- third_party/SR/SR/SR_full_x64_instr.c
++++ sr-src-x64/SR_full_x64_instr.c
+@@ -1660,8 +1660,10 @@
+ 
+         default:
+             fprintf(stderr, "Error: unknown instruction - %i - %i - %s\n", Entry, (unsigned int)cur_ofs, output->str);
+-
+-            return 5;
++            /* stage1 diagnostic: list every unsupported instruction in one pass instead of stopping */
++            fprintf(stderr, "UNSUPPORTED loc_%X,%u\n", (unsigned int)(section[Entry].start + cur_ofs), (unsigned int)(output->len + 1));
++            OUTPUT_STRING("ud2 ; UNSUPPORTED_X64");
++            break;
+     }
+ 
+     if (cOutput[0] != 0)

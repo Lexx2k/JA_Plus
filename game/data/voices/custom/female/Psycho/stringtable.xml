@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One visitor. He hasn't noticed his hostess."</English><German>"Ein Besucher. Er hat seine Gastgeberin nicht bemerkt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Oh, how rude! They're shooting at me!"</English><German>"Wie unhöflich! Die schießen auf mich!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Guests already? I haven't even put the kettle on."</English><German>"Gäste schon? Ich habe noch nicht mal den Wasserkocher aufgemacht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Someone left me a present."</English><German>"Jemand hat mir ein Geschenk hinterlassen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Mind the soil there. Somebody's been gardening without permission."</English><German>"Pass auf die Erde auf. Da hat wohl jemand ungefragt gegärtnert."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Ammunition, please. I've quite run through mine."</English><German>"Die Munition, bitte. Ich bin durch meine gelaufen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Well. Let's pretend you didn't see that."</English><German>"Nun, tun wir so, als hätten Sie das nicht gesehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Leaving without me? After all the fun we've had?"</English><German>"Leaving ohne mich? Nach all dem Spaß, den wir hatten?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Darling, that's one of ours. Do look at the face."</English><German>"Darling, das ist einer von uns. Schau dir das Gesicht an."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Would you stay? I don't care to die among strangers."</English><German>"Würden Sie bleiben? Ich will nicht unter Fremden sterben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"A hand, please! The water's over my head!"</English><German>"Eine Hand, bitte! Das Wasser ist über meinem Kopf!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda? Your father sent us. Oh. She can't hear me."</English><German>"Brenda? Dein Vater hat uns geschickt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"I should have brought something to cover her with."</English><German>"Ich hätte etwas mitbringen sollen, um sie zu bedecken."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"You'll have to find me another way in."</English><German>"Du wirst mich einen anderen Weg finden müssen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Take your hand away. Thank you."</English><German>"Nimm deine Hand weg. Danke."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Broken. And it was such a pretty little thing."</English><German>"Broken. Und es war so ein hübsches kleines Ding."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My gun has chosen this moment to sulk."</English><German>"Meine Waffe hat diesen Moment gewählt, um zu saufen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Our wounded are coming too. I'll wait while you fetch them."</English><German>"Die Verwundeten nehmen wir mit. Ich warte, bis du sie geholt hast."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"The missing purifier. Jack owes me a very nice cup of tea."</English><German>"Der fehlende Reiniger. Dafür schuldet Jack mir eine richtig gute Tasse Tee."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"A trap. Someone went to a great deal of trouble over that."</English><German>"Eine Falle. Da hat sich jemand viel Mühe gemacht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda. She's been here for days. Please close the door."</English><German>"Das ist Brenda. Sie liegt schon seit Tagen hier. Mach bitte die Tür zu."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"That's Brenda's coat. Whoever took her wasn't gentle."</English><German>"Das ist Brendas Mantel. Wer auch immer sie mitgenommen hat, war nicht sanft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"All clear. What a pity. I was enjoying their company."</English><German>"Alles klar. Schade, ich habe ihre Gesellschaft genossen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"This lock simply refuses to receive visitors."</English><German>"Dieses Schloss weigert sich einfach, Besucher zu empfangen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Hello, Brenda. Jack sent us. You're quite safe now."</English><German>"Hallo, Brenda. Jack hat uns geschickt. Du bist jetzt ganz sicher."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Somebody walk Brenda home. She shouldn't be alone today."</English><German>"Jemand geht Brenda nach Hause. Sie sollte heute nicht allein sein."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Take my arm, Brenda. Your father is expecting us."</English><German>"Nimm meinen Arm, Brenda, dein Vater erwartet uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"The little tree is coming with me. Kindly make room."</English><German>"Der kleine Baum kommt mit mir, macht Platz."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Outside, everyone! This building is about to go up!"</English><German>"Aussen, alle! Dieses Gebäude wird gleich hochgehen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We've won. I think I'll keep the date in my diary."</English><German>"Wir haben gewonnen. Ich denke, ich werde das Datum in meinem Tagebuch behalten."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"A moment to catch my breath. Then you may have me back."</English><German>"Ein Moment, um zu atmen, dann hast du mich wieder."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack should read this journal before anybody else gets ideas."</English><German>"Jack sollte dieses Tagebuch lesen, bevor jemand andere Ideen bekommt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Evening already. Let's get home before they set a place for us."</English><German>"Abend schon. Gehen wir nach Hause, bevor sie uns einen Platz einräumen."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"With pleasure."</English><German>"Mit Vergnügen."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Exquisite."</English><German>"Exquisit."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"How tiresome."</English><German>"Wie ermüdend."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing for me."</English><German>"Nichts für mich."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Quite empty."</English><German>"Ganz leer."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Yes, darling?"</English><German>"Ja, Liebling?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Lucky for him, there's something in the way."</English></Key>
+  </Package>
+</Project>

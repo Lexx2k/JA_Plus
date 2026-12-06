@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I'll join, but only because Mike's on the team. The opportunity to work with someone of Mike's caliber doesn't happen very often."</English><German>"Ich bin dabei, aber nur weil Mike im Team ist. Man hat nicht oft Gelegenheit, mit einem von Mikes Kaliber zusammenzuarbeiten." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"The almighty Mike is dead?"</English><German>"Der allmächtige Mike ist tot?" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich werde nicht kommen! Was mich betrifft, muß ich sagen, daß bei Ihnen die Verlustrate zu hoch ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Ich werde nicht kommen! Ich bin Söldner aus Leidenschaft und ich suche einen engagierten Auftraggeber! Ihr Rein-Raus-Prinzip bringt es nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER erscheint mir glaubhaft! Ich komme, aber nur zum doppelten Preis!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Wenn es in den alten Tagen einen erwischte, gab es eine Kutsche, eine trauernde Witwe und ein großes Grab! Und wie erging es MEMBER?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie haben Nerven, Kerl, mich überhaupt nochmal auf Metavira anzusprechen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Gut! Man kriegt hier einfach keinen anständigen Kaffee und keine vernünftigen Donuts!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ja... Ich bin dabei! Gibt es auf Metavira eigentlich schon eine Bäckerei?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Muß ich meine alten Kontakte in gewissen Kreisen bemühen, oder zahlen Sie mir das Dreifache von dem, was Sie mir schulden?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Oh, ja! Nochmal zurück? Ich soll das Wasser trinken, in das Sie MEMBER geworfen haben? Die Leiche sieht inzwischen bestimmt sehr ansehnlich aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Okay! Ich vergesse meine Kontakte, aber ich komme nicht zurück und Sie kriegen Ihr Geld nicht wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe einen Gegner überrascht. Ich will ihn erledigen, ehe ich ihn jagen muß!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Gegner in Reichweite! Und er schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Keine Sorge! Der Kerl kann nichts von dem, was einige von den echten Gegnern konnten, die ich versorgt habe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier ist was!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Könnte gefährlich sein hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Kugeln her! Je eher - desto besser!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich hab's versucht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Kann was dauern, aber ich ich hole Euch schon ein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Kein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich bin eine Zielscheibe hier! Kann nicht mehr hoch... Blute überall... Ich bin erledigt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich kann nicht schwimmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Ich hätte nicht gedacht, daß sie es tun. Wir hatten sie schon. Ein paar Minuten früher... Wer weiß?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Hatte Lucas Santino nicht etwas mit dem Opfer, oder so?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich habe einen schlechten Tag... Ich brauche Hilfe." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Alles Muskeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich weiß nicht, aber es will einfach nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Das ist extrem ärgerlich! Ich kriege keinen Schuß aus dieser Waffe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir gehen alle zusammen, und das heißt mit den Verwundeten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Das sieht ziemlich interessant aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Sieht übel aus." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sieht nach dem üblichen Mord aus. Ich behaupte, daß die Richards mindestens schon 48 Stunden hier liegt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das ist alles, was ich an Beweisen brauche." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich denke, wir haben es mal wieder geschafft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Da wollte jemand nicht, daß wir es aufkriegen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Brenda Richards lebt und steht unter meinem Schutz." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Einer sollte sicherstellen, daß sie sicher im Lager ankommt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich mache es! Ich habe in einem Zeugenschutzprogramm gearbeitet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich habe den Fallowsetzling!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier liegt bald alles in Schutt und Asche!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Das schreit nach einer Feier! Vielleicht ein nettes Essen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich sollte ein paar Pfunde loswerden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir sollten das pronto zu Jack bringen. Los, zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Ist bald dunkel. Wir sollten zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Gut, daß ich noch meine Polizeipension habe, um mich über Wasser zu halten. Es gibt einfach zu viele Versager wie Sie da draußen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Gefahr ist zwar mein Geschäft, aber nicht meine Lieblingsbeschäftigung! Hier bin ich mit dem Sterben einfach nicht einverstanden! Ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Das ist ja lächerlich! Sie können nicht ständig das Team umstellen! Das ist einfach zu gefährlich. Ich komme wieder, wenn sich die Lage hier gebessert hat!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich habe bisher nur Gerüchte über Wasserleichen gehört. Aber nachdem ich gesehen habe, was mit MEMBER passiert ist, sind meine schlimmsten Befürchtungen Wahrheit geworden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich habe noch nie soviel Geld gemacht! Das wird eine Riesenfeier auf dem Festland geben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay! Ich bleibe beim Team!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Hmm... vielleicht wäre es einen Versuch wert..." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"It'll take me a minute to get a better shot."</English></Key>
+  </Package>
+</Project>

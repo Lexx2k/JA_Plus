@@ -1,0 +1,37 @@
+# save combat-1
+# windows
+# env JA_AUTOAIM_LOG=1
+# Jimmy crouches, then turns with Look. Check state 5 and the 2 AP crouch cost
+# before the next Look click raises the gun.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+18000 key 112 0
+20500 move 454 170
+21000 rdown 454 170
+22100 rup 454 170
+22600 down 454 170
+22900 up 454 170
+25000 capture 9 0
+26000 move 400 240
+26500 key 76 0
+28000 capture 1 0
+29000 down 400 240
+30300 up 400 240
+32500 capture 2 0
+32700 rdown 400 240
+32900 rup 400 240
+33200 key 76 0
+34000 down 400 240
+34300 up 400 240
+37000 capture 3 0
+38000 key 76 0
+39000 down 400 240
+39300 up 400 240
+40000 rdown 400 240
+40300 rup 400 240
+41000 capture 4 0
+42000 close 0 0

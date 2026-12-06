@@ -1,0 +1,17 @@
+# save combat-1
+# Solo Shift-click with Y off. The portrait should have no sneak bootprints before, during or after movement.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+25000 capture 1 0
+28200 move 350 148
+28800 sdown 350 148
+29000 up 350 148
+29800 sdown 350 148
+30100 up 350 148
+30385 capture 30385 0
+34000 capture 3 0
+45500 close 0 0

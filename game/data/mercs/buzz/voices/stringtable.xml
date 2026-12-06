@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_AIM_7"><English>"I was there and I left your outfit 'cause you hired that unladylike Stella. She's a no-good rebel rouser whom I still refuse to work with."</English><German>"Ich war dort und hab Ihren Verein verlassen, denn Sie haben diese burschikose Stella eingestellt. Mit dieser Dampfwalze arbeite ich nicht." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"Our association was terribly short. Far too short for me to ever consider returning."</English><German>"Unsere Verbindung war nicht von Dauer. Zu kurz, als daß ich überlegen würde, es noch einmal zu versuchen." </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"Just wait till I tell Lynx..."</English><German>"Wenn ich das Lynx erzähle ..." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"I can't wait to get there and make my daddy proud."</English><German>"Ich kann es gar nicht mehr abwarten. Mensch, wird Papa stolz sein." </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"I've spotted an enemy who hasn't spotted me."</English><German>"Hier ist ein Feind, der mich noch nicht gesichtet hat." </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Feeling heat!"</English><German>"Mir wird hier langsam heiß!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Enemies over here!"</English><German>"Hier drüben sind Feinde!" </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"There appears to be something here."</English><German>"Hier scheint irgendwas zu sein." </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Somebody's been doing some suspicious digging here."</English><German>"Irgendwer hat hier verdächtige Spuren im Boden hinterlassen." </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Have a serious shortage of ammo."</English><German>"Ernsthafter Mangel an Munition." </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"It's your mistake! You never should have asked me."</English><German>"Das ist Ihr Fehler! Sie hätten mir nie den Befehl geben dürfen." </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Through hell and high water this squad stays together. I'll need to rendez-vous with the rest of 'em."</English><German>"Diese Einheit geht zusammen durch Himmel und Hölle! Außerdem bin ich noch nicht mit jedem ausgewesen." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"I get a special kick out of it when they're on our own team!"</English><German>"Leute aus dem eigenen Team bringen überhaupt erst den richtigen Kick!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"My injuries...are too severe... Just tell Lynx... Larry... Bud... Reuban... Speck and all the others...that I love them...all."</English><German>"Ich bin ... zu schwer verwundet ... Sagt Lynx ... Larry ... Bud ... Reuban ... Speck und all den anderen, ich liebe ... sie alle." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Exhaustion has taken over... Don't know how long I can hang on..."</English><German>"Werde von Erschöpfung überwältigt. Weiß nicht, wie lang ich noch aushalte." </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"I'm awfully sorry, but I'm awful lost!"</English><German>"Tut mir schrecklich leid, aber ich hab mich schrecklich verlaufen!" </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Well... I've never refused anyone yet!"</English><German>"Tja ... Bisher hab ich noch nie nein gesagt!" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Why... This thing's useless!"</English><German>"Was soll ich damit anfangen?" </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My firearm is jammed."</English><German>"Meine Waffe ist blockiert." </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"I know enough about explosives not to touch it."</English><German>"Ich weiß nicht genug über Sprengstoff, um das anzufassen." </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Another sortie, another story for my diary."</English><German>"Ein weiterer Einsatz, ein weiterer Eintrag in mein Tagebuch." </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"It needs someone stronger than I."</English><German>"Da muß einer ran, der stärker ist als ich." </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"I'm panting like a dog!"</English><German>"Ich hechel schon wie ein Hund!" </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"How we all doing on time?"</English><German>"Liegen wir noch in der Zeit?" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_PST_6"><English>"I don't know who that bossy Stella thinks she is, but she better leave this place before she gets the chance to bark out another order, or I am."</English><German>"Was denkt Stella, dieses Großmaul, eigentlich, wer sie ist? Sie sollte diesen Ort verlassen, bevor sie noch mal die Chance kriegt, die Schnauze auf- zureißen, sonst gehe ich!" </German></Key>
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_PST_7"><English>"I don't want you to count on it, but every once in awhile I might slip you some news. Did you know for instance that..."</English><German>"Ich kann zwar nichts versprechen, aber ab und zu könnte ich Ihnen doch den neuesten Tratsch zuflüstern. Wußten Sie z. B., daß ..." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_PST_8"><English>"MEMBER is so worried about dying that quitting has become a serious possibility?</English><German>"MEMBER so eine Angst hat zu sterben, daß jetzt endgültig mit allem Schluß sein soll?" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_PST_9"><English>"MEMBER may hit the road if you fire another mercenary?"</English><German>"MEMBER diese Einheit verläßt, wenn noch ein einziger gefeuert wird?" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_PST_10"><English>"If you fail on the next outing, MEMBER is going home?"</English><German>"MEMBER geht, wenn Sie die nächste Mission nicht gewinnen?" </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"Now I can finally make the down payment on that condo I've had my eye on!"</English><German>"Jetzt kann ich endlich diese Eigentumswohnung anzahlen, auf die ich schon so lange ein Auge habe!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"Okay... It's resolved!"</English><German>"Okay ... Beschlossene Sache!" </German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Why... I have my reservations about you. But Lynx is on your team, and I couldn't possibly miss that chapter. I'll come."</English><German>"Na ja ... Ich habe meine Zweifel an dir. Aber Lynx ist dabei, und dieses Kapitel lasse ich mir nicht entgehen. Ich komme."</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Lynx croaking ain't square! My book `Under Cover, Under Lynx' was going to the top... It was going to be a bestseller."</English><German>"Wieso mußte grad Lynx draufgehen? Mein Buch 'Under Cover, under Lynx' wär ein Bestseller geworden! Das weiß ich!" </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"I'm awfully sorry, but I know nothing about you yet. Make a name for yourself first, and then we'll talk."</English><German>"Es tut mir schrecklich leid, aber ich weiß noch nichts über dich. Mach dir zuerst einen Namen und dann reden wir."</German></Key>
+    <!-- A.I.M.: refuses, too many of the player's mercs have died -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"Why... Your mercenaries are dropping like flies! I'd rather write about a war than die in one."</English><German>"Warum... Ihre Söldner fallen wie Fliegen! Ich würde lieber über einen Krieg schreiben, als in einem zu sterben."</German></Key>
+    <!-- A.I.M.: refuses, the player changes the team too often -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"You change your team more often than I change chapters! I'm looking for something steadier."</English><German>"Du wechselst dein Team öfter, als ich Kapitel ändere! Ich suche etwas Stabileres."</German></Key>
+    <!-- A.I.M.: refuses, the player keeps losing (losing streak) -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"Ha! Losing, losing and more losing... That's hardly the stuff bestsellers are made of!"</English><German>"Ha! Verlieren, verlieren und mehr verlieren... Das ist kaum das Zeug, aus dem Bestseller gemacht sind!"</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"I'm afraid not. A girl has to eat, and your people don't seem to be getting paid!"</English><German>"Ich fürchte nicht. Ein Mädchen muss essen, und deine Leute scheinen nicht bezahlt zu werden!"</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"You fired MEMBER, and so quickly! If you want me, it will be double my usual fee."</English><German>"Du hast MEMBER gefeuert, und so schnell! Wenn du mich willst, wird es mein übliches Honorar verdoppeln."</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"I heard what you did with MEMBER. Why... That's hardly a decent burial! I won't work for you."</English><German>"Ich habe gehört, was du mit MEMBER gemacht hast. Warum... das ist kaum ein anständiges Begräbnis! Ich werde nicht für dich arbeiten."</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me money. For a markswoman like myself, it's triple what you owe, in advance."</English><German>"Du schuldest mir immer noch Geld. Für eine Schützin wie mich ist es dreifach, was du im Voraus schuldest."</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was there when MEMBER was disposed of. It's a chapter I'd sooner forget!"</English><German>"Ich war dort, als MEMBER entsorgt wurde. Es ist ein Kapitel, das ich früher vergessen würde!"</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Thank you for the money... But I've decided to stay home and finish my novel."</English><German>"Danke für das Geld, aber ich habe beschlossen, zu Hause zu bleiben und meinen Roman zu beenden."</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"We're too late! Brenda's dead! I could never have written anything this cruel..."</English><German>"Wir sind zu spät! Brenda ist tot! Ich hätte nie etwas so Grausames schreiben können..."</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"It wasn't supposed to turn out this way."</English><German>"Es sollte nicht so ausgehen."</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"We can't leave the wounded behind! It simply isn't done!"</English><German>"Wir können die Verwundeten nicht zurücklassen! Es ist einfach nicht getan!"</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"There appears to be something here... It must be the device Jack's after."</English><German>"Es scheint hier etwas zu geben... es muss das Gerät nach dem Jack sein."</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda... She's been dead for days. They simply dumped her here."</English><German>"Es ist Brenda... sie ist seit Tagen tot. Sie haben sie einfach hier abserviert."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Why... This must be Brenda's lab coat. They've taken her!"</English><German>"Das muss Brendas Labormantel sein, sie haben sie mitgenommen!"</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"I found her! Brenda's alive! What a chapter this will make!"</English><German>"Ich habe sie gefunden! Brenda lebt! Was für ein Kapitel wird das machen!"</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Someone will have to escort her back to the compound."</English><German>"Jemand muss sie zurück zur Basis begleiten."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll take her. She'll be safe with a markswoman like me."</English><German>"Ich nehme sie mit, sie ist sicher bei einer Scharfschützin wie mir."</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the sapling! Now let's get out of here!"</English><German>"Ich habe das Säubern! Jetzt lass uns hier verschwinden!"</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Santino's rigged the building! It's going to blow!"</English><German>"Santino hat das Gebäude manipuliert! Es wird sprengen!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! I could not have written a better ending myself!"</English><German>"Wir haben es geschafft! Ich hätte selbst kein besseres Ende schreiben können!"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack will want to see this immediately. We'd better head back."</English><German>"Jack wird das sofort sehen wollen, wir gehen besser zurück."</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"You're not paying me? Why... That's hardly reasonable!"</English><German>"Du bezahlst mich nicht? Na, das ist doch wohl nicht dein Ernst!"</German></Key>
+    <!-- end of day: quits, too many mercs are dying -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"Too many of us are dying. I'd like to live long enough to finish my book!"</English><German>"Zu viele von uns sterben. Ich möchte lange genug leben, um mein Buch zu beenden!"</German></Key>
+    <!-- end of day: quits, too many changes to the team -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"New faces every day! I can't keep the characters straight! I'm leaving."</English><German>"Neue Gesichter jeden Tag! Ich kann die Charaktere nicht gerade halten! Ich gehe."</German></Key>
+    <!-- end of day: quits, losing streak -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"Every day ends in defeat! That's no way to write a story. I'm going home."</English><German>"Jeder Tag endet in der Niederlage! So kann man keine Geschichte schreiben. Ich gehe nach Hause."</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"Too many people here aren't being paid! I'm leaving before it happens to me."</English><German>"Zu viele Leute hier werden nicht bezahlt! Ich gehe, bevor es mir passiert."</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"After what you did to MEMBER, I can't stay! It's simply unforgivable!"</English><German>"Nach dem, was du MEMBER angetan hast, kann ich nicht bleiben! Es ist einfach unverzeihlich!"</German></Key>
+    <!-- end of day, informer: MEMBER is unhappy that mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_11"><English>"MEMBER is fed up with all the people around here not getting paid?"</English><German>"MEMBER hat es satt, dass alle Leute hier nicht bezahlt werden?"</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"That's hardly reasonable! A markswoman of my caliber is worth far more."</English><German>"Das ist kaum vernünftig! Eine Scharfschützin meines Kalibers ist weit mehr wert."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"You serious? I can't get a shot through that."</English></Key>
+  </Package>
+</Project>

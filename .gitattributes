@@ -1,0 +1,17 @@
+# The patch scripts match multi-line text in the generated listing, which uses LF.
+# They must be checked out with LF on every system, whatever core.autocrlf says.
+*.ps1 text eol=lf
+*.json text eol=lf
+*.inc text eol=lf
+*.sci text eol=lf
+*.asm text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.sh text eol=lf
+CMakeLists.txt text eol=lf
+*.cmake text eol=lf
+# cmd.exe needs CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.llinc text eol=lf
+*.js text eol=lf

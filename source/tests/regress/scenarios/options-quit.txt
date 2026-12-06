@@ -1,0 +1,42 @@
+# save combat-1
+# windows
+# The settings screen's buttons (patch-options-screen, host-options-screen.c): loads the combat save,
+# opens the screen (OPT), SAVE opens the slot list (closed with Escape), LOAD opens the load list
+# (closed with Escape), then QUIT, YES to quitting and NO to saving. The main menu comes back.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+27000 move 426 12
+27300 down 426 12
+27450 up 426 12
+29000 move 96 366
+29300 down 96 366
+29450 up 96 366
+31000 capture 2 0
+32000 key 27 0
+34000 capture 3 0
+35000 move 426 12
+35300 down 426 12
+35450 up 426 12
+37000 move 244 366
+37300 down 244 366
+37450 up 244 366
+39000 capture 4 0
+40000 key 27 0
+42000 capture 5 0
+43000 move 426 12
+43300 down 426 12
+43450 up 426 12
+45000 move 394 366
+45300 down 394 366
+45450 up 394 366
+46800 key 89 0
+47500 capture 6 0
+49000 key 78 0
+52000 capture 7 0
+60000 capture 8 0
+62000 close 0 0

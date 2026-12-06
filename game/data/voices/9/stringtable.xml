@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Okay... But if Buzz wasn't on your team, I wouldn't be going."</English><German>"Okay ... Aber nur wegen Buzz. Sonst könnten Sie mich mal." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Not Buzz! She was writing a book about me!"</English><German>"Nein, nicht Buzz! Sie war dabei, ein Buch über mich zu schreiben!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ich akzeptiere keine neuen Aufträge, wenn ich die Situation und die Verantwortlichen nicht kenne. Bis sich das ändert, kann noch eine Weile vergehen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Ich glaube nicht... Der Tod wandelt auf Ihren Spuren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Söldner kommen und gehen... Was glauben Sie, was wir sind? Wanderameisen? Ich werde nicht an Ihrer Operation teilnehmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"So wie Sie daneben hauen, kann es doch niemand geben, der so verrückt ist, sich Ihnen anzuschließen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich habe nichts für Freiwilligenarbeit übrig - und Sie scheinen Probleme mit Leuten zu haben, die sich ihr Geld redlich verdient haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Ich bin nicht begeistert zu hören, daß Sie MEMBER gefeuert haben. Ich soll für Sie arbeiten? Zahlen Sie das Doppelte!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich kannte MEMBER! Sie scheinen nicht viel von Toten zu halten! Stören Sie mich nicht mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Nein! Dieser Smoke arbeitet immer noch für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Machen Sie ruhig weiter... Sie haben mich schon einmal ausgetrickst!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Kein Problem... Ich werde von diesem Ort sicher bald in einem Kommunistenblatt lesen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Schon unterwegs!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie haben mir einen Tagessold vorenthalten! Wenn Sie mich brauchen, zahlen Sie mir das Dreifache des Betrags... Sofort!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Warum stören Sie mich? Ich habe getan, was ich mit MEMBER tun sollte und will ich nur noch meine Ruhe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich habe das Geld - und Sie bekommen von mir ein freundliches: Auf Wiedersehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Habe einen Gegner gesehen. Ich könnte ihn erledigen, ohne daß er mich auch nur sieht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Werde befeuert... Ich will mich dafür erkenntlich zeigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Es regnet hier Blei, aber ich habe alles unter Kontrolle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich habe etwas gefunden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Meine Erfahrung rät mir, hier vorsichtig zu sein. Irgendwas stimmt hier nicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Munition!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Um ehrlich zu sein: Ich kann so etwas nicht sonderlich gut!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Nennen wir es einfach Übersicht... Aber ich gehe mit der Truppe, wenn sie hier abrückt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Schneehase oder einer von uns - kein Unterschied, nicht wahr?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Wenn ich bloß aufstehen könnte... Dann vielleicht... Doktor zu mir!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Keine Kraft mehr... Ich versuche es, so lang es geht, aber ich werde müde." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Skrupelloses Gesindel! Sie haben Brenda ermordet, sobald wir ihnen zu nahe gekommen waren..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Wir hätten sie schneller finden müssen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich habe die Orientierung verloren. Wo geht's lang?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Gib' mal Ruhe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding muß repariert werden... So ist es nutzlos!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich hasse es, wenn das passiert. Ich kenne viele Leute, die an unheilbarer Ladehemmung gestorben sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Ich verlasse den Sektor nur MIT den Verwundeten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Er hätte es zerstören sollen, solange er noch konnte." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Es ist heiß. Wenn ich vorsichtig bin, kann ich es vielleicht entschärfen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Brendas Leiche liegt schon eine Weile in der Sonne. Vielleicht schon ein paar Tage." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Da ist der Beweis: Sie haben sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich denke, der Sektor ist sauber." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Da rührt sich nichts." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir sind rechtzeitig... Brenda lebt noch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Sie braucht eine Eskorte zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Überlaßt das mir. Mit mir wird ihr schon nichts passieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich habe den Setzling!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Santino hat hier alles verdrahtet! Keine Zeit für große Parties..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Geschafft! Die Insel gehört uns!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich muß erstmal Luft holen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Zeit umzukehren. Jack wird das hier sehen wollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir brauchen einen sicheren Weg zurück. Gleich ist Sonnenuntergang." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Habe ich das richtig verstanden... ich lasse mir den Hintern wegschießen und Sie erzählen mir, daß ich dafür kein Geld bekomme?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich habe ja Verluste erwartet, aber bei Ihnen hat der Tod ja Hochsaison! Ich verschwinde, solange ich noch kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Niemand kann unter diesen Bedingungen arbeiten! Jedesmal, wenn ich mich an das Team gewöhnt habe, werfen Sie es um! Ich brauch' das nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Machen Sie Schluß mit dieser Verlierereinstellung! Vielleicht komme ich später wieder, aber jetzt bin ich raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Ich bin doch kein Freiwilliger! Bringen Sie Ihre Finanzen in Ordnung und dann reden wir nochmal!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich habe mit MEMBER getan, was Sie gesagt haben. Trotzdem muß ich immer daran denken, daß ich es hätte sein können. Ich muß einfach hier weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Ich hatte mit nie Probleme mit den anderen, bis ich Smoke Peterson traf. Der Kerl hat einen seltsamen Humor. Wenn Sie ihn nicht feuern, bin ich weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Das ist die Frau in New York, die ich schon immer mal besuchen wollte. Ich denke, ich habe jetzt genug Geld, um dahin zu kommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Für diese Summe vergesse ich eine ganze Menge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich habe Ihnen die Möglichkeit gegeben, die Situation zu bereinigen. Sie haben sie nicht genutzt!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"That's a hard shot, even for me."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Like I never see Larry...unless of course he needs money.So, I'll put aside my cares about you just to be like with my brother."</English><German>"Ich sehe Larry fast nie ... außer wenn er Geld braucht. Also schmeiße ich all meine Bedenken über Bord, damit ich meinen Bruder sehen kann." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"My brother's dead! Like... I'm going to throw up!"</English><German>"Mein Bruder ist tot! Ich glaub, mir wird schlecht!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Ich kann nicht bei Ihnen anfangen! Ich arbeite gerne im Team - doch Sie können nicht mal einen Kindergarten zusammenhalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Ich kann nicht! Irgendwas stimmt bei Ihnen nicht! Wie kommt es, daß so viele ohne Geld wieder nach Hause gehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER war eine Art Freund. Wenn meine Freunde... irgendwie gefeuert werden, Mann, verlange ich die doppelte Summe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich hörte, daß Sie mit Toten nicht gerade zimperlich sind. MEMBER zum Beispiel... Ich glaube nicht, daß ich jemals für Sie arbeiten werde." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Oh... irgendwie kann ich einfach nicht! Mein elender Bruder Gary arbeitet schon bei Ihnen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich habe schon mal für Sie gearbeitet! Irgendwie bin ich sicher, daß ich das nicht nochmal tun werde, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Es hat hier irgendwie nie Spaß gemacht ..." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Klar..." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Irgendwie kenne ich Sie, Mann... Sie schulden mir Geld! Ich will das Dreifache der Schulden, wenn Sie mich zurückhaben wollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Scheinbar werden Sie irgendwie alt... Sie denken, ich komme wieder, obwohl ich gesehen habe, was mit MEMBER passiert ist... Mir ist irgendwie immer noch ganz schlecht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich nehme Ihr Geld, Mann, aber die Küste ist in dieser Jahreszeit irgendwie einfach zu schön, als daß ich gehen würde." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Äh... Hier ist einer, aber er sieht mich nicht..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Äh... Ich werde beschossen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Äh... Ihr solltet das vielleicht wissen... Ich kämpfe hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Äh... Ich habe was gefunden." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Laßt uns aufpassen... Äh... Das könnte eine Falle sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche Mun! Äh... Es wird gefährlich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Äh... Ich hab's versucht. Normalerweise kein Problem." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Äh... Ihr müßt auf mich warten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Äh... Ich bin nicht glücklich darüber!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Äh... Ich sterbe... Ich brauche Hilfe..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe... Äh... Ich kann nicht schwimmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Das ist schrecklich. Ich hörte sie schreien... Äh... Jetzt ist sie tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Hmmmmm..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Äh... Ich bin verwirrt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Tut mir leid... Aber ich hab da schon jemand!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Äh... Es funktioniert nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Äh... Nicht gut. Meine Waffe feuert nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Äh... Wir können die Sterbenden nicht zurücklassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Jack wird sich bestimmt über dieses Mikro-Ding freuen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Äh... Das Ding sollte jemand verletzten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ohhhh Gooooott... Äh... Brenda Richards ist seit Wochen tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Äh... Das könnte ein Zeichen sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich sehe keine Gegner mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Äh... Das sitzt fest!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Das ist toll! Äh... Sie ist okay. Wir haben Brenda und sie ist okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Äh... Jemand sollte sie zurückbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Äh... Mache ich doch gern!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich will hier nur lebend rauskommen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Äh... Santino meint es ernst. Hier geht alles hoch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Das war wirklich toll... Wirklich toll..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Äh... Ich habe kein Problem mit Hitze, aber das hier ist brutal." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Äh... Wir müssen sofort ins Lager zurück. Jack wird das sehen wollen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Äh... Wir sollten ins Lager zurück, ehe es dunkel wird." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Das ist nicht fair! Ich meine... ich habe mein Leben für das Geld riskiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Tut mir leid... aber ich kann nicht bleiben! Ich arbeite im Team. Und hier gibt es kein stabiles Team." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Das ist eine ernste Sache. Lebt eigentlich noch jemand, der erwartet, daß Sie ihn bezahlen? Auf Wiedersehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich muß weg... Unglaublich... was Sie mit MEMBER gemacht haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Ich kann meinen Bruder Gary nicht leiden! Schicken Sie ihn sofort weg, oder ich werde gehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich brauche eine Boutique - und zwar sofort....!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Normalerweise bleibe ich bei meiner Meinung, aber ich nehme aus verschiedenen Gründen Ihr Angebot an." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Vielleicht... ich bin nicht sicher..." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Shoot, I need a little more of an opening."</English></Key>
+  </Package>
+</Project>

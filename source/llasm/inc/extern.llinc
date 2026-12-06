@@ -1,0 +1,7 @@
+;; extern.llinc for the Jagged Alliance llasm listing (C functions of source\host\host-llasm.c the
+;; listing calls; the procedures the profile redirects to are in ja-host.llinc)
+funcv SR_CheckTimer
+funcv ja_x87_frndint_void $
+funcv ja_x87_fpatan_void $
+extern ja_int386_vector
+funcv ja_tile_program $

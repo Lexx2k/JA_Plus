@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_AIM_7"><English>"I ain't going! I can't stand my kids! They're always looking for money or causing me grief. They're just like their spoiled little mother!"</English><German>"Ich gehe nicht! Ich hasse meine Blagen! Sie sind nur auf Geld aus und darauf, mir Kummer zu machen. Sie kommen genau nach ihrer verdorbenen Mutter!" </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"What do you think you are? Family? You piss me off, I don't go back!"</English><German>"Was glauben Sie, wer Sie sind? Ein Familienmitglied? Sie kotzen mich an, lassen Sie mich in Ruhe!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"The indecisiveness of the incompetent! It looks like it's my turn to pay."</English><German>"Die Unentschlossenheit des Inkompetenten! Sieht aus, als müßte ich jetzt dafür bezahlen." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"I can't think of a better way to put some distance between me and the family. I'm in!"</English><German>"Ich kann mir nichts Besseres vorstellen, um meine Familie etwas auf Distanz zu halten. Ich bin dabei!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"I could kill this reptile without being seen."</English><German>"Das Reptil hier könnt ich erlegen, ohne gesehen zu werden." </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"It's combat time!"</English><German>"Es ist Zunder-Zeit!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Encountered some renegades!"</English><German>"Bin hier über'n paar Kerle gestolpert!" </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Something here!"</English><German>"Hier gibt's was Interessantes!" </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Whoever attempted to boobytrap this area did a pitiful job of covering their tracks!"</English><German>"Wer auch immer versucht hat, hier 'ne Falle aufzustellen, hat seine Spuren verdammt schlecht verwischt!" </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Get me ammo now!"</English><German>"Bringen Sie mir Munition!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"It can happen to anyone."</English><German>"Das kann jedem passieren." </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"I never received the order!"</English><German>"Den Befehl muß ich überhört haben!" </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"It would make my day..."</English><German>"Das würd mir den ganzen Tag versüßen ..." </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Ain't gonna make it! Blood everywhere... Make sure my kids don't get a damn thing!"</English><German>"Ich schaff's nicht ... Überall ist Blut! Sorgt dafür, daß meine Kinder nicht einen müden Cent erben!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I'm losing strength... Feel weak... I can't swim anymore..."</English><German>"Mir geht die Kraft aus ... Ich ... kann ... nicht ... mehr ..." </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"I'm lost!"</English><German>"Ich hab mich verirrt!" </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"What the hell are you doing?"</English><German>"Was zur Hölle fummelst du da rum?" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"They don't make these things like they used to."</English><German>"Die Dinger sind auch nicht mehr das, was sie mal waren." </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Jammed gun!!!"</English><German>"Das Gewehr ist blockiert!!!" </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"It's gonna be dangerous!"</English><German>"Das könnte gefährlich werden!" </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Not too shabby for a rusty, old man!"</English><German>"Gar nicht schlecht für 'nen alten Mann!" </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"It won't give!"</English><German>"Das wird nichts!" </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"When do you get to rest in this man's army?"</English><German>"Machen wir denn hier nie 'ne Pause?" </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"It's coming down to the wire. Better watch the clock!"</English><German>"Es wird langsam Zeit! Sehen Sie mal auf die Uhr!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_PST_6"><English>"I can't stand being around my kids. They all drive me nuts! Do something about it, or I will."</English><German>"Ich ertrage es nicht, mit meinen Kindern zusammen zu sein. Jedes einzelne von Ihnen treibt mich in den Wahnsinn! Ändern Sie das - oder ich tue es!" </German></Key>
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_PST_7"><English>"Since you pay me a good buck, I'll tell you a few tales..."</English><German>"Sie bezahlen mich anständig - also erzähle ich Ihnen jetzt mal was ..." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_PST_8"><English>"MEMBER's talking about bugging out because of the casualty situation."</English><German>"MEMBER will sich aus dem Staub machen - zu viele Tote." </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_PST_9"><English>"MEMBER's harping about the rotation of personnel."</English><German>"MEMBER beschwert sich über den ständigen Personalwechsel." </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_PST_10"><English>"MEMBER's complaining about your lack of initiative."</English><German>"MEMBER beschwert sich über Ihre Unentschlossenheit." </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"I got back taxes to take care of... What would you do?"</English><German>"Ich habe zuviel gezahlte Steuern wiedergekriegt ... Was würden Sie damit machen?" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"Did I mention that Sam never visited me once while I was retired?"</English><German>"Habe ich eigentlich erwähnt, daß Sam mich nicht ein einziges Mal besucht hat, als ich für kurze Zeit aussetzen mußte?" </German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Blooming dogfish, your record's a mess, lightweight! But old Sammy's with you, and Sam and I go back thirty years. I'm coming!"</English><German>"Blooming dogfish, Ihre Platte ist ein Chaos, leicht! Aber der alte Sammy ist mit dir, und Sam und ich gehen zurück dreißig Jahre. Ich komme!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Old Sammy's been knocked off, huh. Well... We better win this thing in his honor!"</English><German>"So, so, der alte Sammy ist ausgeknipst worden. Tja ... Dann sollten wir das Ding zu seinen Ehren gewinnen!" </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"Never heard of you, lightweight. Get a few campaigns under your belt, then look up the Colonel."</English><German>"Niemals von Ihnen gehört, leichtgewichtig. Holen Sie sich ein paar Kampagnen unter Ihrem Gürtel, dann suchen Sie den Colonel."</German></Key>
+    <!-- A.I.M.: refuses, too many of the player's mercs have died -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"Blooming dogfish! You've lost more men than my old platoon! Get the body count down first."</English><German>"Donnerwetter! Du hast mehr Männer verloren als mein alter Zug. Sieh erst mal zu, dass weniger Leute sterben."</German></Key>
+    <!-- A.I.M.: refuses, the player changes the team too often -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"You shuffle your troops like a deck of cards! A unit's gotta stick together. I'll pass."</English><German>"Du mischst deine Truppen wie ein Kartenspiel! Eine Einheit muss zusammenhalten."</German></Key>
+    <!-- A.I.M.: refuses, the player keeps losing (losing streak) -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"I didn't come out of retirement to sign on with a loser! Win a few, then call me."</English><German>"Ich bin nicht aus dem Ruhestand gekommen, um mit einem Verlierer zu unterschreiben! Win ein paar, dann rufen Sie mich an."</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"I ain't going! You stiff your people, and this Roachburn don't work for free!"</English><German>"Ich gehe nicht! Du verstehst deine Leute, und dieser Roachburn arbeitet nicht umsonst!"</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"You gave MEMBER the boot! If you want the Colonel, it's gonna cost you double!"</English><German>"Du hast MEMBER den Stiefel gegeben! Wenn du den Colonel willst, kostet es dich das Doppelte!"</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"I've buried a lot of men, but never the way you did MEMBER! Don't call me again!"</English><German>"Ich habe viele Männer begraben, aber nie so, wie du es getan hast, MEMBER! Ruf mich nicht wieder an!"</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me, lightweight! Triple it, up front, and the Colonel's back in business."</English><German>"Sie schulden mir immer noch, leichtgewichtig! Triple es, vorne, und der Colonel ist wieder im Geschäft."</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was there, remember? I saw what you did to MEMBER! The answer's no!"</English><German>"Ich war da, erinnerst du dich? Ich sah, was du MEMBER angetan hast! Die Antwort ist nein!"</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Thanks for the money. But I'm too old to make the same mistake twice!"</English><German>"Danke für das Geld. Aber ich bin zu alt, um den gleichen Fehler zweimal zu machen!"</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Blooming dogfish! They killed Brenda right under our noses!"</English><German>"Sie haben Brenda vor unserer Nase getötet!"</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"We better win this thing in her honor!"</English><German>"Wir sollten dieses Ding zu ihren Ehren gewinnen!"</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"In my platoon, we never left the wounded behind! Not once!"</English><German>"In meinem Zug haben wir die Verwundeten nie zurückgelassen! Nicht einmal!"</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Can't believe my luck... This must be the gizmo Jack's after!"</English><German>"Ich kann nicht glauben, dass mein Glück... das muss der Gizmo Jack's nach sein!"</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda. She's been dead for days... They just dumped her here."</English><German>"Es ist Brenda. Sie ist seit Tagen tot... sie haben sie hier abgeladen."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"This must be the Richards girl's lab coat. They've got her, all right."</English><German>"Das muss der Labormantel des Richards-Mädchens sein."</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"I found her! Brenda's alive! Just like the old days!"</English><German>"Ich habe sie gefunden! Brenda lebt! Genau wie die alten Zeiten!"</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Somebody's gotta get her back to the compound."</English><German>"Jemand muss sie zurück zur Basis bringen."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll take her. Nobody gets past the Colonel!"</English><German>"Ich nehme sie, niemand kommt an dem Colonel vorbei!"</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the sapling! Time to pull out!"</English><German>"Ich habe das Säubern! Zeit zum Herausziehen!"</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"He's got the place rigged! Move out, on the double!"</English><German>"Er hat den Laden manipuliert!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! Moments worth savoring! I never should have retired!"</English><German>"Wir haben es geschafft! Solche Momente muss man genießen! Ich hätte nie in den Ruhestand gehen sollen!"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack's gonna want to see this. We're heading back to the compound!"</English><German>"Jack wird das sehen wollen, wir fahren zurück zur Basis!"</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"You're stiffing a Roachburn? I've had pacemakers with more class than you!"</English><German>"Du verstehst einen Roachburn? Ich hatte Herzschrittmacher mit mehr Klasse als du!"</German></Key>
+    <!-- end of day: quits, too many mercs are dying -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"Too many of our boys are going home in boxes! I'm going home before I'm one of 'em!"</English><German>"Zu viele unserer Jungs gehen in Kisten nach Hause! Ich gehe nach Hause, bevor ich einer von ihnen bin!"</German></Key>
+    <!-- end of day: quits, too many changes to the team -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"New faces every morning! That's no way to run a platoon! I'm out of here!"</English><German>"Neue Gesichter jeden Morgen! Das ist keine Möglichkeit, einen Zug zu laufen! Ich bin hier weg!"</German></Key>
+    <!-- end of day: quits, losing streak -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"I didn't come out of retirement to lose! I'm going back to my lake!"</English><German>"Ich bin nicht aus dem Ruhestand gekommen, um zu verlieren! Ich gehe zurück zu meinem See!"</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"Too many people around here are working for nothing! The Colonel don't work for IOUs!"</English><German>"Zu viele Leute hier arbeiten umsonst! Der Colonel arbeitet nicht für IOUs!"</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"I saw what you did to MEMBER! A man's gotta have his pride! I'm leaving!"</English><German>"Ich habe gesehen, was du MEMBER angetan hast! Ein Mann muss seinen Stolz haben! Ich gehe!"</German></Key>
+    <!-- end of day, informer: MEMBER is unhappy that mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_11"><English>"MEMBER is grumbling about all the people you haven't paid."</English><German>"MEMBER murrt über all die Leute, die du nicht bezahlt hast."</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"Blooming dogfish! I've had better offers from my kids!"</English><German>"Blooming Dogfish! Ich habe bessere Angebote von meinen Kindern!"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"There's too much in the way."</English></Key>
+  </Package>
+</Project>

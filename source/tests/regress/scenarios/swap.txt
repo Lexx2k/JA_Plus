@@ -1,0 +1,32 @@
+# save combat-1
+# Merc swaps (patch-swap-mercs.ps1): the combat save; the Hector portrait shows the squad's column
+# (Jimmy stays selected). X with the pointer on Ivan (not adjacent: refused), on Hurl (diagonal:
+# Jimmy and Hurl change places, turn-based AP debit, frames during the walk), on Wolf (again).
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+30000 move 600 60
+30200 down 600 60
+30350 up 600 60
+32000 capture 2 0
+33000 move 516 172
+34000 capture 3 0
+34500 key 88 0
+38000 capture 4 0
+39000 move 486 200
+40000 capture 5 0
+40500 key 88 0
+40600 capture 9 0
+40700 capture 10 0
+40800 capture 11 0
+44000 capture 6 0
+45000 move 516 196
+46000 capture 7 0
+46500 key 88 0
+46650 capture 12 0
+50000 capture 8 0
+51000 close 0 0

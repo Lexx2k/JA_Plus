@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Field and story -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"Easy now. He hasn't spotted us."</English><German>"Einfach, er hat uns nicht gesehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"I'm under fire over here!"</English><German>"Ich stehe hier unter Feuer!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Heads up, we've got company."</English><German>"Auf geht's, wir haben Gesellschaft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Look what somebody left."</English><German>"Sieh mal, was jemand hinterlassen hat."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Stay close. That ground worries me."</English><German>"Bleibt in der Nähe, der Boden macht mir Sorgen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Could use some rounds over here."</English><German>"Könnte hier ein paar Runden gebrauchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Sorry. I thought I had it."</English><German>"Tut mir leid, ich dachte, ich hätte es."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Wait for me, would you?"</English><German>"Wartest du auf mich?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Look again. They're with us."</English><German>"Sieh mal, sie sind bei uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Hold my hand a little longer."</English><German>"Halte meine Hand ein wenig länger."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Help me! I can't stay up!"</English><German>"Hilf mir, ich kann nicht aufbleiben!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda? Oh, honey. We were so close."</English><German>"Brenda? Oh, Schatz. Wir waren so nah dran."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Her poor father."</English><German>"Ihr armer Vater."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"There's no way through from here."</English><German>"Von hier aus gibt es keinen Weg durch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Let's keep our hands to ourselves."</English><German>"Behalten wir unsere Hände bei uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Oh dear. That's had it."</English><German>"Oh, meine Liebe, das war's."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"It's jammed. Give me a second."</English><German>"Es ist verklemmt. Gib mir eine Sekunde."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"We're taking the wounded with us."</English><German>"Wir nehmen die Verwundeten mit."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"That's Jack's purifier. He'll be glad to see it."</English><German>"Das ist Jacks Reinigung. Er wird sich freuen, es zu sehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Careful, love. There's a trap on it."</English><German>"Vorsichtig, Liebes, da ist eine Falle drauf."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"It's Brenda. She's been here all this time, alone."</English><German>"Es ist Brenda. Sie war die ganze Zeit allein hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"That's her coat. Someone took her away."</English><German>"Das ist ihr Mantel. Jemand hat sie weggenommen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Everybody still with me? It's clear."</English><German>"Jeder noch bei mir? Es ist klar."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"I can't get this open."</English><German>"Ich kann das nicht aufmachen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda, sweetheart. You're safe with us."</English><German>"Brenda, Schatz, du bist bei uns sicher."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Let's give her someone to walk home with."</English><German>"Lasst uns ihr jemanden geben, mit dem sie nach Hause gehen kann."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Take my arm, Brenda. I'll walk you home."</English><German>"Nimm meinen Arm, Brenda. Ich bringe dich nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the little tree. Let's go home."</English><German>"Ich habe den kleinen Baum. Gehen wir nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Get out, all of you! This place is going up!"</English><German>"Geht raus, ihr alle! Hier geht's hoch!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We made it. Come here, all of you."</English><German>"Wir haben es geschafft. Kommt alle her."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Just a little breather, please."</English><German>"Nur ein wenig Atempause, bitte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack needs to see this journal right away."</English><German>"Jack muss sofort dieses Tagebuch sehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"It's getting late. Let's start for home."</English><German>"Es wird spät. Fangen wir für zu Hause an."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <!-- Short responses. Attack, hit and death use retuned vocal efforts. -->
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"I'm with you."</English><German>"Ich bin bei dir."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"There we go."</English><German>"Da haben wir's."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Oh, dear."</English><German>"Oh, meine Liebe."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing there."</English><German>"Nichts da."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"All gone."</English><German>"Alle weg."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Need me?"</English><German>"Mich brauchen?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I'd rather find a clearer shot first."</English></Key>
+  </Package>
+</Project>

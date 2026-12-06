@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One ahead. He can wait."</English><German>"Einer vor uns. Er kann warten."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Hey! I'm taking fire here!"</English><German>"Hey, ich nehme hier Feuer!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Company. Keep your heads down."</English><German>"Unternehmen, Kopf runter."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Someone left something behind."</English><German>"Jemand hat etwas zurückgelassen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Mind your boots. That ground's been dug up."</English><German>"Richte deine Stiefel, der Boden wurde ausgegraben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"I'm dry. Need more rounds."</English><German>"Ich bin trocken, brauche mehr Runden."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Damn thing beat me."</English><German>"Verdammtes Ding hat mich geschlagen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Hold up. Nobody leaves me behind."</English><German>"Halt dich fest, niemand lässt mich zurück."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"That's one of ours. Eyes open."</English><German>"Das ist einer von uns. Augen offen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Don't let them see me like this."</English><German>"Lass sie mich nicht so sehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Get me out of this water!"</English><German>"Hol mich aus dem Wasser!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda's dead. We nearly had her."</English><German>"Brenda ist tot, wir hätten sie fast gehabt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Give me some space."</English><German>"Gib mir etwas Freiraum."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Can't get there from here."</English><German>"Von hier kommen wir nicht dorthin."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Hands off. Last warning."</English><German>"Hände weg, letzte Warnung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"That's had it."</English><German>"Das war's."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Damn thing jammed. Give me a second."</English><German>"Verdammte Sache klemmte. Gib mir eine Sekunde."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Our wounded come with us. Period."</English><German>"Unsere Verwundeten kommen mit uns. Periode."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Here's the purifier Jack wanted."</English><German>"Hier ist der Purifier, den Jack wollte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Hands off that. It's trapped."</English><German>"Hände weg, es ist gefangen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"That's Brenda. Whoever left her here has days on us."</English><German>"Das ist Brenda. Wer sie hier gelassen hat, hat Tage vor uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Brenda's coat. They dragged her out of here."</English><German>"Brendas Mantel. Sie haben sie hier rausgezerrt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Still on our feet. Sector's clear."</English><German>"Der Sektor ist sauber."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Stuck fast. Let somebody else try."</English><German>"Beeil dich, lass es jemand anderes versuchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Easy, Brenda. Your dad sent us."</English><German>"Einfach, Brenda, dein Dad hat uns geschickt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Who's walking her home?"</English><German>"Wer führt sie nach Hause?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Stay on my shoulder, Brenda. I've got you."</English><German>"Bleib auf meiner Schulter, Brenda. Ich habe dich."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Tree's safe. Let's haul it home."</English><German>"Baum ist in Sicherheit, bringen wir ihn nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Out! This whole place is about to go!"</English><German>"Aus! Der ganze Ort ist gleich da!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We paid for this one. It's ours."</English><German>"Wir haben dafür bezahlt, es gehört uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Let me get my wind back."</English><German>"Lass mich meinen Wind zurückholen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Pack that journal. Jack needs it in his hands."</English><German>"Jack braucht es in seinen Händen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Sun's going down. Get moving."</English><German>"Die Sonne geht unter."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"I'm on it."</English><German>"Ich bin dran."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Damn right."</English><German>"Verdammt richtig."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Hell."</English><German>"Verdammt."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing doing."</English><German>"Nichts tun."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Picked clean."</English><German>"Picked sauber."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"What is it?"</English><German>"Was ist das?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Give me a shot worth taking."</English></Key>
+  </Package>
+</Project>

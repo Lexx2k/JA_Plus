@@ -1,0 +1,528 @@
+{
+  "about": "Pictures of Micky the arms dealer, copied from Jagged Alliance: Deadly Games by editor/tools/extract-dg-micky.mjs. Every PNG is indexed: a pixel value is the colour number the game uses, and the PNG palette repeats the 256 colours stored in the source picture. If a PNG is saved as true colour, map each pixel back to the colour number of the same RGB value in its palette below (usedColoursAllDifferent says whether that is unambiguous).",
+  "transparency": "transparentIndex 0 = colour 0 is see-through (the game draws pieces of the button sheet with colour 0 skipped, DG.EXE loc_59D00). It is set only where the picture has such pixels. Portrait, panel and text box are copied whole (loc_5A584) and have no colour 0 except the unused black corners of the portrait sheet, which stay solid.",
+  "palettes": {
+    "map": {
+      "what": "map screen",
+      "from": "Deadly Games DAT\\MAIN.DAT entry MICK.PCC",
+      "comparedWith": "this game's DAT\\MAIN.DAT entry MAP.PCC",
+      "differingEntries": 0,
+      "rgb": "0000000707071e07003010003515003a15003a1903492307582c10673a1e6c4428714e308a6744947153b38a6cf7c86cedc849e2be2ce7b315cda400c38500a97100ffff4e4ec3ff2c9fe71571d20053b90035a4ffff9fffff76fcdd5dedcd49e7d2079f9f00766c00676200494400443a00d8be00f7e2c3e2cda9cdb38fb99f7ba48f678f7b53806744765d3f5844234435153023071e1500100700cdaeaecda49fddb99ffffff2ffedd2ffe7c8ffddb9ffd2a9ffc89fffc38fffb97bffa967ff9f53ff944eff8a49f28544e27b3fd8763ac87135be6730ae5d2c9f53238f4e1e804419763f156c3a1062350c4e2c074428033523002c1900231500100700ffffedffe2cdffcdb9ffbea4fcae94f29f80e78f71dd8062d27653c86744be583ab34e2ca944239a3010e29f44d28f3acd8535768a15ffffffedededcdcdcdb3aeae9494947b76765d58583f3f3f232323070707001500e70000d20000be0000a900009400008000006c00005800003f0000aea91ea4a419a4ae159fa4158f9f078a9a07859403808f006c80007b8a007185008fa43f859a1eae9f107b9f2c8f8f288f9f3f71851e8a801e767110239f004e710785ae35769a288f9a3f9a8f199a94199f9f19a4a419a4a91eb3a430b39f3fb99a0700ff0000f20000c80000a400007b00005800003000001000585d8a00ff0030be00ffff002caeff4453036c670c676707586200535d004e5d0c5d5d07626207716719ffffffa47b588a8f449a9f808a7149b9ffffaefcff80583a8f67499f583a8549306c3f235330193f2310000000000000ff00009f8f679a855d8f623562441e3523071007006ca9005394003f8000306c001e5d001549000735000023000015001e0700d85d8000289f001e9a0015941e85e2197bdd1576d81571d20044ae0035a4003fa90053b91515152c2c2c3f3f3f5353536c6c6c808080949494a9a9a9c3c3c3d8d8d8edededffffffffffffffed62ffd253edbe44d8a935c3942ca98023946c1980580c6c490762583a7671495d4e3f62583a5d443f4949303a3f2c3035281919230c1000ffffff"
+    },
+    "portrait": {
+      "what": "merc portraits",
+      "from": "Deadly Games DAT\\MAIN.DAT entry 96",
+      "comparedWith": "this game's DAT\\MAIN.DAT entry 0",
+      "differingEntries": 0,
+      "thisGamesPortraitsWithTheSamePalette": "59 of entries 0-66",
+      "rgb": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000e0bc74d8bc58d0b440d4ac2cc0a018b88808a47800f8f85c5cb8e8409cd42c7cc41860b00848a0f8fc9cf8fc7ce4cc68d8c058d4c4209c9c007c7400706c00585400544c00c8b410e0d0b8d0c0a4c0ac90b09c80a090709080608470547c685064543854482c443820342c18282010c0a8a8c0a09cccb09cfce8dcfcd8c4fcd4bcfcccb0fcc4a4fcbc9cfcb890fcb080fca470fc9c60f0945ce88c58dc8854d08050c87c4cbc7848b47044a868409c6038905c348454307c502c744c286c48245c4020543c1c483818403018382c1428200cfcfcd8fcd0c0f4c0b0ecb4a0e4a894dc9c84d49078cc846cc47c60bc7054b4644cac5c40a45438984428d09c54c4904cc088487c8c2cecececd8d8d8c0c0c0aca8a8949494807c7c686464505050383838202020102c04d40000c40000b40000a40000940000840000740000640000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a080648c9054989c848c7858fc00fcfc00fc84644c9070589c644c885844745038604430503828000000000000e80000fc00fcfc00fcfc00fc043c9c003498002c9474a4006094005084044474043468042c5804204804183804102c04342018fc00fcfc00fcfc00fcfc00fc00705cfc00fcfc00fcfc00fcfc00fcfc00fcfc00fcfc00fc2c2c2c404040505050606060747474848484949494a4a4a4b8b8b8c8c8c8d8d8d8e8e8e8fcfcfcfcd86ce8c460d8b454c8a448b89440a484389474308464247458206c644c7c7858685c506c644c6854505858444c504044483c303038242818fcfcfc"
+    },
+    "panels": {
+      "what": "button sheet",
+      "from": "Deadly Games DAT\\MAIN.DAT entry PANELS.PCX",
+      "comparedWith": "this game's DAT\\MAIN.DAT entry PANELS.PCC",
+      "differingEntries": 240,
+      "note": "The button sheet is shown with the palette of the screen it is drawn on, colour number for colour number; its own stored palette is a slightly different copy of the same colours. For the 38 colours the button pictures use, the stored value differs from the map palette by at most 9 of 255 per channel. Draw these pictures by colour number, not by RGB.",
+      "rgb": "0000000c0c0c240c003414003c18044018044020084c280c5c301468402470482c7450348c6848947458b08c70ecc470e4c44cdcb830e0b018c8a004c08400a87400fcfc5000a8a8009494008080006c6c003ca0fcfc9cfcfc78f0d460e4c84ce0cc0c9c9c007870006864004c4800484000d0b800ecdcc0dcc8a8c8b090b49c7ca09068907c588068487860445c4828483c1834280c241804140c00c8acacc8a09cd4b49cfcf8e8fce4ccfce0c4fcd4b4fccca8fcc49cfcc090fcb47cfca868fc9c58fc9450f88c4ce88448dc7c44d07840c4743cb86834ac60309c5828905024804820784418704014643c1050300c482c083c2804302004281800140c00fcfce4fcdcc8fcc8b4fcb8a0f0ac94e89c80e09074d48064cc7858c46848b85c40b05030a84828983414dc9c48cc9040c8843c788c18fcfcfce4e4e4c8c8c8b0acac9494947c7878605c5c4444442828280c0c0c001800e00000cc0000b80000a800009400008000007000005c0000440000aca824a0a0206478189ca018909c0c8c980c849c08989804849400707c00809c009498448498247c901464943078842c8484449490248c94249498147c900080940c8c8c4878942c909844a098209898209c9c20a0a020a0a824b0a034b09c44b09834fc7400e86000c85000b8480050c0f8309ce01878cc0458b400a8a800a4a400a4a400c0c000dcdc8cdcdc00dcdc00c0c000b4b400b0b000a4a400a0a000a4a400acac00b0b0a07c5c8c9048989c808c744c303030303030805c4090684c9c5c40844c34704428583420442814000000000000f800009c906898846090743c002c9c00249800189470a800589400448000347000246000184c000c3c00042800001800240c048c7c14687c04707c04706830607400607c10807c107470047c84187080005c700c747430181818303030444444585858707070808080949494a8a8a8c0c0c0d0d0d0e4e4e4f8f8f8fcfcfcfce464f8cc58e4b848d0a83cc09430a88028947020805c10704c0c645c4078744c605044645c406048444c4c34404430343c2c202028101404fcfcfc"
+    },
+    "brush": {
+      "what": "small arrow buttons (the picture is copied onto the button sheet and shown by colour number)",
+      "from": "Deadly Games DAT\\MAIN.DAT entry MYBRUSH.PCC",
+      "comparedWith": "this game's DAT\\MAIN.DAT entry MYBRUSH.PCC",
+      "differingEntries": 0,
+      "rgb": "0000002424342c2c3c3434443c3c4c404054505060505868585c6c60607868688070708874889880889cac8c74e0bc74d8bc58d0b440d4ac2cc0a018b88808a47800fcf85c5cb8e8409cd42c78c41860b00848a0fcfc9cfcfc7ce4cc68d8c058d4c4209c9c007c7400706c00585400544c00c8b410e0d0b8d0c0a4c0ac90b09c80a090709080608470547c685064543854482c443820342c18282010c0a8a8c0a09cccb09cf8e8dcf8d8c4f8d4bcf8ccb0f8c4a4f8bc9cf8b890f8b080f8a470f89c60f0945ce88c58dc8854d08050c87c4cbc7848b47044a868409c6038905c348454307c502c744c286c48245c4020543c1c483818403018382c1428200cf8fcd8f8d0c0f4c0b0ecb4a0e4a894dc9c84d49078cc846cc47c60bc7054b4644cac5c40a45438984428d09c54c4904cc088487c8c2cecececd8d8d8c0c0c0aca8a8949494807c7c686464505050383838202020102c04d40000c40000b40000a40000940000840000740000640000500000a8a434a0a030a0a82c9ca02c909c208c982088941c849018748410808c1478880c90a050889834a89c28809c4090903c909c507888348c84347c7828389c045c782088a8487c983c9098509890309894309c9c30a0a030a0a434aca044ac9c50b0982000fc0000dc0000bc0000a00000800000640000440000280064688c00fc0044b400f8fc0040a8fc54601c747024707020646c146068145c68246868206c6c20787030f8fcfca080648c9054989c848c7858b0ecfca8e4fc84644c9070589c644c885844745038604430503828000000000000e800009c9070988868906c486c543448382028201074a4006094005084044474043468042c5804204804183804102c04342018c86884043c9c003498002c943488c4409cd43088c42c7cc40c50a41860b01054a80848a02c2c2c404040505050606060747474848484949494a4a4a4b8b8b8c8c8c8d8d8d8e8e8e8fcfcfcf8d86ce8c460d8b454c8a448b89440a484389474308464247458206c644c7c7858685c506c644c6854505858444c504044483c303038242818fcfcfc"
+    }
+  },
+  "pictures": [
+    {
+      "file": "portrait.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "96"
+      },
+      "width": 148,
+      "height": 69,
+      "bytes": 3666,
+      "palette": "portrait",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": false,
+      "transparentIndex": null,
+      "hasColour0": true,
+      "coloursUsed": 67,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "portrait sheet of speaker 96: face 56x50 at (0,0), eye and mouth frames to the right of it, laid out as on a merc portrait sheet; used by the talking-head routines, copied without a see-through colour"
+    },
+    {
+      "file": "panel.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "MICK.PCC"
+      },
+      "width": 216,
+      "height": 120,
+      "bytes": 6220,
+      "palette": "map",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": false,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 98,
+      "usedColoursAllDifferent": false,
+      "inThisGame": "no",
+      "use": "the dealer panel, drawn at screen (52,37) in Deadly Games: face top left (the game copies the 56x50 face to (8,7)), text box 140x81, CANCEL (6,97), left arrow (63,97), amount field, right arrow (134,97), OFFER (165,97)"
+    },
+    {
+      "file": "box.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "MICKBOX.PCC"
+      },
+      "width": 140,
+      "height": 81,
+      "bytes": 2397,
+      "palette": "map",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": false,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 11,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "the empty text box of the panel, copied over the box before each line"
+    },
+    {
+      "file": "haggle.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "HAGBRUSH.PCC"
+      },
+      "width": 100,
+      "height": 30,
+      "bytes": 1284,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 19,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "selling dialog: loaded into the button sheet at (0,160). OFFER (0,0) and pressed (0,15), CANCEL (50,0) and pressed (50,15), each 50x15; shown at dialog (156,55) and (90,55)"
+    },
+    {
+      "file": "button-offer.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 88,
+          "y": 256,
+          "width": 44,
+          "height": 15
+        }
+      },
+      "width": 44,
+      "height": 15,
+      "bytes": 989,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 16,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "bid panel: OFFER button (button 0x31) at panel (165,97)"
+    },
+    {
+      "file": "button-offer-pressed.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 88,
+          "y": 271,
+          "width": 44,
+          "height": 15
+        }
+      },
+      "width": 44,
+      "height": 15,
+      "bytes": 1009,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 16,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "bid panel: OFFER held down"
+    },
+    {
+      "file": "button-cancel.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 132,
+          "y": 256,
+          "width": 44,
+          "height": 15
+        }
+      },
+      "width": 44,
+      "height": 15,
+      "bytes": 1006,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 16,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "bid panel: CANCEL button (button 0x30) at panel (6,97)"
+    },
+    {
+      "file": "button-cancel-pressed.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 132,
+          "y": 271,
+          "width": 44,
+          "height": 15
+        }
+      },
+      "width": 44,
+      "height": 15,
+      "bytes": 1016,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 16,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "bid panel: CANCEL held down"
+    },
+    {
+      "file": "button-accept.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 88,
+          "y": 209,
+          "width": 50,
+          "height": 15
+        }
+      },
+      "width": 50,
+      "height": 15,
+      "bytes": 1019,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 13,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "selling dialog: ACCEPT (button 0xB3), shown in place of OFFER at dialog (156,55) while the amount equals his offer"
+    },
+    {
+      "file": "button-accept-pressed.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 217,
+          "y": 206,
+          "width": 50,
+          "height": 15
+        }
+      },
+      "width": 50,
+      "height": 15,
+      "bytes": 1042,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 14,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "selling dialog: ACCEPT held down"
+    },
+    {
+      "file": "arrow-button.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 240,
+          "y": 49,
+          "width": 20,
+          "height": 16
+        }
+      },
+      "width": 20,
+      "height": 16,
+      "bytes": 937,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 13,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "empty arrow button of the amount field (buttons 0x32, 0x33 at panel (63,97) and (134,97)); the arrow goes on top"
+    },
+    {
+      "file": "arrow-button-pressed.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 220,
+          "y": 49,
+          "width": 20,
+          "height": 16
+        }
+      },
+      "width": 20,
+      "height": 16,
+      "bytes": 929,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 13,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "empty arrow button held down"
+    },
+    {
+      "file": "arrow-left.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 192,
+          "y": 67,
+          "width": 14,
+          "height": 10
+        }
+      },
+      "width": 14,
+      "height": 10,
+      "bytes": 923,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": 0,
+      "hasColour0": true,
+      "coloursUsed": 12,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "left arrow, drawn on the arrow button at (+4,+3) (table offset 4,2; the routine adds one row)"
+    },
+    {
+      "file": "arrow-right.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 206,
+          "y": 67,
+          "width": 12,
+          "height": 10
+        }
+      },
+      "width": 12,
+      "height": 10,
+      "bytes": 917,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": 0,
+      "hasColour0": true,
+      "coloursUsed": 12,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "right arrow, drawn on the arrow button at (+3,+3) in the bid panel and (+4,+3) in the selling dialog"
+    },
+    {
+      "file": "amount-field.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 230,
+          "y": 77,
+          "width": 38,
+          "height": 16
+        }
+      },
+      "width": 38,
+      "height": 16,
+      "bytes": 950,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 6,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "same pixels at the same place, other palette",
+      "use": "selling dialog: amount field (piece 19), drawn at dialog (122,34) between the arrow buttons at (100,34) and (167,34)"
+    },
+    {
+      "file": "amount-field-end.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 240,
+          "y": 77,
+          "width": 28,
+          "height": 16
+        }
+      },
+      "width": 28,
+      "height": 16,
+      "bytes": 924,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 6,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "same pixels at the same place, other palette",
+      "use": "selling dialog: right part of the amount field (piece 123), drawn at dialog (137,34); together with piece 19 a field 43 wide"
+    },
+    {
+      "file": "disabled-dither.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 242,
+          "y": 2,
+          "width": 18,
+          "height": 16
+        }
+      },
+      "width": 18,
+      "height": 16,
+      "bytes": 867,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": 0,
+      "hasColour0": true,
+      "coloursUsed": 2,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "same pixels at the same place, other palette",
+      "use": "pattern laid over a button that cannot be used yet (loc_31D80, the four panel buttons while he talks): repeated every 18 columns, colour 27 of the pattern is drawn as colour 112 of the screen, colour 0 is skipped"
+    },
+    {
+      "file": "button-micky.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 217,
+          "y": 176,
+          "width": 50,
+          "height": 15
+        }
+      },
+      "width": 50,
+      "height": 15,
+      "bytes": 1005,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 13,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "preparation screen: the button that offers the item on the pointer to Micky (button 0x11 at screen (24,133), pieces 192 / 193)"
+    },
+    {
+      "file": "button-micky-pressed.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "PANELS.PCX",
+        "rect": {
+          "x": 217,
+          "y": 191,
+          "width": 50,
+          "height": 15
+        }
+      },
+      "width": 50,
+      "height": 15,
+      "bytes": 1010,
+      "palette": "panels",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 12,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "no",
+      "use": "the same button held down"
+    },
+    {
+      "file": "haggle-arrows.png",
+      "source": {
+        "archive": "DAT\\MAIN.DAT",
+        "entry": "MYBRUSH.PCC"
+      },
+      "width": 40,
+      "height": 16,
+      "bytes": 930,
+      "palette": "brush",
+      "pixels": "indexed PNG: pixel value = colour number of the game; PNG palette = the 256 colours stored in the source picture",
+      "drawnWithColour0Skipped": true,
+      "transparentIndex": null,
+      "hasColour0": false,
+      "coloursUsed": 6,
+      "usedColoursAllDifferent": true,
+      "inThisGame": "yes, identical",
+      "use": "selling dialog: loaded into the button sheet at (220,49), where the two empty arrow buttons are: held down (0,0) and up (20,0), each 20x16; the arrows of the amount field at dialog (100,34) and (167,34)"
+    }
+  ],
+  "alreadyInThisGame": [
+    {
+      "entry": "MYBRUSH.PCC",
+      "use": "selling dialog: loaded into the button sheet at (220,49), i.e. the two arrow buttons (pressed, normal) in the dialog's colours",
+      "identicalInThisGame": true
+    },
+    {
+      "entry": "PANEL_B.PCC",
+      "use": "selling dialog background (message panel, 216x80)",
+      "identicalInThisGame": true
+    },
+    {
+      "entry": "PANEL_P.PCC",
+      "use": "selling dialog background (message panel, 216x80), other variant",
+      "identicalInThisGame": true
+    }
+  ],
+  "notFound": [
+    "a small face (28x29) of Micky: Deadly Games has none; FACES.PCX has 77 cells, for speakers 0-76, and Micky is speaker 96"
+  ]
+}

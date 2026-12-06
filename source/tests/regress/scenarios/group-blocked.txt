@@ -1,0 +1,30 @@
+# save combat-1
+# env JA_GROUP_TEST_TURNS=1
+# Selection band from a tile under the "no" pointer (HookGroupNoPress, patch-group.ps1). The combat
+# save is turn-based, where the band is off; JA_GROUP_TEST_TURNS=1 lets it act there. A click on
+# Ivan's portrait brings the squad into view; the press on a tree (X pointer, frame 1), the band
+# while the button is held (frame 2), the squad selected with Ivan leading (frame 3); then a plain
+# click on the same tree, the game's own "no" click (frame 4).
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+20000 move 46 156
+20200 down 46 156
+20350 up 46 156
+23000 move 330 100
+23800 capture 1 0
+24000 down 330 100
+24300 move 380 150
+24600 move 450 200
+24900 move 545 260
+25600 capture 2 0
+26000 up 545 260
+27500 capture 3 0
+29000 move 330 100
+29200 down 330 100
+29350 up 330 100
+31000 capture 4 0
+32000 close 0 0

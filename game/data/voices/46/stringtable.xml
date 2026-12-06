@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"It will be great! My old chess buddy, Carp, signed on with you... I'm sure looking forward to seeing the lad."</English><German>"Großartig! Mein alter Schachgegner, Carp, hat bei Ihnen unterschrieben ... Ich freu mich, den Kerl wiederzusehen." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Carp has passed away... It would have been nice if someone could have played the pipes in his honor."</English><German>"Carp hat uns verlassen ... Schade, daß wir ihm keine richtige Beerdigung bieten können." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Tut mir leid, aber hier geht es um mein Leben! Bei Ihnen sterben einfach zuviele Söldner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Nach Metavira? Nicht im Moment. Es wird für Sie sehr schnell vorbei sein, wenn Sie nicht bald etwas unternehmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Ich will doppelten Sold. Seien Sie froh... MEMBER sagte, ich soll überhaupt nicht mit Ihnen arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Es gibt Gerüchte über MEMBER. Man sagt, Sie hätten die Leiche ins Wasser geworfen. Ob wahr oder nicht, Sie sind für mich kein akzeptabler Auftraggeber." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Die Guzzman-Braut ist immer noch da! Ich sagte doch, daß diese Frau nur Ärger macht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie hatten mich dabei, aber haben mich dann abgeschoben! Ich habe kein Interesse an einem Comeback!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich sollte dagegen wirklich etwas unternehmen... Es passiert in letzter Zeit einfach zu oft." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich bin sicher, daß ich Ihnen weiterhelfen kann. Aber ist Ihnen klar, daß meine Zielsicherheit etwas gelitten hat?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Heißt das, daß Sie Ihre Schulden bezahlen wollen? Wissen Sie, mit Zinsen beläuft sich der Betrag inzwischen auf das Dreifache der ursprünglichen Summe." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"MEMBER ist mir noch gut in Erinnerung. Glauben Sie mir, ich habe nicht vor, wieder für Sie zu arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Von Rückkehr war keine Rede!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich denke, ich sehe einen Gegner. Vielleicht kann ich ihn von hier kriegen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Ich höre Schüsse! Die sind echt nah!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Wenn der Kerl stehenbleiben würde, könnte ich ihn erledigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich denke, ich sehe etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Dieser Ort nervt mich... Es riecht nach Ärger." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Keine Munition! Ich brauche alles, was ich kriegen kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich muß etwas übersehen haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wo sind denn alle hin?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Hoffentlich wird das nicht gegen mich verwandt?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich habe nichts gesehen... Sie kamen von hinten! Ich halte nicht mehr lange durch... Schickt Hilfe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe... Ich gehe unter..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Frau Doktor Richards weilt nicht mehr unter uns. Sie haben sie ermordet, kurz bevor wir kamen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich würde vorschlagen, daß wir diesen Kampf Doktor Brenda Richards widmen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Meine Augen lassen mich im Stich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"WAS SOLL DENN DAS WERDEN?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Es scheint kaputt zu sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Als wenn ich nicht schon genug Probleme mit dem Zielen hätte! Ladehemmung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir müssen warten, bis die Verletzten mit uns kommen können!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Ich passe besser gut darauf auf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Irgendwas scheint nicht in Ordnung." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Brendas Leiche scheint schon lange hier zu liegen. Sie wurde vor Tagen ermordet." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ich hoffe, das heißt nicht, was ich glaube, daß es heißt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich vermute, daß das der Letzte war." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich kriege sie nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben die Wissenschaftlerin! Brenda Richards lebt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Sie braucht eine Eskorte für den Rückweg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich begleite sie." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Dieses Bäumchen soll so wichtig sein..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er will hier alles einebnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir haben es geschafft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich kann ohne Pause nicht mehr weiter." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir müssen sofort zur Basis zurück. Wir sollten kein Risiko mehr eingehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Vielleicht stoßen wir auf dem Rückweg noch auf Ärger. Wir sollten zur Basis zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Ich hätte aufpassen sollen, wo ich unterschreibe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich würde bleiben, wenn es nicht um mein Leben gehen würde. Aber dem ist leider so... also gehe ich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ich verschwinde! Ich glaube nicht, daß Sie auch nur einen einzigen guten Tag durchziehen können!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich glaube nicht, daß ich gesehen habe, was ich glaube, gesehen zu haben, was mit MEMBER passiert ist! Aber ich gehe trotzdem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Fuchs macht nichts als Ärger! Entweder bringen Sie sie weg, oder ich verfrachte mich selbst hier raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich gehe... ich muß ein paar Tests machen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Wir tun so, als ob nichts passiert wäre." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Nein... aber ich bin interessiert!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Is that him? I can't get a good shot."</English></Key>
+  </Package>
+</Project>

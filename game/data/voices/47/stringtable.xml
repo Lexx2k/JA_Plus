@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Larry's a kick, man... Since he's working for you, I'll go."</English><German>"Larry ist der Beste, Mann ... Er ist dabei - dann bin ich's auch." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Larry got wasted, man... What a bummer!"</English><German>"Larry hat's erwischt, Mann ... Was für'n Tiefschlag!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ich fürchte, nein! Sie müssen sich erstmal richtig engagieren... Ich meine, Sie müssen erstmal wissen, was Sie tun, ehe ich kommen kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Ich fürchte, nein. Ich kenne ein paar Roadies, die länger bei einem Job bleiben als Ihre Söldner!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Mann... Sie haben vier Tage hintereinander versaut! Ich will dabei sein, wenn Sie morgen versagen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Sie hätten vorher über die Konsequenzen nachdenken sollen, ehe Sie MEMBER gefeuert haben. Ich werde Ihnen die doppelten Kosten berechnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich fürchte, nein. Sie haben seltsame Sachen mit MEMBER gemacht! Die Leiche in den Fluß werfen... Mann, das ist ekelhaft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich war schon mal da, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Mann... Ich habe sowieso Besseres zu tun, als hier rumzuhängen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Sicher, ich komme, Mann! Es gibt nichts Besseres als Mord und Grauen, damit einem die ausrasierten Nackenhaare so richtig zu Berge stehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie und ich haben noch was offen, Mann! Sie müssen schon tief in die Taschen greifen und mit der dreifachen Summe kommen, wenn Sie Interesse an mir haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Es scheint Ihnen entfallen zu sein, aber ich war bei der Sache mit MEMBER dabei, Mann. Ich komme nicht zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich wußte, daß Sie das Geld aufbringen, wenn Sie sich Mühe geben, Mann... Sie hätten sich besser gleich Mühe gegeben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Der steht hier wie gelähmt, Mann... Die Chance sollte man nicht verpassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Mann... Der Kerl schießt auf mich! Ich sollte dem Land etwas Frieden bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Die nächste Kugel ist für dich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier gibt es was zu holen, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Geht langsam vor, irgendwas macht mich hier mißtrauisch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Das ist uncool, Mann... Mun muß her!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Muß am Licht liegen, das passiert sonst nie." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Was soll das? Neues Gelände sollten wir in Formation angehen... Das heißt zusammen, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Geht es Ihnen nicht gut, hmm?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Sie haben mich erwischt. Kann nicht aufstehen. Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich saufe ab, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Oh Mann... Wir haben es vermasselt. Die Frau ist tot, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Oh Mann... Das ist uncool!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Scheint... Ich bin ein bißchen konfus, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Beherrsch' Dich ein bißchen, Mann. Wir sind ja bald zu Hause!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding arbeitet nicht richtig, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich schätze, es klemmt, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wenn wir den Verwundeten nicht helfen können, müssen wir ihnen wenigstens Deckung geben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Es gibt nichts Besseres als dem Druck gewachsen zu sein, Mann..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Verdrahtet, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Die Lady ist schon eine Weile tot, Mann. Wir hatten keine Chance." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Sie wurde gekidnappt, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Alles schön friedlich hier, Mann." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich komme nicht vorwärts, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Jack kriegt gute Nachrichten, Mann. Seine Tochter ist hier und sie sieht gut aus, Mann." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Einer muß sie nach Hause bringen, Mann." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bin der Beste für den Job!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Hab' den Baum! Zeit, zu gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er wird es tun, Mann! Laßt uns den Abflug machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir haben das Baby zur Ruhe gebettet, Mann..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Wie in der Wüste, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Gehen wir zu Basis zurück, ehe dem Ding noch etwas zustößt, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten uns um den Rückweg Gedanken machen, Mann. Es wird bald dunkel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Das erinnnert mich an früher, Mann... leere Hände, gebrochene Versprechen und ein geldgieriger Manager, der miese Ausreden anstelle von Bezahlung zu bieten hat!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich mache es immer mit den selben Leuten - Tag für Tag! Das ist kein Spruch, Mann! Ich muß hier raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Ein, zwei, drei Tage vielleicht, aber vier schlechte Tage? Rechnen Sie nicht mehr mit mir, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Sie haben Eis statt Blut, Mann. Ich habe gesehen, was Sie mit MEMBER gemacht haben! Das war eiskalt! Ich mache mich lieber auf den Weg." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Zahltag, Mann! Musik und Mädchen bis zum Abwinken! Man sieht sich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich bleibe, Mann! In diesem Geschäft muß man das Geld holen, wo man nur kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich habe meine Meinung nicht geändert, Mann!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I don't know, man. All that stuff's in the way."</English></Key>
+  </Package>
+</Project>

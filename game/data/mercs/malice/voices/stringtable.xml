@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Deadly Games line 7 -->
+    <Key ID="STR_JAP_VOICE_AIM_7"><English>"Ah, non... Pantoute! I cannot work with dat Dyno guy."</English><German>"Nee, Alter ... Nie! Mit Dyno will ich nichts zu tun haben." </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_AIM_8"><English>"You put me out da door, en! I should put da knife in your nose! You add up all dis, la... It mean I no go dere again!"</English><German>"Du hast mir gezeigt, wo die Tür ist! Ich sollte dir mein Messer sonstwo reinstecken! Du weißt Bescheid, Alter. Das passiert mir nie wieder!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_AIM_9"><English>"Hey, what dis you do, en? I just get here!"</English><German>"Hey, was machst du denn? Ich bin gerade angekommen!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_AIM_10"><English>"I just can't wait to get dere, en!"</English><German>"Ich kann's nicht erwarten, Alter!" </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"Da terrible guys dey don't know where I am."</English><German>"Die Scheißkerle wissen nicht, wo ich bin." </German></Key>
+    <!-- Deadly Games line 41 -->
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"I'm at da wrong end of dat gun, en!"</English><German>"Ich steh am falschen Ende vom Gewehr, Alter!" </German></Key>
+    <!-- Deadly Games line 2 -->
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Dere are many here."</English><German>"Da sind ganz schön viele." </German></Key>
+    <!-- Deadly Games line 3 -->
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Regard! Dere's something."</English><German>"Guck mal! Da ist was." </German></Key>
+    <!-- Deadly Games line 4 -->
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Hey, check your tail! The land here, she's dangerous!"</English><German>"Hey, paßt auf! Die Land hier ist gefährlich!" </German></Key>
+    <!-- Deadly Games line 5 -->
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"I spend my bullets!"</English><German>"Hab schon alle Kugeln verpraßt!" </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"I don't understand dis..."</English><German>"Das verstehe ich nicht ..." </German></Key>
+    <!-- no recording in Deadly Games; its text for line 7 -->
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"I did not know!"</English><German>"Davon wußte ich gar nichts!" </German></Key>
+    <!-- Deadly Games line 8 -->
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Attente! The terrible guy he's still moving, barely!"</English><German>"Moment mal, der Alte bewegt sich noch!" </German></Key>
+    <!-- Deadly Games line 9 -->
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Dis is an emergency! I'm going to die right in dis place!"</English><German>"Das ist ein Notfall, Alter! Ich sterbe hier weg!" </German></Key>
+    <!-- Deadly Games line 10 -->
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Aide moi vite, en... I swallow da water, la!"</English><German>"Aide moi vite ... Ich schlucke Wasser!" </German></Key>
+    <!-- Deadly Games line 13 -->
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"I'm losing my mind..."</English><German>"Ich verlier den Kopf ..." </German></Key>
+    <!-- Deadly Games line 14 -->
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Try dat again, I stab you in the eye!"</English><German>"Versuch das noch mal, Alter, und ich bohr dir mein Messer ins Auge!" </German></Key>
+    <!-- Deadly Games line 15 -->
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"She no work no more!"</English><German>"Das Teil ist im Arsch, Alter!" </German></Key>
+    <!-- Deadly Games line 16 -->
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My gun, she's broken."</English><German>"Mein Gewehr ist kaputt, Alter!" </German></Key>
+    <!-- Deadly Games line 19 -->
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"It have da bomb."</English><German>"Da hängt 'ne Bombe dran." </German></Key>
+    <!-- Deadly Games line 22 -->
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"In English, you say, we kick dere ass, en?"</English><German>"Die haben wir in den Arsch getreten, was?" </German></Key>
+    <!-- Deadly Games line 23 -->
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"I can't open him."</English><German>"Ich krieg die nicht auf." </German></Key>
+    <!-- Deadly Games line 30 -->
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"All dis walking. I need a break."</English><German>"All das Gelaufe, Alter! Ich brauch 'ne Pause!" </German></Key>
+    <!-- Deadly Games line 32 -->
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Da time she finish soon, la."</English><German>"Die Zeit ist bald abgelaufen, Alter." </German></Key>
+    <!-- Deadly Games line 6 -->
+    <Key ID="STR_JAP_VOICE_PST_6"><English>"I'm going to kill dat enfant chien de Dyno guy!"</English><German>"Ich mach diesen enfant de chien Dyno tot!" </German></Key>
+    <!-- Deadly Games line 12 -->
+    <Key ID="STR_JAP_VOICE_PST_12"><English>"I regret dat I gotta go... It's a minor...legal thing, la."</English><German>"Schade, daß ich gehen muß ... Ist wegen meinem Rechtsanwalt, aber nichts von Bedeutung." </German></Key>
+    <!-- Deadly Games line 0 -->
+    <Key ID="STR_JAP_VOICE_PST_13"><English>"Okay! I don't know Fox dat well... But, I'm sure you can see why I tried to, en!"</English><German>"Okay! Ich kenne Fox nicht besonders gut ... Aber du verstehst bestimmt, warum ich das ändern will!" </German></Key>
+  </Package>
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Ah non, your record she's not so good, la... But da Fox, she's dere, en? For her, I come!"</English><German>"Ah non, deine Bilanz ist nicht so toll ... Aber Fox ist dabei, ja? Für sie komme ich."</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Dis woman she was so beautiful... Before we bury da Fox, could somebody take a photo."</English><German>"Diese Frau, sie war so schön. Bevor wir Fox beerdigen, kann jemand ein Foto machen?" </German></Key>
+  </Package>
+  <Package name="GeneratedVoiceSubtitles">
+    <!-- A.I.M.: refuses for now, does not know the player yet (wants proof first) -->
+    <Key ID="STR_JAP_VOICE_AIM_0"><English>"Who are you, en? I never hear of you, la. You go make da name for yourself first... Den you call me."</English><German>"Wer bist du denn? Nie von dir gehört. Mach dir erst mal einen Namen, dann ruf mich an."</German></Key>
+    <!-- A.I.M.: refuses, too many of the player's mercs have died -->
+    <Key ID="STR_JAP_VOICE_AIM_1"><English>"Ah non! All your guys, dey go home in da box, la! You get da dead peoples down, den maybe I come."</English><German>"Ah non! Deine Leute kommen im Sarg nach Hause! Sieh zu, dass es weniger werden. Dann überlege ich's mir."</German></Key>
+    <!-- A.I.M.: refuses, the player changes the team too often -->
+    <Key ID="STR_JAP_VOICE_AIM_2"><English>"You hire, you fire, you hire, you fire... Like da revolving door, en! Me, I want da steady job, la."</English><German>"Anheuern, feuern, anheuern, feuern ... Wie in einer Drehtür! Ich will was Festes, verstehst du?"</German></Key>
+    <!-- A.I.M.: refuses, the player keeps losing (losing streak) -->
+    <Key ID="STR_JAP_VOICE_AIM_3"><English>"Bien non! You lose, you lose, and you lose again, la. Even my hockey team, she win more dan you!"</English><German>"Bien non! Du verlierst und verlierst und verlierst. Sogar meine Eishockeymannschaft gewinnt öfter als du!"</German></Key>
+    <!-- A.I.M.: refuses, the player does not pay the mercs -->
+    <Key ID="STR_JAP_VOICE_AIM_4"><English>"Pantoute! You don't pay da guys who work for you, en. Me, I don't work for nothing, la!"</English><German>"Pantoute! Du bezahlst deine Leute nicht. Ich arbeite nicht umsonst!"</German></Key>
+    <!-- A.I.M.: the player fired MEMBER (a friend); joins only for double the fee -->
+    <Key ID="STR_JAP_VOICE_AIM_5"><English>"Ah non! You put MEMBER out da door, en! You want me? Den you pay me double, la!"</English><German>"Ah non! Du hast MEMBER vor die Tür gesetzt! Wenn du mich willst, zahlst du das Doppelte."</German></Key>
+    <!-- A.I.M.: refuses, heard how the player disposed of the dead MEMBER (no burial) -->
+    <Key ID="STR_JAP_VOICE_AIM_6"><English>"Maudit! I hear what you do with da body of MEMBER. Me, when I die, I want da nice box, la!"</English><German>"Maudit! Ich hab gehört, was du mit der Leiche von MEMBER gemacht hast. Wenn ich sterbe, will ich einen schönen Sarg."</German></Key>
+    <!-- A.I.M.: the player still owes this merc money; wants three times the debt up front -->
+    <Key ID="STR_JAP_VOICE_AIM_11"><English>"You still owe me da money, en! You want me back dere? You pay me tree time what you owe, first, la!"</English><German>"Du schuldest mir immer noch Geld! Du willst mich zurück? Dann zahl erst mal das Dreifache von dem, was du mir schuldest."</German></Key>
+    <!-- A.I.M.: refuses, was there and saw how the player disposed of MEMBER (and quit then) -->
+    <Key ID="STR_JAP_VOICE_AIM_12"><English>"I was dere, la! I see what you do to MEMBER. I no go back dere, never!"</English><German>"Ich war dabei! Ich hab gesehen, was du mit MEMBER gemacht hast. Ich komme nie wieder zurück!"</German></Key>
+    <!-- A.I.M.: the debt has been paid; takes the money and still says no -->
+    <Key ID="STR_JAP_VOICE_AIM_13"><English>"Merci for da money, en... But I keep her, and I stay home, la! Salut!"</English><German>"Merci fürs Geld ... Das behalte ich. Und ich bleibe daheim. Salut!"</German></Key>
+    <!-- story: Brenda Richards has just been killed, the team arrived seconds too late -->
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Ah non... Da terrible guys, dey kill da woman! We are too late, la... Only by one minute!"</English><German>"Ah non ... Diese Schweine haben die Frau umgebracht! Wir sind zu spät. Um eine einzige Minute!"</German></Key>
+    <!-- story: short reaction to Brenda's death -->
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Maudit! For dis, I put da knife in Santino, la!"</English><German>"Maudit! Dafür ramme ich Santino mein Messer rein!"</German></Key>
+    <!-- field: refuses to move out while there are wounded -->
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Attente! We don't leave da hurt guys behind, en!"</English><German>"Attends! Die Verwundeten lassen wir nicht zurück!"</German></Key>
+    <!-- story: found the purifier (the small device Jack Richards wants) -->
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Regard! Dis is da little gizmo Jack want so much, en?"</English><German>"Regarde! Das ist doch das Ding, das Jack unbedingt haben wollte, oder?"</German></Key>
+    <!-- story: found Brenda's body, dead for days and dumped there -->
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"Ah non... It's Brenda, la. She's dead long time already. Dey dump her here like da garbage."</English><German>"Ah non ... Das ist Brenda. Schon lange tot. Die haben sie hier wie Müll abgeladen."</German></Key>
+    <!-- story: found Brenda's lab coat (sign she was kidnapped) -->
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Dis coat, she belong to da Brenda woman, en? Dey take her, la!"</English><German>"Der Kittel gehört doch der Brenda, oder? Die haben sie mitgenommen!"</German></Key>
+    <!-- story: found Brenda alive -->
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"I find her! Brenda, she's alive, en!"</English><German>"Ich hab sie! Brenda lebt!"</German></Key>
+    <!-- story: someone has to escort Brenda back to the compound -->
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Somebody gotta take da woman back to da compound, la."</English><German>"Jemand muss die Frau zurück zur Basis bringen."</German></Key>
+    <!-- story: volunteers to escort Brenda back -->
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Me, I take her back, en! Nobody touch her when La Malice is dere!"</English><German>"Ich bringe sie zurück! Keiner rührt sie an, solange La Malice da ist!"</German></Key>
+    <!-- story: has the Fallow sapling, now get out -->
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I got da little tree, en! Now we get out of here, la!"</English><German>"Ich hab das Bäumchen! Und jetzt raus hier!"</German></Key>
+    <!-- story: Santino has rigged the building, it is about to blow -->
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Santino, he wire da whole place, la! She's gonna blow!"</English><German>"Santino hat den ganzen Laden verkabelt! Der fliegt gleich in die Luft!"</German></Key>
+    <!-- story: the game is won ("we did it") -->
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We kick dere ass, en! Dis island, she's ours now, la!"</English><German>"Wir haben ihnen den Arsch aufgerissen! Jetzt gehört uns die Insel!"</German></Key>
+    <!-- story: found the journal, must bring it to Jack at the compound right away -->
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack, he gonna want to see dis, en. We go back to da compound now, la!"</English><German>"Das will Jack bestimmt sehen. Wir gehen jetzt zurück zur Basis."</German></Key>
+    <!-- end of day: this merc was not paid today -->
+    <Key ID="STR_JAP_VOICE_PST_0"><English>"What? No money for me, en? You la... I should put da knife in your nose!"</English><German>"Was? Nichts für mich? Dir sollte ich mein Messer in die Nase stecken!"</German></Key>
+    <!-- end of day: quits, too many mercs are dying -->
+    <Key ID="STR_JAP_VOICE_PST_1"><English>"Ah non, too many dead peoples here, la! I leave before dey put me in da box too!"</English><German>"Ah non, hier sterben zu viele Leute! Ich verschwinde, bevor ich auch im Sarg lande."</German></Key>
+    <!-- end of day: quits, too many changes to the team -->
+    <Key ID="STR_JAP_VOICE_PST_2"><English>"Every day, new faces, en! I don't even learn da names! I'm gone, la."</English><German>"Jeden Tag neue Gesichter! Ich komm ja nicht mal mit den Namen nach! Ich bin weg."</German></Key>
+    <!-- end of day: quits, losing streak -->
+    <Key ID="STR_JAP_VOICE_PST_3"><English>"We lose, we lose, we lose again, la! Dis team, she stink worse dan my hockey team. I go!"</English><German>"Wir verlieren, verlieren und verlieren. Der Haufen ist mieser als meine Eishockeymannschaft. Ich gehe!"</German></Key>
+    <!-- end of day: quits, other mercs are not being paid -->
+    <Key ID="STR_JAP_VOICE_PST_4"><English>"Da other guys, dey work and you don't pay dem, en! Me, I get out before it's my turn, la!"</English><German>"Die anderen malochen, und du zahlst sie nicht. Ich verschwinde, bevor ich dran bin!"</German></Key>
+    <!-- end of day: quits over what was done to the dead MEMBER -->
+    <Key ID="STR_JAP_VOICE_PST_5"><English>"After what you do to MEMBER, I can't stay here, la! I go, and I no come back, never!"</English><German>"Nach dem, was du mit MEMBER gemacht hast, kann ich hier nicht bleiben. Ich bin weg und komme nie wieder!"</German></Key>
+    <!-- end of day: refuses the raise offered -->
+    <Key ID="STR_JAP_VOICE_PST_14"><English>"Dat's all? Pantoute! You insult me with dis little money, la!"</English><German>"Das ist alles? Pantoute! Das bisschen Geld ist eine Beleidigung."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"You want I shoot through that?"</English></Key>
+  </Package>
+</Project>

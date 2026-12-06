@@ -1,0 +1,11 @@
+--- third_party/SR/SR/SR_full.c
++++ sr-src-llasm-diag/SR_full.c
+@@ -480,6 +480,8 @@
+                 ret = SR_disassemble_region_arm(index, region);
+ #elif (OUTPUT_TYPE == OUT_LLASM)
+                 ret = SR_disassemble_region_llasm(index, region);
++                /* stage1 diagnostic: count failing regions instead of stopping at the first */
++                if (ret) { fprintf(stderr, "REGIONFAIL loc_%X ret %i\n", (unsigned int)(section[index].start + region->begin_ofs), ret); ret = 0; }
+ #elif (OUTPUT_TYPE == OUT_X64)
+                 ret = SR_disassemble_region_x64(index, region);
+ #endif

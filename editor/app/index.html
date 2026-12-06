@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jagged Alliance Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Jagged Alliance Editor</h1>
+  <nav id="tabs"></nav>
+  <div class="spacer"></div>
+  <span id="changes"></span>
+  <button id="save" class="primary" title="Write the data files in game\data, which the game reads at start. The installed game is not touched.">Save to game</button>
+  <button id="revert" title="Drop the changes that are not saved yet">Discard changes</button>
+  <button id="restore" title="Remove the data files so the game uses its original data">Restore originals</button>
+</header>
+<div id="notes"></div>
+<main>
+  <aside>
+    <input id="search" type="search" placeholder="Search" autocomplete="off">
+    <div id="filters"></div>
+    <ul id="list"></ul>
+  </aside>
+  <section id="detail"></section>
+</main>
+<div id="missing" hidden>
+  <h2>No game data yet</h2>
+  <p>Run <b>Start Editor.cmd</b> in this folder. It reads the game files and then opens this page.</p>
+</div>
+<script src="data/game-data.js"></script>
+<script src="data-format.js"></script>
+<script src="pictures.js"></script>
+<script src="merc-faces.js"></script>
+<script src="map-preview.js"></script>
+<script src="map-brush.js"></script>
+<script src="map-openings.js"></script>
+<script src="map-water.js"></script>
+<script src="map-generator.js"></script>
+<script src="map-entities.js"></script>
+<script src="map-item-picker.js"></script>
+<script src="map-editor.js"></script>
+<script src="savegame-format.js"></script>
+<script src="save-paths.js"></script>
+<script src="savegame.js"></script>
+<script src="script-defaults.js"></script>
+<script src="scripts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

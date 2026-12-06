@@ -1,0 +1,29 @@
+# save show-through-1
+# env JA_SHOW_THROUGH=1
+# windows
+# Show Through (docs\show-through.md) on. The save is combat-1 with the seen enemy (slot 40) moved
+# from tile (45,16) to (46,19), inside the canopy of the tree south-east of it. Window frames
+# 503-509 show him as a translucent figure in the tree (completely hidden with the setting off),
+# frame 510 the same zoomed out one level. The game's own frames (1-10) are the same as with the
+# setting off. The unseen enemy (slot 41) never shows. JA_SHOW_THROUGH_LOG=1 lists the covered
+# soldiers in game.log.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+9000 capture 1 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+15000 capture 2 0
+25000 capture 3 0
+28000 capture 4 0
+31500 capture 5 0
+32000 key 33 0
+33500 capture 6 0
+35000 key 34 0
+36200 capture 7 0
+38000 capture 8 0
+43500 capture 9 0
+44000 wheel 0 1
+46000 capture 10 0
+48000 close 0 0

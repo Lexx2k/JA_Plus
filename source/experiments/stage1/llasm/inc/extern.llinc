@@ -1,0 +1,37 @@
+;; extern.llinc for the Jagged Alliance llasm listing (stage 1)
+funcv SR_CheckTimer
+funcv ja_x87_frndint_void $
+funcv ja_x87_fpatan_void $
+proc win_register_timer external
+proc win_set_timer_period external
+proc win_set_timer_frequency external
+proc win_start_timer external
+proc win_release_timer external
+proc win_audio_shutdown external
+proc win_install_digital external
+proc win_install_midi external
+proc win_alloc_sample external
+proc win_init_sample external
+proc win_sample_address external
+proc win_sample_type external
+proc win_start_sample external
+proc win_end_sample external
+proc win_sample_rate external
+proc win_sample_volume external
+proc win_sample_loops external
+proc win_sample_status external
+proc win_sample_ready external
+proc win_sample_load external
+proc win_digital_volume external
+proc win_midi_volume external
+proc win_alloc_sequence external
+proc win_init_sequence external
+proc win_start_sequence external
+proc win_end_sequence external
+proc win_sequence_volume external
+proc win_sequence_status external
+proc win_sequence_position external
+extern ja_int386_vector
+funcv ja_int386_dispatch $
+proc ja_int386_proc external
+funcv ja_tile_program $

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Sie Kommunist in Team! Ich gehen! Ich lösen Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich spucken! Sie Schwein... Sie sagen gehen! Jetzt sagen kommen zurück! Nix da! Ich spucken auf Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich machen Sie weg!!! Dann spucken auf Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich gern wollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie... Kerl, ohne Geld! Sie zahlen! Nein... Sie zahlen mehr! Sie zahlen dreimal!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Gut! Ich brauchen Geld, aber... ich nix brauchen Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich sehen Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Mann schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich versorge Mann! Dann spucke auf seine Bauch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Was sehe ich hier?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Dies Ort - viel schlecht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich Mann erschießen? Gib Kugeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich töte Mann! Ich kein Mech-Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ruben geht auch..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich Mann versorgen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich kriege Mann, wo gemacht das! Brauchen Doktor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich keine Luft! Wasser tief! Sinken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Frau tot! Sie tot gemacht... Sehen uns?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich kriegen die! </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich weiß kein Weg......" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich spucke dich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Kaputt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Peng macht nicht Peng!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Ich gehe, aber Mann sagt, nicht gehen... Leute verletzt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Dies Mann nicht schwer - Ich schaffe leicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Sprengstoff hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Frau tot für lange Zeit." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ich mag... Aber das zu klein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir gehen... Finden neue Männer totmachen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Zu schwer." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Frau hier! Sie nimmt Luft... Sie okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand nimmt Frau zurück." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich gehe mit Frau." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich Busch habe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er verrückt Mann - Ruben schnell geht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ruben Insel heil gemacht! Jetzt alles gut!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich trinken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Zurück jetzt! Ding muß sofort zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Bald Nacht! Muß zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie... SCHWEIN! Kein Geld? Das wird Ihnen leid tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Ich werde Ivan heute Nacht erledigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ahhh... Ruben geht jetzt." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay... Ich bleiben!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I move first. Then I shoot."</English></Key>
+  </Package>
+</Project>

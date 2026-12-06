@@ -1,0 +1,22 @@
+# save combat-1
+# windows
+# Loads the combat save (Continue Game resumes the day in progress) and lets the
+# tactical map run: frames of the menu, the load and the first 20 seconds of the fight.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+9000 capture 1 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+15000 capture 2 0
+25000 capture 3 0
+28000 capture 4 0
+31500 capture 5 0
+32000 key 33 0
+33500 capture 6 0
+35000 key 34 0
+36200 capture 7 0
+38000 capture 8 0
+43500 capture 9 0
+47000 close 0 0

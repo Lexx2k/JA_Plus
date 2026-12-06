@@ -1,0 +1,41 @@
+# save combat-1
+# Sector stash item descriptions (patch-sector-stash.ps1): the combat save; M opens the guard map, I
+# the stash of the current sector; Jimmy's locksmith's kit goes from its slot to the ground list (1).
+# A short right click on the ground row shows the native item description box (2), a left click on
+# the empty panel closes it (3); a short right click on Jimmy's goggles slot shows the box (4), a
+# left click closes it (5). Esc closes the stash (6), M the map.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+28000 key 77 0
+33000 move 320 340
+34000 key 73 0
+38000 move 450 190
+38500 down 450 190
+38650 up 450 190
+40000 move 100 132
+40500 down 100 132
+40650 up 100 132
+42000 capture 1 0
+43000 rdown 100 132
+43050 rup 100 132
+45000 capture 2 0
+46000 move 560 240
+46500 down 560 240
+46650 up 560 240
+48000 capture 3 0
+49000 move 260 78
+49500 rdown 260 78
+49550 rup 260 78
+51000 capture 4 0
+52000 move 560 240
+52500 down 560 240
+52650 up 560 240
+54000 capture 5 0
+55000 key 27 0
+59000 capture 6 0
+60000 key 77 0
+63000 close 0 0

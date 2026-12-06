@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Hey, if you're good enough for the Iceman... You're good enough for me."</English><German>"Hey, wenn Iceman was von dir hält ... dann tu ich's auch." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"I am personally gonna take out whoever took my buddy, Ice, down."</English><German>"Wer auch immer Ice kaltgemacht hat, ich werd ihn mir persönlich vorknöpfen." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Nein! Ich tue nur wenige Sachen nicht und dazu gehört für einen zu arbeiten, der nichts kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER hat lustige Sachen über Sie erzählt! Sie müsseen schon verdoppeln, wenn Sie wollen, daß ich komme und mitspiele!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Zu geizig, um jemanden wie MEMBER zu begraben! Ich werde niemals für Sie arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Nicht Sie schon wieder! Wie oft wollen Sie mich denn noch rauswerfen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Die Hitze war sowieso unerträglich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Yo! Ich bin dabei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Wie haben noch eine Rechung offen! Sie zweigen das Dreifache für mich ab und wir machen das Buch zu!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Nein! Ich habe Ihre Trauerfeier für MEMBER gesehen! Es wird mich ein Leben lang verfolgen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"OK! Das Buch ist zu! Und jetzt hauen Sie ab!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich hab einen! Umnieten?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Der Wahnsinnige schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich mache Punkte für die Guten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier ist etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Vorsicht... Ich habe hier ein mieses Gefühl!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Hey, ich habe keine Munition!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich kann nicht alles." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wir ziehen ab?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Es ist das Beste!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Gott... Blute eimerweise! Kann mich nicht bewegen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Schlucke Wasser... Brauche Hilfe... Schnell..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Doktor Richards ist tot! Ich habe sie schreien gehört, als wir hier ankamen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Das wird ihnen noch leid tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich stecke hier in Schwierigkeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Warum nennen sie mich wohl Snake?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das ist die übelste Ausrüstung überhaupt! Da klappt ja nichts!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Meine Wumme klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wenn einer der Gruppe Hilfe braucht, lassen wir ihn nicht zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Er hätte es zerstören sollen, solange er konnte." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das Ding hat eine Sprengladung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Die Bastarde haben sie hier hingeworfen, damit wir sie finden! Sie ist schon lange tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Vielleicht will sie uns etwas sagen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich denke, wir haben einen Sektor gesichert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Geht nicht auf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Jacks Tochter ist hier drin! Sie scheint okay..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Einer von uns sollte sie eskortieren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich kümmere mich darum!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Hätte nicht gedacht, daß ich mal um eine Blume kämpfen würde..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier wird alles in Stücke fliegen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Denen haben wir es ihnen gegeben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Mann, heiße Insel, ehrlich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Sie wollten sichergehen, daß wir es nicht bekommen. Jack will es bestimmt sehen - Pronto!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir werden noch genug Arbeit haben, um zum Camp zu kommen. Zeit umzukehren." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Alles Unsinn! Sie schulden mir Geld, vergessen Sie das nie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Es gibt nicht viel, was mich vertreibt, aber für einen Verlierer zu arbeiten gehört dazu! Sie werden schon ohne mich auskommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"MEMBER hat nicht mal ein anständiges Grab bekommen... Ich gehe, ehe Sie MICH begraben müssen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Bleiben Sie dran! Vielleicht ändert sich ja was! Bis dann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Vorerst sind unsere Streitigkeiten beendet, aber ich behalte Sie im Auge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich muß einfach ein Exempel statuieren!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I'll have to slip around."</English></Key>
+  </Package>
+</Project>

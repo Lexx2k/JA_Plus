@@ -1,0 +1,37 @@
+loc_75C01,2,jecxz loc_75C0E
+loc_75C09,2,jnz loc_75C0E
+loc_75C0C,4,db 0x66, 0xA9|loc_75C0E:|db 0x89, 0xCF
+loc_75C36,2,jecxz loc_75C43
+loc_75C3E,2,jnz loc_75C43
+loc_75C41,4,db 0x66, 0xA9|loc_75C43:|db 0x89, 0xCF
+loc_68084,6,nop
+loc_6817C,2,ret
+loc_775CC,1,jmp win_register_timer
+loc_777AA,1,jmp win_set_timer_period
+loc_77820,1,jmp win_set_timer_frequency
+loc_779EA,1,jmp win_start_timer
+loc_77B88,1,jmp win_release_timer
+loc_76CDF,1,jmp win_audio_shutdown
+loc_77F8D,1,jmp win_install_digital
+loc_79ABD,1,jmp win_install_midi
+loc_780E7,1,jmp win_alloc_sample
+loc_78338,1,jmp win_init_sample
+loc_784AB,1,jmp win_sample_address
+loc_7852D,1,jmp win_sample_type
+loc_785AF,1,jmp win_start_sample
+loc_786F6,1,jmp win_end_sample
+loc_78763,1,jmp win_sample_rate
+loc_787D9,1,jmp win_sample_volume
+loc_788C5,1,jmp win_sample_loops
+loc_7893B,1,jmp win_sample_status
+loc_79101,1,jmp win_sample_ready
+loc_791E6,1,jmp win_sample_load
+loc_78DB4,1,jmp win_digital_volume
+loc_7A524,1,jmp win_midi_volume
+loc_79C17,1,jmp win_alloc_sequence
+loc_79D69,1,jmp win_init_sequence
+loc_79E62,1,jmp win_start_sequence
+loc_79FA9,1,jmp win_end_sequence
+loc_7A098,1,jmp win_sequence_volume
+loc_7A190,1,jmp win_sequence_status
+loc_7AE9F,1,jmp win_sequence_position

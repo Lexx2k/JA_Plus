@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Yep... I really like to work with Mike."</English><German>"Jau ... Ich arbeite gerne mit Mike." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Mike's dead. Wow... Nobody ever killed Mike before!"</English><German>"Mike ist tot. Wow, Mike ist noch nie getötet worden!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Nix da! Sie können kein Team zusammenhalten." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Vielleicht! Kostet das Doppelte! Habe mit MEMBER geredet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Nix gibt's! Ich kannte MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Moses findet ohne Taschenlampe nicht mal seine Hosentasche! Ich arbeite nicht mit ihm!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Von wegen... Ich gehe nicht mehr nach Metavira!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Kommen Sie hinter Ihrem Schreibtisch vor und stellen Sie sich wie ein Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ja." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Kostet Sie das Dreifache Ihrer Schulden bei mir!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich war da! Ich sah MEMBER! Ich komme nicht wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich bleibe hier und freue mich über das Geld, das ich habe. Kein Interesse an Ihrem Job." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Hier ist einer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Die schießen auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Habe ein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Oh... Hier ist was!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Yo! Alles zu schön hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Keine Mun mehr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Hoffnungslos..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wir gehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Okay..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Mutti? Bist du's,... Mutti?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Blub... blub..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Hier ist eine Tote! Sie haben uns kommen gehört." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Wer?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Wohin?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ah... Ich renne jeden Tag. Esse viel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Total hin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Die Waffe hängt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Was ist mit den Kranken?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Was ist das?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Seltsam!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Die Richards sieht tot aus. Ich meine, richtig tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Hat wohl jemand verloren..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Sind das alle?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Hmm... Klemmt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Wir haben sie. Das Mädel ist okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie heim bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bringe das Mädel hin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Dieser Baum wird mich umbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Wo ist er hin?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Yo! Jetzt suche ich mir einen echten Job!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich falle gleich um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Falls das wirklich wichtig ist, sollten wir zurück ins Lager!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten zurück... Ehe es dunkel wird." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Kommen Sie hinter dem Schreibtisch vor! Mir steht noch einiges Geld für meine Aufwendungen hier zu!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich bin weg! Sie können kein Team zusammenhalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich bin weg! Ich mochte MEMBER! Ich habe gesehen, was mit der Leiche passiert ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Moses ist zu alt! Schicken Sie ihn in Pension, oder ich bin morgen weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Keine Zeit... bin weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay..." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Even I can't shoot through dat."</English></Key>
+  </Package>
+</Project>

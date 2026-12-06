@@ -1,0 +1,11 @@
+--- third_party/SR/SR/SR_full_llasm.c
++++ sr-src-llasm-diag/SR_full_llasm.c
+@@ -306,7 +306,7 @@
+             {
+                 fprintf(stderr, "Error: unknown flags on start of region - %i - %i (0x%x) - 0x%x\n", Entry, (unsigned int)cur_ofs, (unsigned int)(section[Entry].start + cur_ofs), (unsigned int)flags_to_write);
+ 
+-                return 6;
++                /* stage1 diagnostic: continue */
+             }
+         }
+     }

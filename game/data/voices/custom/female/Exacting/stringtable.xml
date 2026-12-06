@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Field and story -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One contact. Still undetected."</English><German>"Ein Kontakt, immer noch nicht entdeckt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Incoming fire on my position!"</English><German>"Ankommendes Feuer auf meine Position!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Enemy contact confirmed."</English><German>"Enemy Kontakt bestätigt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Object on the ground."</English><German>"Objekt auf dem Boden."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Disturbed earth. Check for mines."</English><German>"Gestörte Erde. Prüfen Sie nach Minen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Ammunition exhausted."</English><German>"Die Munition ist erschöpft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Attempt failed."</English><German>"Versuch fehlgeschlagen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"One short. I'm still here."</English><German>"Eine kurze. Ich bin immer noch hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Friendly in my sights. Confirm."</English><German>"Verbündeter im Visier. Bitte bestätigen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"My fingers are going numb."</English><German>"Meine Finger werden taub."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"I'm sinking. Throw me a line!"</English><German>"Ich versinke. Wirf mir eine Linie!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda is dead. It just happened."</English><German>"Brenda ist tot, es ist einfach passiert."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"What a terrible waste."</English><German>"Was für eine schreckliche Verschwendung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"That route is blocked."</English><German>"Diese Route ist blockiert."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"That will do. Hands away."</English><German>"Das wird reichen. Hände weg."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Equipment failure."</English><German>"Ausrüstungsausfall."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Stoppage. Cover, please."</English><German>"Stoppage, Deckung, bitte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Account for the wounded before we move."</English><German>"Rechnen Sie für die Verwundeten, bevor wir umziehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Recovered the purifier intact."</English><German>"Recover the purifier intakt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Trap present. Leave it in place."</English><German>"Verschieben Sie das Geschenk, lassen Sie es in Position."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"The body is Brenda's. Several days, at least."</English><German>"Die Leiche gehört Brenda. Mindestens mehrere Tage."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Brenda's lab coat. That fits an abduction."</English><German>"Brendas Labormantel. Das passt zu einer Entführung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Sector clear."</English><German>"Sektor frei."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Still secured."</English><German>"Immer noch gesichert."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda located. Alive."</English><German>"Brenda befindet sich, lebendig."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Assign an escort for Brenda."</English><German>"Beauftragen Sie eine Eskorte für Brenda."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"I'll escort her to the compound."</English><German>"Ich eskortiere sie zur Basis."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"The sapling is intact. Time to move."</English><German>"Das Säubern ist intakt. Zeit sich zu bewegen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Explosives in the building. Evacuate!"</English><German>"Explosiven im Gebäude. Evakuieren!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"It's finished. Well done, everyone."</English><German>"Es ist vorbei. Gut gemacht, alle."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"I need a moment to breathe."</English><German>"Ich brauche einen Moment zum Atmen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Journal recovered. Deliver it to Jack immediately."</English><German>"Journal erholt, sofort an Jack übergeben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Allow time for the return trip. It's nearly dark."</English><German>"Zeit für den Rückweg einplanen. Es wird bald dunkel."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <!-- Short responses. Attack, hit and death use retuned vocal efforts. -->
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Confirmed."</English><German>"Bestätigt."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Satisfactory."</English><German>"Zufriedenheit."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Unacceptable."</English><German>"Unannehmbar."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing found."</English><German>"Nichts gefunden."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Empty."</English><German>"Empty"."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Go ahead."</English><German>"Mach weiter."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"My shot's blocked from here."</English></Key>
+  </Package>
+</Project>

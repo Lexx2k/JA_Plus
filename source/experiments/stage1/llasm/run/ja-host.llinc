@@ -1,0 +1,209 @@
+;; ja-host.llinc: host entry points reached from the translated code (stage 1 llasm run build)
+funcv thunk_win_register_timer $
+funcv thunk_win_set_timer_period $
+funcv thunk_win_set_timer_frequency $
+funcv thunk_win_start_timer $
+funcv thunk_win_release_timer $
+funcv thunk_win_audio_shutdown $
+funcv thunk_win_install_digital $
+funcv thunk_win_install_midi $
+funcv thunk_win_alloc_sample $
+funcv thunk_win_init_sample $
+funcv thunk_win_sample_address $
+funcv thunk_win_sample_type $
+funcv thunk_win_start_sample $
+funcv thunk_win_end_sample $
+funcv thunk_win_sample_rate $
+funcv thunk_win_sample_volume $
+funcv thunk_win_sample_loops $
+funcv thunk_win_sample_status $
+funcv thunk_win_sample_ready $
+funcv thunk_win_sample_load $
+funcv thunk_win_digital_volume $
+funcv thunk_win_midi_volume $
+funcv thunk_win_alloc_sequence $
+funcv thunk_win_init_sequence $
+funcv thunk_win_start_sequence $
+funcv thunk_win_end_sequence $
+funcv thunk_win_sequence_volume $
+funcv thunk_win_sequence_status $
+funcv thunk_win_sequence_position $
+proc ja_int386_proc
+    call ja_int386_dispatch $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_register_timer
+    call thunk_win_register_timer $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_set_timer_period
+    call thunk_win_set_timer_period $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_set_timer_frequency
+    call thunk_win_set_timer_frequency $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_start_timer
+    call thunk_win_start_timer $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_release_timer
+    call thunk_win_release_timer $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_audio_shutdown
+    call thunk_win_audio_shutdown $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_install_digital
+    call thunk_win_install_digital $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_install_midi
+    call thunk_win_install_midi $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_alloc_sample
+    call thunk_win_alloc_sample $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_init_sample
+    call thunk_win_init_sample $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_address
+    call thunk_win_sample_address $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_type
+    call thunk_win_sample_type $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_start_sample
+    call thunk_win_start_sample $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_end_sample
+    call thunk_win_end_sample $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_rate
+    call thunk_win_sample_rate $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_volume
+    call thunk_win_sample_volume $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_loops
+    call thunk_win_sample_loops $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_status
+    call thunk_win_sample_status $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_ready
+    call thunk_win_sample_ready $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sample_load
+    call thunk_win_sample_load $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_digital_volume
+    call thunk_win_digital_volume $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_midi_volume
+    call thunk_win_midi_volume $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_alloc_sequence
+    call thunk_win_alloc_sequence $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_init_sequence
+    call thunk_win_init_sequence $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_start_sequence
+    call thunk_win_start_sequence $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_end_sequence
+    call thunk_win_end_sequence $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sequence_volume
+    call thunk_win_sequence_volume $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sequence_status
+    call thunk_win_sequence_status $
+    POP tmp1
+    tcall tmp1
+endp
+
+proc win_sequence_position
+    call thunk_win_sequence_position $
+    POP tmp1
+    tcall tmp1
+endp

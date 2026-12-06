@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Dyno's on your team? Daaaa... Ya! Den I come too! He knows lots of songs!"</English><German>"Dyno ist in deinem Team? Daaaa... du! dann komme ich auch! Er kennt viele Songs!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Dey killed Dyno. He was da new guy. He knew lots of songs!"</English><German>"Die haben Dyno getötet. Das war der Neue. Der kannte lauter gute Lieder!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER gefeuert! Also doppelten Sold!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Sie mögen uns nicht! Ich weiß, was mit MEMBER passiert ist! Ich arbeite nicht für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Me..ta..vi..ra?  Meta..vira?.... METAVIRA? Da war ich schon mal!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Auf Wiedersehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Daaaa... Ja!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie schulden mir Geld! Geben Sie mir das Dreifache und ich komme wieder auf die Insel zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich sagte doch schon, ich war gut mit MEMBER befreundet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"DAAAAAAAaaaaa... Nein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich sehe den Gegner..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Jemand schießt auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Jagdzeit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Jemand hat hier was verloren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ganz schön ruhig..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Keine Kugeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Verda... Daneben?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Gehen wir irgendwo hin?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Sicher..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Fühle mich nicht gut... Bin getroffen, Boss..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Hilfe... Ich kann nicht mehr schwimmen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Ich glaube, sie ist tot. Ich habe sie schreien gehört. Brenda sieht tot aus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Brenda Richards?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Verda... Was sollte ich tun?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Sollen wir nicht einfach Freunde sein?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Geht nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Ich habe eine Kugel im Lauf stecken." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir haben Verletzte! Wir können nicht gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Verda... Was ist das?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich schneide das Rote durch... Das tut keinem weh!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Brenda sieht nicht gut aus... Sie ist schon lange tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Verda... Was ist das?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich glaube, da ist keiner mehr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Verda... Geht nicht auf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Brenda ist OK! Brenda ist OK!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß mit ihr zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich werde für einen kleinen Baum verletzt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Verda... Hier wird's langsam unheimlich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Das war lustig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich brauche eine Pause!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Falls das Ding wichtig ist, müssen wir doch sofort zurück, oder?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Ich bin nicht sicher, wie wir zurückkommen. Wir sollten jetzt gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Meine Mami hat mich vor Leuten wie Ihnen gewarnt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich kann nicht bleiben! Ich war mit MEMBER befreundet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Das reicht... Bis denn!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich kann andere Menschen kennenlernen." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"All I'd hit is the stuff he's hiding behind."</English></Key>
+  </Package>
+</Project>

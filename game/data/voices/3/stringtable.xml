@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Okay... I'm gonna overlook some of the problems I have with ya 'cause Screw's on your team, and I haven't seen him for a while."</English><German>"Okay ... ich kann über die Schwierigkeiten, die ich mit Ihnen habe, hinwegsehen. Screw ist nämlich in Ihrem Team, und ich hab ihn lange nicht mehr gesehen." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Hell! They took out Screw! Ya know down deep that guy's all heart."</English><German>"Verdammt! Sie haben Screw erwischt! War wirklich ein Pfundskerl." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Ich habe noch nie von Ihnen gehört! Zeigen Sie, daß Sie was können, ehe Sie mich anwerben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Niemals! Der Geruch des Todes hängt an Ihnen wie ein altes Hemd!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Niemals! Sie sind so unbeständig, Sie könnten sich nicht mal einen Hund halten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Niemals! Suchen Sie sich einen anderen Idioten! Meine Bank wechselt keine Versprechen ein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Hmm... Ich will doppelten Sold! Wenn Sie MEMBER feuern, dann mich vielleicht auch! </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Niemals! Ich habe Ralph besser begraben als Sie MEMBER! Und ich mochte Ralph nicht besonders... Ich haßte Ralph!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich habe einmal mit diesem Quacksalber Bernie Grobschnitt gearbeitet - und das habe ich nicht noch einmal vor!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Verdammt! Sie haben mich schon mal gefeuert! </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Verdammt! Ich wollte sowieso aufhören!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich habe gerade sowieso nichts Besseres zu tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Verdammt, Sie haben noch Schulden bei mir! Verdreifachen Sie den Betrag und ich bin dabei! Aber legen Sie mich nie wieder rein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Verdammt! Sie schon wieder! Habe ich mich nicht deutlich genug ausgedrückt? Nach der Sache mit MEMBER sagte ich: Scheren Sie sich fort!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Danke für das Geld... Und jetzt verschwinden Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich hab' was vor mir! Eine Einladung mit Schleife!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Verdammt! Ich bin entdeckt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Sag 'Auf Wiedersehen', Kerl... Jetzt kommt einer vom Boss!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich hab' hier was erspäht, Kinder." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Verdammt! Ich kann die Falle riechen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Verdammt! Ich hab' nichts mehr zum Pusten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Verdammt! Wenn ich's nicht selbst gesehen hätte... Unfaßbar!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Verdammt! Was wird mit mir?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Verdammt! Ich hab's vermasselt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Bin ganz schön angeschlagen! Verdammt! Hoffe, ich schaff's!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Arghh... Schlucke Wasser..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Verdammt! Die Bastarde haben sie erwischt. Sind Sekunden zu spät!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Bastard!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Verdammt! Ich würd' gern wissen, wo ich hingehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Verdammt! Du spielst mit deinem Leben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Verdammt! Das hier ist nicht mehr als 'nen Haufen Dreck!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Verdammt! Wieso klemmt die Flinte gerade jetzt?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Verdammt! Wir können die Verwundeten nicht hierlassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Verdammt! Das sollte sie für eine Weile ablenken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Verdammt! Das Ding ist verdrahtet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Verdammt! Die Bastarde haben Brenda getötet und sie einfach hier liegenlassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Verdammt! Das ist wohl der Kittel der Lady." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Verdammt! Damit sind wir erstmal ein Weilchen beschäftigt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Verdammt! Da geht was vor sich, ganz in der Nähe." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ha! Ich habe Brenda gefunden! Sie lebt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wir werden einen zu ihrem Schutz abziehen müssen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Verdammt! Ich übernehme das!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich hab das Ding... Und bloß weg hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Verdammt! Verschwinden wir! In einer Minute ist hier nur noch eine Staubwolke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Der Job ist erledigt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Verdammt!. Ohne Pause falle ich gleich um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Lieber kein Risiko eingehen! Wir kehren besser um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Verdammt! Es wird bald Nacht. Wir sollten über den Rückweg nachdenken." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Haben Sie den Verstand verloren? Sie reden hier mit dem 'Boss'!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Verdammt, gegen das hier sieht der mittlere Osten ja wie eine Strandparty aus. Wenn ich wiederkommen soll, müssen Sie die Verluste verringern." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Verdammt, wenn Sie so gerne anwerben, können Sie gleich weitermachen! Ich gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Verdammt... Hier gehen zuviele mit leeren Taschen weg. Ich verschwinde, ehe meine auch leer sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Verdammt... Ich weiß was mit MEMBER passiert ist! Das war auf der ganzen Insel nicht zu überhören! Ich bin raus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Verdammt... Dieser Quacksalber Bernie ist hier. Entweder schicken Sie ihn weg oder ich gehe. Schlimm genug, daß ich ihn jedes Jahr zur Untersuchung sehen muß!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Verdammt... Sie haben doch nicht erwartet, daß ich Geld mitbringe?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Verdammt... Ich bin schon hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Verdammt... Dafür habe ich keine Zeit!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Hell, I haven't got a shot from here."</English></Key>
+  </Package>
+</Project>

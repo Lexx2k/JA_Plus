@@ -1,0 +1,32 @@
+# save combat-1
+# Tactical inventory keys: I opens it, Escape closes it, I reopens it, F2 / F5 / F4 / F1 switch mercs (as a click on the
+# portrait; F4 is Hurl, F5 Hector), Escape closes.
+# windows
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+27000 key 73 0
+28500 capture 2 0
+30000 key 27 0
+31500 capture 3 0
+33000 key 73 0
+34500 capture 4 0
+36000 key 113 0
+37500 capture 5 0
+39000 key 116 0
+40500 capture 6 0
+42000 key 115 0
+43500 capture 7 0
+45000 key 112 0
+46500 capture 8 0
+47000 key 39 0
+47300 capture 10 0
+47500 key 37 0
+47800 capture 11 0
+48000 key 27 0
+49500 capture 9 0
+51000 close 0 0

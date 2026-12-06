@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPlus Camo Mask Editor</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; background: #171913; color: #e9e9df; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header, main { max-width: 1440px; margin: auto; padding: 18px 22px; }
+  header { border-bottom: 1px solid #44493a; }
+  h1 { margin: 0; font-size: 24px; font-weight: 650; }
+  h2 { margin: 0 0 6px; font-size: 15px; }
+  p { color: #bac0ad; margin: 5px 0 12px; }
+  .bar, .brush-options, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .brush-options { margin-top: 10px; }
+  button, input, select { font: inherit; }
+  button, input[type=search], select { color: inherit; background: #2f3527; border: 1px solid #5b654e; border-radius: 4px; padding: 5px 9px; }
+  button { cursor: pointer; }
+  button[aria-pressed=true] { border-color: #b6c693; background: #414f33; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  input[type=range] { width: 7em; accent-color: #b6c693; }
+  .brush-options label { display: flex; align-items: center; gap: 4px; }
+  .tools label { display: flex; align-items: center; gap: 4px; }
+  output { width: 3.2em; color: #cbd6be; font-variant-numeric: tabular-nums; }
+  .views { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 18px; }
+  .panel { min-width: 0; max-width: 100%; }
+  .work { max-width: calc(100vw - 44px); overflow: auto; background: #0e100c; border: 1px solid #505848; }
+  #board { display: block; cursor: crosshair; position: relative; width: 448px; height: 400px; }
+  #board canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  #overlay { touch-action: none; }
+  #grid { pointer-events: none; background-image: linear-gradient(to right,#ffffff23 1px,transparent 1px),linear-gradient(to bottom,#ffffff23 1px,transparent 1px); position: absolute; inset: 0; }
+  #draft { width: min(224px, 55vw); aspect-ratio: 56 / 50; display: block; image-rendering: pixelated; }
+  #status { margin: 7px 0 0; }
+  #message { color: #edbe8c; min-height: 1.4em; margin-bottom: 0; }
+  .legend { color: #c5d6b7; font-size: 13px; }
+  @media (max-width: 500px) { header, main { padding: 12px; } .work { max-width: calc(100vw - 24px); } }
+</style>
+<header>
+  <h1>Camo mask editor</h1>
+  <p>Mark where camo is allowed. The paint pattern is separate and can leave skin showing inside the mask.</p>
+  <div class="bar">
+    <input id="search" type="search" aria-label="Find portrait" placeholder="Name or number">
+    <button id="previous-portrait" type="button" aria-label="Previous portrait" title="Previous portrait">←</button>
+    <select id="portrait" aria-label="Portrait"></select>
+    <button id="next-portrait" type="button" aria-label="Next portrait" title="Next portrait">→</button>
+    <button id="open" type="button">Open guide</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="save" type="button">Save guide</button>
+  </div>
+  <div class="brush-options">
+    <button id="paint" type="button" aria-pressed="true">Paint</button>
+    <button id="erase" type="button" aria-pressed="false">Erase</button>
+    <label>Size <input id="size" type="range" min="1" max="28" value="5"><output id="size-value"></output></label>
+    <label>Softness <input id="soft" type="range" min="0" max="100" value="60"><output id="soft-value"></output></label>
+    <label>Strength <input id="strength" type="range" min="1" max="100" value="80"><output id="strength-value"></output></label>
+    <label>Zoom <input id="zoom" type="range" min="3" max="14" value="8"><output id="zoom-value"></output></label>
+  </div>
+  <p id="status" aria-live="polite"></p>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <div class="views">
+    <section class="panel">
+      <h2 id="name"></h2>
+      <div class="work"><div id="board">
+        <canvas id="original" width="56" height="50" role="img" aria-label="Original face"></canvas>
+        <canvas id="overlay" width="56" height="50" aria-label="Editable face boundary mask"></canvas>
+        <div id="grid" hidden></div>
+      </div></div>
+      <p class="legend">Teal is the allowed area. Use a soft edge for a gradual boundary.</p>
+      <div class="tools">
+        <button id="undo" type="button" title="Ctrl+Z" aria-keyshortcuts="Control+Z Meta+Z">Undo</button>
+        <button id="redo" type="button" title="Ctrl+Y or Ctrl+Shift+Z" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z">Redo</button>
+        <button id="reset" type="button">Reset mask</button>
+        <button id="show-mask" type="button" aria-pressed="true">Show mask</button>
+        <label>Mask opacity <input id="mask-opacity" type="range" min="0" max="100" value="66"><output id="mask-opacity-value">66%</output></label>
+        <label><input id="show-grid" type="checkbox"> Pixel grid</label>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Camo draft</h2>
+      <img id="draft" width="56" height="50" alt="Current camo draft for reference">
+      <p>Save one guide when you’re ready to export all your edits.</p>
+    </section>
+  </div>
+</main>
+<script>
+  'use strict';
+  const portraits = /* PORTRAITS */ [];
+  const width = 56, height = 50;
+  const format = 'ja-camo-boundary-v2';
+  const previousFormat = 'ja-camo-mask-v1';
+  const storageKey = 'japlus-camo-boundary-editor-v2';
+  const previousStorageKey = 'japlus-camo-mask-editor-v1';
+  const get = id => document.getElementById(id);
+  const original = get('original').getContext('2d');
+  const overlay = get('overlay');
+  const context = overlay.getContext('2d');
+  const annotated = new Map(), history = new Map(), undone = new Map();
+  const known = new Map(portraits.map(portrait => [portrait.name, portrait]));
+  const decode = value => {
+    const bytes = Uint8Array.from(atob(value), c => c.charCodeAt(0));
+    if (bytes.length !== width * height) throw Error('A mask has the wrong dimensions.');
+    return bytes;
+  };
+  const encode = bytes => btoa(String.fromCharCode(...bytes));
+  let selected, pixels, stroke, mode = 'paint';
+
+  function parsed(guide) {
+    const legacy = guide.format === previousFormat;
+    if ((!legacy && guide.format !== format) || guide.width !== width || guide.height !== height || !Array.isArray(guide.portraits)) {
+      throw Error('Choose a guide saved by this editor.');
+    }
+    const result = new Map();
+    for (const { name, pixels: value } of guide.portraits) {
+      if (!known.has(name) || result.has(name)) throw Error('A guide contains an unknown or duplicate portrait.');
+      const saved = decode(value);
+      if (!legacy) result.set(name, saved);
+      else {
+        const portrait = known.get(name);
+        const old = decode(portrait.oldPaint);
+        const estimate = decode(portrait.mask);
+        const edited = estimate.map((pixel, i) => old[i] === saved[i] ? pixel : saved[i]);
+        if (edited.some((pixel, i) => pixel !== estimate[i])) result.set(name, edited);
+      }
+    }
+    return result;
+  }
+
+  function guide() {
+    return { format, width, height, portraits: Array.from(annotated, ([name, mask]) => ({ name, pixels: encode(mask) })) };
+  }
+
+  function updateStatus() {
+    get('status').textContent = annotated.size ? `${annotated.size} portrait${annotated.size === 1 ? '' : 's'} edited` : 'Using estimated masks';
+    get('save').disabled = annotated.size === 0;
+    get('undo').disabled = !selected || !(history.get(selected.name)?.length);
+    get('redo').disabled = !selected || !(undone.get(selected.name)?.length);
+    get('reset').disabled = !selected || !annotated.has(selected.name);
+    const chooser = get('portrait');
+    get('previous-portrait').disabled = chooser.selectedIndex <= 0;
+    get('next-portrait').disabled = chooser.selectedIndex < 0 || chooser.selectedIndex >= chooser.options.length - 1;
+  }
+
+  function persist() {
+    try { localStorage.setItem(storageKey, JSON.stringify(guide())); } catch { /* Guide downloads still work. */ }
+    updateStatus();
+  }
+
+  function render() {
+    context.clearRect(0, 0, width, height);
+    if (!pixels || get('show-mask').getAttribute('aria-pressed') !== 'true') return;
+    const opacity = Number(get('mask-opacity').value) / 100;
+    const tint = context.createImageData(width, height);
+    for (let i = 0; i < pixels.length; ++i) {
+      const p = i * 4;
+      tint.data[p] = 28;
+      tint.data[p + 1] = 205;
+      tint.data[p + 2] = 147;
+      tint.data[p + 3] = Math.round(pixels[i] * opacity);
+    }
+    context.putImageData(tint, 0, 0);
+  }
+
+  function show(portrait) {
+    selected = portrait;
+    stroke = null;
+    original.clearRect(0, 0, width, height);
+    if (!portrait) {
+      pixels = null;
+      get('name').textContent = 'No matching portrait';
+      get('draft').removeAttribute('src');
+    } else {
+      pixels = (annotated.get(portrait.name) ?? decode(portrait.mask)).slice();
+      get('name').textContent = portrait.label;
+      get('draft').src = portrait.camo;
+      const image = new Image();
+      image.onload = () => { if (selected === portrait) original.drawImage(image, 0, 0); };
+      image.src = portrait.original;
+    }
+    render();
+    updateStatus();
+  }
+
+  function filter() {
+    const query = get('search').value.trim().toLowerCase();
+    const results = portraits.filter(p => p.label.toLowerCase().includes(query) || p.group.toLowerCase().includes(query));
+    const value = results.includes(selected) ? selected.name : results[0]?.name;
+    get('portrait').replaceChildren(...results.map(p => new Option(p.label, p.name)));
+    if (value) get('portrait').value = value;
+    if (known.get(value) !== selected) show(known.get(value));
+    else updateStatus();
+  }
+
+  function movePortrait(offset) {
+    const chooser = get('portrait');
+    const index = chooser.selectedIndex + offset;
+    if (index < 0 || index >= chooser.options.length) return;
+    chooser.selectedIndex = index;
+    show(known.get(chooser.value));
+  }
+
+  function setMode(value) {
+    mode = value;
+    for (const id of ['paint', 'erase']) get(id).setAttribute('aria-pressed', String(mode === id));
+  }
+
+  function setScale() {
+    const zoom = Number(get('zoom').value);
+    get('board').style.width = width * zoom + 'px';
+    get('board').style.height = height * zoom + 'px';
+    get('grid').style.backgroundSize = zoom + 'px ' + zoom + 'px';
+    get('grid').hidden = !get('show-grid').checked;
+    get('zoom-value').textContent = zoom + '×';
+    get('size-value').textContent = get('size').value + ' px';
+    get('soft-value').textContent = get('soft').value + '%';
+    get('strength-value').textContent = get('strength').value + '%';
+  }
+
+  function point(event) {
+    const rect = overlay.getBoundingClientRect();
+    return [(event.clientX - rect.left) * width / rect.width, (event.clientY - rect.top) * height / rect.height];
+  }
+
+  function cover(x, y, amount) {
+    if (x < 0 || x >= width || y < 0 || y >= height) return;
+    const i = y * width + x;
+    if (amount <= stroke.coverage[i]) return;
+    stroke.coverage[i] = amount;
+    pixels[i] = Math.round(stroke.before[i] + (stroke.target - stroke.before[i]) * amount);
+  }
+
+  function dab(x, y) {
+    const { radius, inner, strength } = stroke;
+    if (radius === 0.5) {
+      cover(Math.floor(x), Math.floor(y), strength);
+      return;
+    }
+    for (let iy = Math.floor(y - radius); iy <= Math.floor(y + radius); ++iy) {
+      for (let ix = Math.floor(x - radius); ix <= Math.floor(x + radius); ++ix) {
+        const distance = Math.hypot(ix + 0.5 - x, iy + 0.5 - y);
+        if (distance > radius) continue;
+        const falloff = distance <= inner ? 1 : (radius - distance) / (radius - inner);
+        cover(ix, iy, strength * falloff * falloff * (3 - 2 * falloff));
+      }
+    }
+  }
+
+  function pushHistory(map, mask) {
+    const stack = map.get(selected.name) || [];
+    stack.push(mask);
+    if (stack.length > 32) stack.shift();
+    map.set(selected.name, stack);
+  }
+
+  function remember(before) {
+    pushHistory(history, before);
+    undone.delete(selected.name);
+  }
+
+  function restoreHistory(from, to) {
+    if (!selected || stroke) return;
+    const recorded = from.get(selected.name)?.pop();
+    if (!recorded) return;
+    pushHistory(to, pixels);
+    pixels = recorded;
+    commit();
+  }
+
+  function commit() {
+    if (!selected) return;
+    if (encode(pixels) === selected.mask) annotated.delete(selected.name);
+    else annotated.set(selected.name, pixels.slice());
+    persist();
+    render();
+  }
+
+  overlay.onpointerdown = event => {
+    if (!selected || stroke || event.button !== 0) return;
+    const radius = Number(get('size').value) / 2;
+    stroke = { id: event.pointerId, before: pixels.slice(), coverage: new Float32Array(pixels.length),
+      radius, inner: radius * (1 - Number(get('soft').value) / 100), strength: Number(get('strength').value) / 100,
+      target: mode === 'paint' ? 255 : 0, last: point(event) };
+    if (event.isTrusted) overlay.setPointerCapture(event.pointerId);
+    dab(...stroke.last);
+    render();
+  };
+  overlay.onpointermove = event => {
+    if (event.pointerId !== stroke?.id) return;
+    const next = point(event), [x, y] = stroke.last;
+    const steps = Math.max(1, Math.ceil(Math.hypot(next[0] - x, next[1] - y) / 0.35));
+    for (let i = 1; i <= steps; ++i) dab(x + (next[0] - x) * i / steps, y + (next[1] - y) * i / steps);
+    stroke.last = next;
+    render();
+  };
+  overlay.onpointerup = overlay.onpointercancel = event => {
+    if (event.pointerId !== stroke?.id) return;
+    const before = stroke.before;
+    stroke = null;
+    if (before.some((value, i) => value !== pixels[i])) {
+      remember(before);
+      commit();
+    }
+  };
+
+  get('paint').onclick = () => setMode('paint');
+  get('erase').onclick = () => setMode('erase');
+  get('search').oninput = filter;
+  get('portrait').onchange = () => show(known.get(get('portrait').value));
+  get('previous-portrait').onclick = () => movePortrait(-1);
+  get('next-portrait').onclick = () => movePortrait(1);
+  for (const id of ['zoom', 'size', 'soft', 'strength', 'show-grid']) get(id).oninput = setScale;
+  get('show-mask').onclick = () => {
+    const button = get('show-mask');
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    render();
+  };
+  get('mask-opacity').oninput = () => {
+    get('mask-opacity-value').textContent = get('mask-opacity').value + '%';
+    render();
+  };
+  get('undo').onclick = () => restoreHistory(history, undone);
+  get('redo').onclick = () => restoreHistory(undone, history);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || (!event.ctrlKey && !event.metaKey) || event.altKey ||
+      event.target.closest?.('input[type="search"], textarea, [contenteditable="true"]')) return;
+    const key = event.key.toLowerCase();
+    const action = key === 'z' ? (event.shiftKey ? 'redo' : 'undo') : key === 'y' && !event.shiftKey ? 'redo' : '';
+    if (!action) return;
+    event.preventDefault();
+    get(action).click();
+  });
+  get('reset').onclick = () => {
+    if (!selected) return;
+    remember(pixels.slice());
+    pixels = decode(selected.mask);
+    commit();
+  };
+
+  function load(data) {
+    const entries = parsed(data);
+    annotated.clear();
+    history.clear();
+    undone.clear();
+    for (const [name, mask] of entries) annotated.set(name, mask);
+    show(selected);
+  }
+  get('save').onclick = () => {
+    const file = new Blob([JSON.stringify(guide(), null, 2)], { type: 'application/json' });
+    const href = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = 'camo-mask-guide.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    get('message').textContent = 'Saved camo-mask-guide.json';
+  };
+  get('open').onclick = () => get('file').click();
+  get('file').onchange = async () => {
+    const file = get('file').files[0];
+    if (!file) return;
+    try {
+      load(JSON.parse(await file.text()));
+      persist();
+      get('message').textContent = 'Guide loaded';
+    } catch (error) {
+      get('message').textContent = error.message;
+    } finally { get('file').value = ''; }
+  };
+
+  for (const portrait of portraits) if (portrait.guide) annotated.set(portrait.name, decode(portrait.guide));
+  try {
+    const cached = localStorage.getItem(storageKey) ?? localStorage.getItem(previousStorageKey);
+    if (cached) {
+      load(JSON.parse(cached));
+      persist();
+    }
+  } catch { /* A saved guide can also be opened explicitly. */ }
+  setScale();
+  filter();
+</script>
+</html>

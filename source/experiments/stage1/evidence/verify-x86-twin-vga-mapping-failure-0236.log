@@ -1,0 +1,24 @@
+64-bit experiment host, image base 0F270000, pointer size 4
+Could not map VGA memory at 0xA0000: 487
+  00010000 + 000A0000 state 10000 type 0 protect 1 allocation base 00000000
+  000B0000 + 00011000 state 1000 type 40000 protect 2 allocation base 000B0000
+  000C1000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  000D0000 + 00001000 state 1000 type 40000 protect 4 allocation base 000D0000
+  000D1000 + 00001000 state 2000 type 40000 protect 0 allocation base 000D0000
+  000D2000 + 0000E000 state 10000 type 0 protect 1 allocation base 00000000
+  000E0000 + 0002A000 state 1000 type 40000 protect 2 allocation base 000E0000
+  0010A000 + 00046000 state 10000 type 0 protect 1 allocation base 00000000
+  00150000 + 00004000 state 1000 type 40000 protect 2 allocation base 00150000
+  00154000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000
+  00160000 + 00002000 state 1000 type 20000 protect 4 allocation base 00160000
+  00162000 + 0000E000 state 10000 type 0 protect 1 allocation base 00000000
+  00170000 + 00011000 state 1000 type 40000 protect 2 allocation base 00170000
+  00181000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  00190000 + 00011000 state 1000 type 40000 protect 2 allocation base 00190000
+  001A1000 + 0000F000 state 10000 type 0 protect 1 allocation base 00000000
+  001B0000 + 00003000 state 1000 type 40000 protect 2 allocation base 001B0000
+  001B3000 + 0000D000 state 10000 type 0 protect 1 allocation base 00000000
+  001C0000 + 00014000 state 1000 type 40000 protect 2 allocation base 001C0000
+  001D4000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000
+  001E0000 + 00014000 state 1000 type 40000 protect 2 allocation base 001E0000
+  001F4000 + 0000C000 state 10000 type 0 protect 1 allocation base 00000000

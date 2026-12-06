@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"One man. He hasn't seen me."</English><German>"Ein Mann, er hat mich nicht gesehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Close. Those shots were close."</English><German>"Die Schüsse waren nah dran."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Someone up ahead."</English><German>"Jemand vor uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Something in the grass."</English><German>"Etwas im Gras."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Fresh dirt. Watch your step."</English><German>"Frischer Dreck. Vorsicht, Schritt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"That was my last round."</English><German>"Das war meine letzte Runde."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Didn't work."</English><German>"Hat nicht funktioniert."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Wait. I'm still here."</English><German>"Warte. Ich bin noch hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Look again. One of ours."</English><German>"Sehen Sie noch mal, einer von uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Stay a moment. It's getting cold."</English><German>"Bleibt einen Moment, es wird kalt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"A hand! I can't keep afloat!"</English><German>"Eine Hand! Ich kann nicht schwimmen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"It's Brenda. Her hand's still warm."</English><German>"Es ist Brenda. Ihre Hand ist noch warm."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"I'd like a moment alone."</English><German>"Ich möchte einen Moment allein sein."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"No way through here."</English><German>"Niemals hier durch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Leave that, please."</English><German>"Lass das, bitte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"It's broken."</English><German>"Es ist kaputt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My weapon jammed."</English><German>"Meine Waffe klemmte."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Wait for the wounded."</English><German>"Warte auf die Verwundeten."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"The purifier. Jack was right."</English><German>"Der Putzer. Jack hatte recht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"There's a wire on it."</English><German>"Da ist ein Draht drauf."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"Brenda. She's been here a long time."</English><German>"Brenda, sie ist schon lange hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Her coat. They took her from here."</English><German>"Ihr Mantel. Sie haben sie von hier weggenommen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Just the birds now. We're clear."</English><German>"Nur die Vögel jetzt. Wir sind klar."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Still locked."</English><German>"Immer noch verschlossen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda? It's safe to come out."</English><German>"Brenda? Es ist sicher, herauszukommen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"She needs someone on the walk back."</English><German>"Sie braucht jemanden auf dem Rückweg."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Come with me, Brenda."</English><German>"Komm mit mir, Brenda."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the tree. Time to go."</English><German>"Ich habe den Baum. Zeit zu gehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Get outside! There's a bomb in here!"</English><German>"Geh raus, hier ist eine Bombe!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"It's done. Listen to that."</English><German>"Es ist vorbei. Hör dir das an."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"A moment. I need air."</English><German>"Ich brauche Luft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack should read this journal himself."</English><German>"Jack sollte dieses Tagebuch selbst lesen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Light's going. We should turn back."</English><German>"Das Licht geht, wir sollten umkehren."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"On my way."</English><German>"Auf dem Weg."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"That'll do."</English><German>"Das reicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Unfortunate."</English><German>"Leider."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing here."</English><German>"Nichts hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"It's empty."</English><German>"Es ist leer."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Listening."</English><German>"Hören."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"No opening from here."</English></Key>
+  </Package>
+</Project>

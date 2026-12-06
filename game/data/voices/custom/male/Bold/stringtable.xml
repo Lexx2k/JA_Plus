@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"There's one! He hasn't seen me yet."</English><German>"Er hat mich noch nicht gesehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Right here! They're shooting at me!"</English><German>"Hier drüben! Die schießen auf mich!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"There they are. About time!"</English><German>"Da sind sie. Wird auch Zeit!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Look what I've turned up!"</English><German>"Sieh mal, was ich gefunden habe!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Easy! That dirt looks freshly packed."</English><German>"Einfach, der Schmutz sieht frisch verpackt aus."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Toss me some ammo. I'm out!"</English><German>"Werfen Sie mir ein paar Munition. Ich bin raus!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Give me another crack at it."</English><German>"Gib mir noch einen Riss."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Hold on! I'm going too."</English><German>"Halten Sie sich fest, ich gehe auch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Hey! That's our side you're pointing at."</English><German>"Hey! Das ist unsere Seite, auf die Sie zeigen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Hell of a day. Stay with me."</English><German>"Was für ein Tag. Bleib bei mir."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Pull me up! I'm going under!"</English><German>"Zieh mich hoch! Ich gehe unter!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda! Come on, girl. Open your eyes."</English><German>"Brenda, mach die Augen auf."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Back off a second."</English><German>"Verschwinde eine Sekunde."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"That way's blocked. Pick another."</English><German>"Auf diese Weise ist blockiert. Wählen Sie einen anderen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Buy me a drink first!"</English><German>"Gib mir erst einen aus!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Well, I broke it."</English><German>"Nun, ich habe es kaputt gemacht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Of all the times for this thing to jam!"</English><German>"Von allen Zeiten für dieses Ding zu klemmen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Nobody pulls out till the wounded are with us."</English><German>"Niemand zieht raus, bis die Verwundeten bei uns sind."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Got the purifier! Wait till Jack sees this."</English><German>"Warte, bis Jack das sieht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Whoa! Somebody put a trap on that."</English><German>"Jemand hat eine Falle darauf gestellt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"That's Brenda. She's been dead for days."</English><German>"Das ist Brenda. Sie ist seit Tagen tot."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Brenda's coat! Someone took her from the lab."</English><German>"Brendas Mantel! Jemand hat sie aus dem Labor genommen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Now that's more like it! Sector clear."</English><German>"Nun ist es besser so! Sektor klar."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"That lock's got some fight left."</English><German>"Das Schloss hat noch Streit."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda! Boy, is your old man going to smile."</English><German>"Brenda, Junge, wird dein alter Mann lächeln."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Who wants to get Brenda back to her dad?"</English><German>"Wer will Brenda zu ihrem Vater zurück?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Stick with me, Brenda. We're going home."</English><German>"Bleib bei mir, Brenda, wir fahren nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Got the sapling! Let's get this thing moving."</English><German>"Wir müssen das Ding in Bewegung bringen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Run! This place is about to come apart!"</English><German>"Run! Dieser Ort wird bald auseinander kommen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! Somebody tell the whole island!"</English><German>"Wir haben es geschafft! Jemand erzählt es der ganzen Insel!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Hang on. Even I need to breathe."</English><German>"Hängen Sie an, selbst ich muss atmen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Grab that journal. Let's put it on Jack's desk."</English><German>"Nimm das Tagebuch auf Jacks Schreibtisch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Come on, one last push before dark."</English><German>"Komm schon, ein letzter Schub vor Einbruch der Dunkelheit."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Lead the way!"</English><German>"Führt den Weg!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"That's the stuff!"</English><German>"Das ist das Zeug!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Damn it!"</English><German>"Verdammt!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing here either."</English><German>"Nichts hier auch nicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Cleaned out."</English><German>"Gesäubert."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"What's cooking?"</English><German>"Was gibt's?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Let me get around this and he's mine."</English></Key>
+  </Package>
+</Project>

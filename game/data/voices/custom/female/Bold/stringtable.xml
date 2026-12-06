@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Field and story -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"I've got eyes on one. He's all mine."</English><German>"Ich habe einen Blick auf ihn. Er gehört ganz mir."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"They're shooting at me!"</English><German>"Sie schießen auf mich!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Here they come. About time!"</English><German>"Da kommen sie. Wird auch Zeit!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Hey, what's that down there?"</English><German>"Hey, was ist das da unten?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Nobody move. This smells like mines."</English><German>"Niemand bewegt sich, das riecht nach Minen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"I'm dry! Somebody pass me ammo!"</English><German>"Ich bin trocken! Irgendjemand reicht mir Munition!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"Damn. Let me try again."</English><German>"Verdammt, lass es mich nochmal versuchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Hey! Save me a spot!"</English><German>"Hey, spar mir einen Platz!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Check your eyes. That's our side!"</English><German>"Überprüfe deine Augen. Das ist unsere Seite!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"No. I'm not done yet."</English><German>"Nein, ich bin noch nicht fertig."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Pull me out! I can't breathe!"</English><German>"Zieh mich raus! Ich kann nicht atmen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"They killed Brenda while we were coming in!"</English><German>"Sie haben Brenda getötet, als wir reinkamen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Damn them for this."</English><German>"Verdammt sie dafür."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Find me another way in."</English><German>"Finde mir einen anderen Weg rein."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Try that again and lose a finger."</English><German>"Versuche das noch mal und verliere einen Finger."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Great. It fell apart!"</English><German>"Großartig. Es ist auseinander gefallen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"My gun is jammed! Come on!"</English><German>"Meine Waffe ist verklemmt!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Nobody limps home alone. Go back."</English><German>"Niemand hinkt allein nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Got the purifier! Let's get it back."</English><German>"Bringt den Putzer zurück!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Hands back! It's rigged!"</English><German>"Hände zurück! Es ist manipuliert!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"They dumped Brenda here like rubbish. Days ago!"</English><German>"Sie haben Brenda hier weggeworfen wie Müll. Vor Tagen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"They grabbed Brenda. Here's her coat!"</English><German>"Sie packten Brenda. Hier ist ihr Mantel!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"That's the last of them!"</English><German>"Das ist der letzte von ihnen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"Open, damn you!"</English><German>"Öffnet, verdammt noch mal!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda! There you are!"</English><German>"Brenda, da bist du ja!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Who's getting Brenda home?"</English><German>"Wer bringt Brenda nach Hause?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Come on, Brenda. You're with me."</English><German>"Komm schon, Brenda, du bist bei mir."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Got the sapling! Time to run!"</English><German>"Ich habe das Säubern! Zeit zu laufen!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"It's gonna blow! Everybody out!"</English><German>"Es wird sprengen! Alle raus!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We did it! Did you see that?"</English><German>"Wir haben es geschafft! Hast du das gesehen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Give me a second. I'm spent."</English><German>"Gib mir eine Sekunde, ich bin aufgewendet."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Got the journal. Let's get it to Jack, now!"</English><German>"Ich habe das Tagebuch. Bringen wir es jetzt zu Jack!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Sun's going down. Pick up the pace."</English><German>"Die Sonne geht unter, geh schneller."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <!-- Short responses. Attack, hit and death use retuned vocal efforts. -->
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Let's move!"</English><German>"Gehen wir!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Yes!"</English><German>"Ja!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Hell!"</English><German>"Verdammt!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Zip."</English><German>"Zip"."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Bone dry!"</English><German>"Trocken bleiben!"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"Well?"</English><German>"Und?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"A step to the side and I'll have him."</English></Key>
+  </Package>
+</Project>

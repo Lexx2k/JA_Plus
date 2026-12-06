@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I wasn't going to, not with my condition... But Doctor Gloveless is on your team? He's been taking care of me since I was nine. Okay, I'll come!"</English><German>"Ich wollte nicht, nicht mit meinem Zustand... Aber Doktor Gloveless ist in Ihrem Team? Er kümmert sich um mich, seit ich neun war. Okay, ich werde kommen!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Doctor Gloveless is dead? But he's been taking care of me since I was nine!"</English><German>"Dr. Gloveless ist tot? Er hat sich um mich gekümmert, seit ich neun war!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Hey, ich mag Metavira, aber ich habe gehört, was mit MEMBER passiert ist. Wenn Sie mir das Doppelte zahlen, komme ich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Seit das mit MEMBER passiert ist, schmeckt mir das Essen nicht mehr! Wenn Sie glauben, daß ich wiederkomme, sind Sie verrückt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ich würde gerne mitkommen... hey, kenne ich Sie nicht? Sie sind der Kerl von Metavira! Ganz sicher arbeite ich wieder für Sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ich fühlte mich ohnehin nicht gut!" Glauben Sie mir... ich wollte gerade um Urlaub bitten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Hey, ich komme! Sollte ich mich nicht besser impfen lassen? Was ist mit Malaria?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Hey, Sie schulden mir noch was! Verdreifachen Sie das Geld und ich vergesse meinen Zustand und nehme den nächsten Flieger!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Seit meiner Abreise habe ich kaum noch geschlafen - und die Ärzte denken, daß dieser Ausschlag eine Reaktion auf den Abgang von MEMBER ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich weiß Ihr Geld zu schätzen, aber meine gesundheitlichen Probleme sind wieder so schlimm, daß ich mich Ihnen nicht anschließen kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Gegner gefunden. Möchte ihm weh tun." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Gegner feuert auf mich. Könnte getroffen werden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Oh Gott... Mir wird schlecht! Hier fliegen überall Kugeln!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier ist etwas von Nutzen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich habe ein flaues Gefühl im Magen. Irgend etwas macht mich hier sehr nervös!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Gefahr! Brauche Munition!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Mir war nicht danach... Ich fühle mich heute nicht besonders." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Hey.... Wartet auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Davon wird mir bestimmt schlecht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich sterbe.. Ich sterbe wirklich! Hilfe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Oh mein Gott... Ich ertrinke... Ich werde sterben..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wir sind etwas zu spät. Doktor Richards ist tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Der Alte wird ausflippen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Mein Schädel platzt! Etwas Hilfe wäre nicht schlecht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Eine Narbe. Eine 15,75er Narbe, an der ich beinahe gestorben wäre! Wurde mit 183 Stichen genäht! Wurde zweimal reanimiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das ist erbärmlich... Es wird niemals funktionieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Au weh... Meine Waffe hat eine Ladehemmung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Da sind noch Kranke... Wir gehen nirgendwo hin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Mit dem Ding habe ich eine Weile Ruhe." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich könnte dabei ein Körperteil verlieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sieht aus, als ob Brenda eine Weile hier liegt. Sie haben sie wahrscheinlich einfach hier hingeworfen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"So etwas wollte ich schon immer." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Alles ruhig... Hier ist sonst keiner mehr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Mein Arm tut weh!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Brenda ist hier drin! Sie sieht schwach aus, aber sie lebt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand sollte sie zurückbegleiten." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bringe sie zurück! Ich könnte auch etwas Ruhe gebrauchen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich riskiere hier mein Leben... Hoffentlich verdiene ich auch etwas!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Santino hat hier alles verdrahtet... Hier geht alles hoch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ich zittere wie Espenlaub, aber wir haben es geschafft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Meine Füße bringen mich um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir müssen umkehren! Wir müssen das hier sofort ins Lager bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten an den Heimweg denken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Warum ich? Wenn Sie etwas über das Team wissen wollten, war ich nicht immer bereit, etwas zu sagen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Nachdem ich gesehen habe, was mit MEMBER passiert ist, werde ich heute Nacht nicht schlafen. Vielleicht nie wieder. Auf jeden Fall verschwinde ich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_7"><German>"Ihnen ist niemand gefolgt? Gut... Ich hoffe, ich tue das Richtige... Hier ist das Neueste..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_8"><German>"MEMBER redet viel davon, wie gefährlich Metavira ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_9"><German>"MEMBER denkt, daß Sie nicht loyal genug sind." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_10"><German>"MEMBER gibt Ihnen noch bis morgen, um zu zeigen, daß Sie alles im Griff haben." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_11"><German>"MEMBER wird nicht länger dulden, daß Sie die Leute ausnehmen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich bin dabei! Aber nur, weil ich Flugangst habe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Da bekomme ich ja für eine Blutspende mehr!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Oh, great. All I can hit is what's in front of him."</English></Key>
+  </Package>
+</Project>

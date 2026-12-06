@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I accept your offer. It'll allow me to keep an eye on Anita and protect her from any unnecessary danger."</English><German>"Ich akzeptiere Ihr Angebot. Dann kann ich auf Anita aufpassen und sie vor allen unnötigen Gefahren bewahren." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Anita's dead!! She was the first woman I truly loved! I'm gonna kill the person responsible!"</English><German>"Anita ist tot!? Sie war die erste Frau, die ich wirklich geliebt habe! Wer auch immer dafür verantwortlich ist, ich werde ihn töten!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Als ich noch Teilzeit gearbeitet habe, wäre ich vielleicht dabei gewesen. Aber inzwischen erwarte ich, daß der Leiter der Operation wenigstens eine Woche vor Ort ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Sie müssen schon mehr Loyalität gegenüber Ihren Leuten zeigen, wenn Sie wollen, daß ich nach Metavira gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Eines zeichnet sich deutlich ab - Sie erlauben dem Gegner, die Offensive zu übernehmen. Ich will meinen Namen nicht mit einer guten Absicht ohne Erfolg in Verbindung bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Seltsam, daß Sie fragen... Ich habe eben noch mit MEMBER über Sie geredet. Ich erwarte dopppelten Sold für diesen speziellen Einsatz." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich kriege genug Angebote. Eher wird es auf Metavira schneien, als daß ich für jemanden arbeite, der sowas wie Sie mit MEMBER macht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Wie ich schon sagte - ich bin nicht Hurl Cutters Leibarzt. Wenn Sie diesen Hypochonder in Ihrem Team haben wollen, werde ich nicht kommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Wir haben schon eine gemeinsame Vergangenheit - und das soll auch so bleiben... Vergangenheit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Denken Sie dran... Sollten Sie mich brauchen, werde ich nicht da sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Sie kämpfen für eine Sache, an die ich glaube. Natürlich bin ich dabei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Vielleicht - wenn Sie mir den dreifachen Betrag der Schulden bezahlen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"So wie Sie MEMBER beerdigt haben, so inhuman, mußte ich Ihren Haufen einfach verlassen. Ich verstehe nicht, wieso Sie glauben, daß ich wiederkommen würde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Vielleicht... Nein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich könnte diesen Soldaten hier vollkommen überraschen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Ich stehe hier unter Feuer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich werde ihn versorgen, aber heftig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich habe hier etwas gefunden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Es könnte hier gefährlich sein! Also vorsichtig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Mehr Mun! Schnell!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich habe etwas Erfahrung, aber ich bin kein Experte." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wartet! Ihr könnt doch nicht ohne mich gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Einer von uns... etwas Unorthodox, aber..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Kann nicht aufstehen! Mehrere Verletzungen... Brauche einen Arzt... JETZT!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich schlucke Wasser... Ich schaffe es nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Sie hat Quetschungen am Hals... Brenda ist erwürgt worden. Der Farbe nach vor kurzer Zeit. Vor sehr kurzer Zeit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Das ging zu weit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich fühle mich etwas zittrig..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Ich habe vergessen, wie sich so etwas anfühlt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Ich habe bei dieser Arbeit einfach kein Glück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Meine Waffe klinkt aus... Sie feuert nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Ehe ich gehe will ich, daß etwas für die Verwundeten getan wird!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Jeder versucht, das Ding zu finden und dabei lag es vor unserer Nase!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Irgendwas ist da seltsam!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Dem Zustand der Leiche nach, ist sie schon eine ganze Weile tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Er scheint einer wirklich kleinen Frau zu gehören..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich schätze, die sehen wir vorerst nicht wieder. Später vielleicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Bewegt sich nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ich habe Brenda Richards. Sie ist hier! Alles OK!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie in Sicherheit bringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Vielleicht braucht sie medizinische Hilfe. Ich gehe mit ihr." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Es würde einen gewaltigen Unterschied für die Welt machen, wenn dieser Setzling in einem Stück hier rauskommt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er ist ein Monster! Keine Zeit hier rumzustehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Geschafft! Die Insel ist endlich unter unserer Kontrolle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich glaube, ich bekomme einen Hitzschlag!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir können nicht riskieren, daß noch etwas passiert. Wir sollten zum Lager zurück gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es wird bald dunkel. Wir sollten einen sicheren Weg zurück suchen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Die I.V.S. wird einen ausführlichen Bericht über die Geschehnisse hier erhalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Sie haben keine Beziehung zu Ihrem Team. Ich kann nicht länger bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Der Gegner ist in der Offensive. Ich gehe, ehe mein Name mit Verlusten in Verbindung gebracht wird." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Es gibt andere Einsätze! Eher friert Metavira zu, als das ich für jemanden arbeite, der so etwas wie mit MEMBER macht." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Einer von uns muß verschwinden! Ich kann mich nicht nur die ganze Zeit um diesen weinerlichen Hurl Cutter kümmern. Ich bin doch nicht sein Leibarzt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich werde diesen Ort vermissen - aber leider muß ich sofort weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich falle nicht auf Ihren Charm oder Ihr Geld rein!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I'd wait until I have a clear line."</English></Key>
+  </Package>
+</Project>

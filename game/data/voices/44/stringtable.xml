@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I have a few problems with your track record, but your choice in personnel is excellent. As long as Fox is on your team, you can pretty much depend on me."</English><German>"Ich habe Probleme mit den Ergebnissen Ihrer Einsätze, aber Ihre Perso- nalwahl ist exzellent. Solange Fox in Ihrem Team ist, können Sie sich auf mich verlassen." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Fox is dead? Pity... She had another good five years in her!"</English><German>"Fox ist tot? Eine Schande ... Sie hätte noch 'n paar Jahre durchgehalten!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Niemals! Die Wahrscheinlichkeit, auf Metavira zu überleben, ist ins Bodenlose gefallen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Niemals! Die Personalwechsel bei Ihnen sind einfach zu häufig, als daß ich Ihr Angebot ernst nehmen könnte." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Die Dinge scheinen sich gegen Sie zu wenden! Drehen Sie den Spieß um, dann komme ich vielleicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Niemals! Stellen Sie erst einmal sicher, daß Sie alle Ihre Leute bezahlen können und dann reden wir nochmal darüber." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Laut MEMBER geht es nicht um einen Langzeitjob. Da müssen Sie dann schon das Doppelte meines üblichen Preises bezahlen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich habe von MEMBER gehört. Damit lautet die Antwort: Definitiv NEIN!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Wie ich bereits bei meinem Abschied sagte, ist mir Paps einfach zu alt, um mit ihm als Deckung zu arbeiten. Er ist immer noch in Ihrem Team!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ein Auftrag mit Ihnen war genug, vielen Dank!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Sicher... Nehmen Sie mich als Sündenbock für Ihre Fehler!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Ich bin morgen da - und dann werden wir sehen, aus welchem Holz dieser Wahnsinnige geschnitzt ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Ich verlange das Dreifache dessen, was Sie mir schulden, ehe ich über meine Rückkehr nach Metavira nachdenke!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Dachten Sie, die Zeit heilt alle Wunden? Falsch! Ich habe nicht vergessen, wie Sie MEMBER beerdigt haben .. wenn man es überhaupt so nennen kann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich werde nie wieder nach Metavira gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Gegner aufgespürt! Ziemlich leicht auszuschalten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Unter Beschuß!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich habe hier Baumdiebe UND Ärger!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich habe etwas entdeckt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Vertrauen Sie mir... Irgendwas stimmt hier nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"MUUUNIIITIIION!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich habe mein Bestes gegeben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wo soll's denn hingehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Hmmm... Irgendwer muß es wohl tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Gott... Der Schmerz ist teuflisch! Kann nicht hoch..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich werde auf dieser gottlosen Insel ersaufen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Dieser Irre hat wohl den Befehl gegeben, Brenda Richards zu töten, wenn wir zu dicht kommen. Und sie haben ihre Befehle befolgt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich werde diesen Irren einen Kopf kürzer machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Aehh... Könnte mir mal jemand den Weg zeigen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Nichts persönliches, aber kein Interesse!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding ist hinüber!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Wenn dieses Mistding nicht bald funktioniert, beiß ich noch ins Gras!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir müssen die Verwundeten decken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Sie hätten das Ding jemand mit Mut geben sollen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Sprengfalle! Aus dem Lehrbuch! Sollte kein Problem sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sie liegt schon eine Weile hier. Wir hatten keine Chance!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ich hoffe, es geht ihr gut!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Wir haben wieder ein neues Stückchen Land!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich komme nicht vorwärts!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Die Lady ist okay! Wir haben sie gerettet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand muß sie rausbringen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"So gut wie erledigt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich habe den Baum! Und jetzt nichts wie weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er ist ein Irrer! Laßt uns verschwinden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Was für ein Tag! Was für ein Einsatz!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Die Hitze ist unerträglich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Das muß sofort zur Basis zurück! Es darf nichts mehr passieren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Zeit, aufzuhören. Der Rückweg ist noch Problem genug. Wir sollten jetzt zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Ich habe diesen Auftrag übernommen, weil es hieß, daß Sie Ihre Schulden bezahlen. Scheinbar... ist dem nicht so!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich wollte Metavira eigentlich lebend verlassen, deshalb gehe ich jetzt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Sie mischen uns wie eine Handvoll Karten! Das habe ich nicht nötig! Ich gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Das Blatt hat sich gewendet... Ich gehe, ehe alles zu spät ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Ich verschwinde! Wenn Sie die Leute bezahlen, werde ich in Erwägung ziehen, wieder für Sie zu arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Ich bin raus! Zukünftig sollten Sie vorher über Ihre Begräbnisarten nachdenken! MEMBER hätte dies sicher zu schätzen gewußt." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Paps McGillicutty ist zu alt für dieses Geschäft. Schicken Sie ihn in Rente - oder ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Es hat sich was ergeben - ich muß gehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich mache normalerweise keine Zusatzgeschäfte, aber da ich schonmal hier bin, kann ich ja mal eine Ausnahme machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Nur mit einem Geldregen können Sie Ihre Problem auch nicht lösen!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Lousy odds from here."</English></Key>
+  </Package>
+</Project>

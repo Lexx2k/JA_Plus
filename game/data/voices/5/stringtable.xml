@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I'll join... But only because my man, Magic, is workin' for ya."</English><German>"Ich bin dabei ... Aber nur, weil Magic auch dabei ist." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Magic bought it? Now I'm really ticked!"</English><German>"Magic hat's erwischt? Jetzt kenn ich kein Pardon mehr!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Nein Danke! Wenn ich sterben wollte, könnte ich auch Selbstmord begehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Nichts da! Ich suche keinen Wochenend-Job! Und so etwas bieten Sie doch an, nicht wahr?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Nichts da! Ich arbeite gerne unter schlechten Bedingungen, aber ich habe etwas gegen Verlierer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Nichts da! Ich brauche Arbeit und ich brauche Geld, aber Sie haben den Ruf, nicht besonders zuverlässig zu zahlen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Doppelter Sold! Das ist der Preis für die Entlassung von MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Sie müssen Nerven aus Stahl haben, mich zu fragen - nach allem, was mit MEMBER passiert ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich arbeite nicht mit Luchs!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Ja... nun... ich weiß eine zweite Chance zu schätzen, aber ich brauche sie nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ja... Ich gehe, aber Sie sollten für einen Flug erster Klasse hier 'raus sorgen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Keine Polizei, ± keine Gerichte, ± kein Gefängnis, ± kein GESETZ! ± Sie können auf mich zählen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Sie haben noch Schulden bei mir und Sie müssen im Voraus verdreifachen, wenn ich auch nur eventuell zurückkommen soll!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich bin raus, schon vergessen? Nach diesem elenden Begräbnis von MEMBER gibt es kein Zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Nun... wie sagt man so schön? Man zahlt nicht umsonst im Voraus!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Hier steht ein böser Bube vollkommen sorglos in der Gegend rum. Vielleicht sollte man ihm etwas zu denken geben." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Unter Feuer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich bin unter Feuer! Könnte Feuerschutz gebrauchen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehe hier etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich wette meinen restlichen Sold darauf: Das hier ist eine Falle!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Mehr Munition! Schnell!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Was soll ich sagen? Normalerweise eigentlich kein Problem!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wo die Truppe hingeht, gehe ich auch hin. Sie gehen - ich gehe mit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich würde nicht zweimal nachdenken." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich brauche Hilfe! Ich bin schwer verletzt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich gehe unter..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Wir sind ein paar Minuten zu spät... Brenda hat es nicht verdient, so zu enden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Santinos Schicksal ist besiegelt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich bin ganz schön durcheinander!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"SO LANGE war ich doch noch nicht im Gefängnis!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das Ding ist nutzlos!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Der Schlagbolzen klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Da sind noch Verwundete! Wir bleiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Mit diesem Mikrospielzeug stehe ich verdammt gut da." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Die glauben wohl, wir sind blöd. Das Ding hätte einem ein Bein gekostet." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Ich habe Brenda gefunden! Sie schon sehr lange hier." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Ja... Sie denken, sie ist in Ordnung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Das war wahrscheinlich der letzte Gegner." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich bekomme sie nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Ich wußte, wir würden sie finden! Brenda scheint okay zu sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wir müssen sie ins Lager zurückbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bringe sie zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich habe die Pflanze.. Zeit, sich aus dem Staub zu machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Einer hat hier alles verdrahtet! Hier geht alles hoch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Vorbei! Wir sind jetzt am Drücker!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich brauche 'ne Auszeit! Die Hitze bringt mich um!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir sollten mit dem Ding nicht hierbleiben! Los, zurück!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir sollten den Rückweg sichern. Es ist schon spät!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Für so etwas hat man mich ins Gefängnis gesteckt! DIEBSTAHL nannten sie es!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Ich bin weg... Ehe ich der Nächste auf Tods Liste bin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Ich bin raus! Sie halten Ihr Team nicht zusammen! Arbeiten Sie dran und ich denke über meine Rückkehr nach!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Drei Tage in Folge? Ihre Arbeit ist mitleiderregend! Ich bleibe nicht bei Ihnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Ich bin nicht für Entschuldigungen hergekommen! Sie kommen nicht mit dem Baren rüber, das Sie den Leuten schulden! Ich mache mich aus dem Staub." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Nach dem, was Sie mit MEMBER gemacht haben, gehen Sie mir besser aus dem Weg, während ich packe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Es gibt nur eine Person, mit der ich nicht arbeite und die ist jetzt hier. Schicken Sie diesen Kasper Luchs weg oder ich gehe!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Was glauben Sie, wer ich bin? Ein ehrlicher Krimineller? Hier geht es um Geld! Bis später!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Gemacht." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Vergessen Sie's!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I'd just be wasting a bullet."</English></Key>
+  </Package>
+</Project>

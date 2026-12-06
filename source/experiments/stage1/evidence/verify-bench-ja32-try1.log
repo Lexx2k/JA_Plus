@@ -1,0 +1,6 @@
+64-bit experiment host, image base 0F270000, pointer size 4
+Benchmark with host ticks sprintf: 300000 calls in 2373.3 ms = 7911.1 ns per call (45300000 host ticks), result "123456 hello beef    42|z"
+Benchmark with host ticks remap_rect: 200 x 64000 pixels in 653.2 ms = 51.03 ns per pixel (12799800 host ticks), checksum 8160000
+Benchmark translated code only sprintf: 3000000 calls in 3248.9 ms = 1083.0 ns per call (0 host ticks), result "123456 hello beef    42|z"
+Benchmark translated code only remap_rect: 4000 x 64000 pixels in 1801.0 ms = 7.04 ns per pixel (0 host ticks), checksum 8160000
+Benchmarks done; 58099800 timer checks, 0 guest callbacks, last guest position 0F2E15DF

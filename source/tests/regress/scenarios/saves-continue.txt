@@ -1,0 +1,28 @@
+# save combat-1
+# Quickload the tactical save, load the oldest imported office save, quicksave in the office,
+# then return to the main menu. Continue should now reopen that office save.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+30000 key 82 1
+32000 move 452 198
+32300 down 452 198
+32450 up 452 198
+40000 capture 1 0
+41000 key 123 0
+43000 key 35 0
+43300 key 13 0
+55000 capture 2 0
+56000 key 83 1
+60000 move 590 120
+60300 down 590 120
+60450 up 590 120
+68000 capture 3 0
+69000 move 190 148
+69300 down 190 148
+69450 up 190 148
+82000 capture 4 0
+84000 close 0 0

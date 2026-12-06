@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"Easy, friends. One man up ahead."</English><German>"Einfach, Freunde, ein Mann vor uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"I'm drawing fire over here!"</English><German>"Ich brenne hier drüben!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Keep close. We've got company."</English><German>"Wir haben Gesellschaft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"Have a look at what I found."</English><German>"Schau dir an, was ich gefunden habe."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Hold up, folks. I don't trust that patch of dirt."</English><German>"Haltet euch fest, ich traue dem Dreck nicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Anyone got rounds to spare? I've used mine."</English><German>"Hat jemand eine Kugel übrig? Ich habe meine benutzt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"No joy. Thanks for giving me a shot."</English><German>"Keine Freude. Danke, dass du mir eine Chance gegeben hast."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Save a place for me, will you?"</English><German>"Rette mir einen Platz, ja?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Easy there. We know that face."</English><German>"Einfach, wir kennen dieses Gesicht."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Could you sit with me a little longer?"</English><German>"Könntest du ein wenig länger bei mir sitzen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Help! I can't find the bottom!"</English><German>"Hilfe! Ich kann den Boden nicht finden!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"Brenda? Oh, sweetheart. We came as fast as we could."</English><German>"Brenda? Oh, Schatz. Wir kamen so schnell wir konnten."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"Give me a minute, friend."</English><German>"Gib mir eine Minute, Freund."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"Can't reach you from this side."</English><German>"Von dieser Seite aus kann ich dich nicht erreichen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Easy with the hands there, pal."</English><German>"Einfach mit den Händen da, Kumpel."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Well, that one's beyond mending."</English><German>"Nun, das ist jenseits der Besserung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"Jammed up. Bear with me."</English><German>"Gejammert, tragt mit mir."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Come on, lend a shoulder. Our wounded travel with us."</English><German>"Komm schon, leih uns eine Schulter. Unsere verwundeten Reisen mit uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"Here's that purifier. Jack could use some good news."</English><German>"Jack könnte gute Nachrichten gebrauchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Hold on, friend. There's a trap on that."</English><German>"Halt, Freund, da ist eine Falle."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"Poor Brenda. Days out here with nobody beside her."</English><German>"Arme Brenda. Tagelang hier draußen, ganz allein."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Here's her coat. Somebody carried her off."</English><German>"Hier ist ihr Mantel. Jemand hat sie weggetragen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"All clear. How's everybody holding up?"</English><German>"Alles klar. Wie halten sich alle auf?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"It's stuck. Want to give me a hand?"</English><German>"Es klemmt. Willst du mir helfen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda, your dad sent us. Come sit a minute."</English><German>"Brenda, dein Dad hat uns geschickt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"Would somebody see Brenda home safely?"</English><German>"Würde jemand Brenda sicher zu Hause sehen?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Here, Brenda. Take my arm on the rough bits."</English><German>"Hier, Brenda, nimm meinen Arm an den harten Stücken."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"Easy with that little tree. Let's get it home."</English><German>"Einfach mit dem kleinen Baum, bringen wir ihn nach Hause."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Everybody out! That building's coming down!"</English><German>"Alle raus! Das Gebäude kommt runter!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"We made it. Wish I could buy this whole island supper."</English><German>"Wir haben es geschafft. Ich wünschte, ich könnte das ganze Insel-Dinner kaufen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Give me a breath and I'll be right with you."</English><German>"Gib mir einen Atemzug und ich bin gleich bei dir."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"Jack ought to see this journal. Let's take it to him."</English><German>"Jack sollte sich dieses Tagebuch ansehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Getting dark. Let's bring everybody home."</English><German>"Es wird dunkel. Bringen wir alle nach Hause."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Right with you."</English><German>"Genau mit dir."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"There we are."</English><German>"Da sind wir."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"That's a pity."</English><German>"Das ist schade."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing this time."</English><German>"Dieses Mal nichts."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"All gone, friend."</English><German>"Alle weg, Freund."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"What do you need?"</English><German>"Was brauchst du?"</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Hang on. Let me move a little first."</English></Key>
+  </Package>
+</Project>

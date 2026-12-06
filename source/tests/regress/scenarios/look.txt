@@ -1,0 +1,30 @@
+# save combat-1
+# windows
+# env JA_AUTOAIM_LOG=1
+# Jimmy looks at the enemy without walking or firing. Holding the first click must
+# turn only once. Re-enter Look facing the enemy and raise the gun on the first click.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 move 294 170
+26500 key 76 0
+28000 capture 1 0
+29000 down 294 170
+30300 up 294 170
+32500 capture 2 0
+32700 rdown 294 170
+32900 rup 294 170
+33200 key 76 0
+34000 down 294 170
+34300 up 294 170
+37000 capture 3 0
+38000 key 76 0
+39000 down 294 170
+39300 up 294 170
+40000 rdown 294 170
+40300 rup 294 170
+41000 capture 4 0
+42000 close 0 0

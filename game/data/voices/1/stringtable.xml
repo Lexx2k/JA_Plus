@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"You probably don't deserve a Roachburn... But Mike's working for you? Okay, count me in!"</English><German>"Du verdienst wahrscheinlich keinen Roachburn, aber Mike arbeitet für dich? Okay, zähl mich mit!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"Mike... Mike... Answer me, Mike... Ah geez!"</English><German>"Mike ... Mike ... Antworte doch, Mike ... Nein!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Sie haben MEMBER gefeuert! Bei Ihnen rollen die Köpfe anscheinend etwas zu schnell. Ich verlange doppelten Sold!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ein Hund hätte ein besseres Begräbnis als MEMBER bekommen! Ich arbeite mit niemandem wie Ihnen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Ich arbeite nicht mit meinem Bruder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie können meinen Gewehrkolben küssen! Sie haben mich rausgeworfen und jetzt erwarten Sie, daß ich wiederkomme?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Fein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Sie verdienen es wahr- scheinlich nicht, aber ich bin dabei." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Was ist mit dem Geld, das Sie mir schulden? Geben Sie mir das Dreifache im Voraus, und ich komme wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich war auf Metavira. Ich habe gesehen, wie Sie mit MEMBER umgegangen sind. Belästigen Sie mich nicht mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Sie haben Roachburn reingelegt und jetzt, wo ich das Geld habe... legt Roachburn Sie rein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Feind gesichtet! Sieht aus, als könnte der einen vertragen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Ich stehe unter Feuer! Würde gerne ein eigenes Feuerwerk machen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Dem Kerl wird es noch leid tun, sich jemals mit mir angelegt zu haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehe hier etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Dieser Ort ist verdächtig..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche Blei! Und zwar schnell!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Sowas kann ich nicht besonders!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Ihr könnt mich nicht zurücklassen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich soll einen von uns erledigen? Ich werde einen von uns erledigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Brauche Hilfe... Ich bin fast weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich kriege keine Luft... Ich ER... TRINKE!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Brenda ist tot! Sie müssen gewußt haben, daß wir kommen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Sie ist TOT?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich brauche genauere Angaben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Nimm deine Finger weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Das ist nur noch ein Haufen Müll! Funktioniert hier denn gar nichts?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Mist! Meine Waffe feuert nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir gehen nirgends hin, bis nicht alle gesund genug dafür sind!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Das ist wohl das Ding, nach dem alle suchen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich weiß nicht.... Das stinkt gewaltig." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Diese Monster haben Brenda getötet und einfach hier hingeworfen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Dieser Laborkittel bringt bestimmt eine Belohnung..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Ich glaube, wir haben den letzten Gegner erwischt." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich kriege sie nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Brenda ist in Sicherheit. Ich habe sie gerettet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Jemand sollte sie zurückbegleiten." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bin der Beste für den Job!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich hab's!.... Laßt uns verschwinden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Hier fliegt alles in die Luft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Ha!..... Geschafft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin außer Puste." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Los, Rückmarsch! Jack Richards will das hier bestimmt sehen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir übertreiben! Der Tag ist fast vorbei und wir haben keinen sicheren Weg zur Basis!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie reden mit einem Roachburn! Vielleicht sollten Sie das bedenken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"MEMBER hat so eine Behandlung nicht verdient! Sie verdienen es! Und bevor ich mich vergesse, gehe ich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Werden Sie meinen Bruder los, diesen Larry, oder ich bin weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_7"><German>"Sie behalten das für sich, nicht wahr? Okay..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_8"><German>"MEMBER denkt daran, Abschied zu nehmen, weil einfach zu viele sterben." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_9"><German>"MEMBER denkt daran, Abschied zu nehmen, weil Sie ständig das Team ändern." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_10"><German>"MEMBER geht vielleicht... Er sagt, Sie wären ein Verlierer!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_11"><German>"MEMBER denkt, daß Ihre Planung lausig ist und daß zu viele sterben." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ihr Glück, daß mein Geld knapp ist... Also nehme ich Ihres!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Ich bin weg! Mit diesem Sold kann man sich ja nicht mal die Haare schneiden lassen!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I can try, but there's hardly a shot from here."</English></Key>
+  </Package>
+</Project>

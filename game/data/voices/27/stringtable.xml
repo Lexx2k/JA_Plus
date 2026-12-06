@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I got some serious problems with the way you're running things, boy! But I haven't seen Len in a while, so I won't pass on the chance."</English><German>"Ich hab ernsthafte Probleme damit, wie du mit deinen Leuten umgehst, Bruder! Aber ich habe Len lange nicht mehr gesehen, also nehme ich die Chance wahr." </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"They may have killed the Corporal, boy, but they're going to have deal with the Major! "</English><German>"Die haben vielleicht den Corporal getötet, Bruder, aber jetzt bekommen sie's mit dem Major zu tun!" </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_0"><German>"Schön von Ihnen zu hören! Aber Sie müssen schon erstmal was zeigen, ehe ich mir überlege, bei Ihnen zu unterschreiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_3"><German>"Sie hatten vier schlechte Tage in Serie, Junge! Das ist Grund für die meisten, nicht zu unterschreiben - und das gilt auch für mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Lassen Sie mich den Nebel für Sie etwas lichten... Söldner sind Soldaten, die für Geld arbeiten.Wir müssen sicher sein, daß wir auch bezahlt werden, ehe wir unterschreiben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"Sie glauben, Sie können gute Leute wie MEMBER feuern? Nun... so ein Verhalten muß belohnt werden! Das kostet Sie den dopppelten Sold, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Ich habe gehört, was Sie mit MEMBER gemacht haben! Junge, Sie sind krank!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Sie sollten diesen Doktor Bernie Grobschnitt loswerden, Junge! Ich kenne ihn besser, als mir lieb ist!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Stehen Sie vielleicht unter Drogen oder sind Sie betrunken? Sie haben mich bereits geholt und auch wieder weggeschickt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Hören Sie, ich gehe, aber sagen Sie diesem plappernden Pilot, er soll diesmal auf dem Rückweg seine Klappe halten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Verpassen wir Metavira eine Abreibung, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Ich bewundere Sie! Sie schulden mir Geld und haben trotzdem den Mut, mich anzurufen! Verdreifachen Sie und ich komme!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Sie sind kranker, als man denken sollte! Haben Sie wirklich geglaubt, ich komme zurück, nachdem Sie die Sache mit MEMBER abgezogen haben?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich sagte damals, wir wären noch nicht miteinander fertig! Nun.... jetzt sind wir es!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Gegner lokalisiert, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Bekomme Feindfeuer, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich tüte den Idioten ein, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich habe was gefunden, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Vorsicht, wo ihr hingeht... Sieht aus, als wär hier irgend etwas im Busch." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Kein Blei mehr!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich habe wohl einen schlechten Tag! Mache ich sonst mit verbundenen Augen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Wollt ihr ohne mich gehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Soll es langsam und schmerzvoll sein?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Bin schwer getroffen, Junge! Laßt mich einfach hier liegen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Kann nicht mehr lange oben bleiben, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Schlechte Nachrichten, Junge. Sie haben sie getötet, bevor wir kamen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Ich kriege diesen elenden Bastard!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Brauche Hilfe, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Lebensmüde, Junge?!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Wir müssen es reparieren, Junge. So geht da gar nichts!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Waffenstörung!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Was ist mit den Verletzten? Wir können nicht abrücken, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Alle haben nach diesem Veredler gesucht - Ich habe ihn!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das Ding ist heiß, Junge! Vielleicht kann ich es entschärfen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Jacks Tochter liegt schon einige Zeit hier. Sie ist vermutlich seit Tagen tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Das ist kein gutes Zeichen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Mission abgeschlossen, Junge. Sektor gesichert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Hängt fest, Junge." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Die Lady lebt, Junge! Brenda Richards steht jetzt unter meinem Schutz!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Einer von uns muß die Lady zurückbringen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich mache es, dann kommt sie wenigstens heil an." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich hab die Pflanze, Junge!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Er ist verrückt genug, uns alle mit dem Gebäude in die Luft zu jagen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Junge, den haben wir's gegeben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Was ist mit einem Schluck Wasser?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Wir sollten jetzt kein Risiko mehr eingehen! Zurück zum Lager damit!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es wird bald dunkel! Vielleicht gibt es auf dem Rückweg Ärger. Wir sollten uns beeilen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Hör' mal zu, Kerl, und zwar gut. Spike Scallion kennt Ihren Namen, Ihr Gesicht und er hat ein gutes Gedächtnis. Wir sind noch nicht fertig miteinander!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_3"><German>"Das sind vier Niederlagen in Serie! Ich verlasse die Insel und Sie sollten sich auch nach etwas Geeignetem umsehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Ich würde vielleicht bleiben... Wenn ich Kredit geben würde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Das war hart, was Sie mit MEMBER gemacht haben! Sie sind krank! Ich sehe mich nach einem anderen Auftrag um." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Hören Sie! Entweder Doktor Bernie Grobschnitt oder ich! Einer von uns ist morgen nicht mehr hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"So ist der Vertrag... Ich gehe und behalte das Geld! Und Sie können nichts dagegen tun!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Das ist gut so! Wir sind im Geschäft!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das reicht nicht." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Negative. No opening from this position."</English></Key>
+  </Package>
+</Project>

@@ -1,0 +1,7 @@
+# Game routines the llasm build has in C (profile\external_procedures.sci sends their calls to a
+# HOST_THUNK of inc\ja-host.llinc, host-llasm.c holds the code), with the x86 listing's range of each:
+# <first label> <label after the routine>. SR's llasm has no code for them, so port-patches.js
+# (port-emit.js) carries nothing over from a patch's change inside such a range; the C code must
+# do what the patched x86 routine does, including its timer checkpoints (none, for the blitters
+# the zoom patch strips).
+loc_52425 loc_52481

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- not in Deadly Games: generated line from voices\generated-lines.json -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"Your record isn't much, sir. But Captain Bob Adams is on your team? Then I'm in! Anything I can do for the Captain, you just let me know!"</English><German>"Ihr Rekord ist nicht viel, Sir. Aber Captain Bob Adams ist in Ihrem Team? Dann bin ich drin! Alles, was ich für den Captain tun kann, lassen Sie mich einfach wissen!"</German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"It just won't be the same without Bob."</English><German>"Ohne Bob wird es nicht mehr dasselbe sein." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER hat mich vor Ihnen gewarnt. Wenn Sie es ernst meinen, müssen Sie den doppelten Sold zahlen." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"MEMBER hatte Familie! Aus Respekt vor ihr werde ich nie wieder für Sie arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_7"><German>"Jemand, der Mitch Shudlem verpflichtet, verdient mich nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Glauben Sie, ich bin beim ersten Mal nach Metavira gekommen, weil ich Kilometer sammle?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Ist das alles? Nach allem, was ich für Sie getan habe? Sie schieben mich ab, wie einen dummen Jungen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Aber natürlich komme ich! Wenn ich irgendetwas für Sie tun kann, lassen Sie es mich wissen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Wie wär's, wenn wir alles Vergangene vergessen - und Sie zahlen mir das Dreifache!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich ging wegen der Geschichte mit MEMBER! Erwarten Sie nicht, daß ich meine Meinung ändere!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Ich kann vergessen, daß Sie mich reingelegt haben - und Sie können vergessen, daß ich nochmal für Sie arbeite!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Ich habe Sichtkontakt mit dem Gegner. Bin noch unentdeckt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Sie schießen auf mich!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Ich habe Feindkontakt und nehme den Kampf auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Ich sehe etwas." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Ich hatte schon solche Situationen. Irgendetwas stimmt hier nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche neue Munition, pronto." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Tut mir leid, aber normalerweise arbeite ich nicht mit den Händen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Heh... Was ist mit mir?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Schon erledigt..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Ich ertrage den Schmerz nicht..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich brauche eine Pause. Ich kann nicht weiterschwimmen..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Ich habe Brenda gefunden... Es ist allerdings zu spät... Sie ist tot." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Jack wird am Boden zerstört sein!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich weiß nicht genau, welche Richtung die beste ist." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Danke! Dieses Jucken macht einen wahnsinnig!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"Es will nicht arbeiten!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Meine Waffe klemmt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Wir sollten an die Verwundeten denken!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"Wer dieses Veredler-Ding hat, macht bestimmt Punkte!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Ich denke, es ist verdrahtet!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Das ist ja ekelerregend! Sie liegt schon eine Weile hier. Ich hatte nicht erwartet, sie so zu finden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Wäre es nicht wunderschön, wenn ich Brenda finden würde." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Operation abgeschlossen. Sektor gesichert." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich bekomme sie nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Sie ist hier! Ich habe Brenda! Sie ist okay!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Einer muß sie zurückbringen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Jack würde mich als Eskorte für sie wollen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Okay.... Ich habe den Setzling." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Eine Falle! Laßt uns verschwinden!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Endlich... Die Insel gehört wieder Jack." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin erschöpft..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Es sieht extrem wichtig aus. Wir bringen es besser sofort zur Basis." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Es wird dunkel. Wir sollten eine sichere Route zurück zur Basis erarbeiten." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Ist das die Belohnung für meine Loyalität?" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"MEMBER hatte eine Mutter und... egal! Suchen Sie nicht nach mir, denn ich bin weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_6"><German>"Entscheiden Sie sich. Mitch Shudlem oder ich, aber die Insel ist zu klein für uns zwei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_7"><German>"Ich sage Ihnen, was los ist. Denken Sie nur dran, wer es Ihnen gesagt hat..." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_8"><German>"MEMBER will wegen der Verlustrate verschwinden." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_9"><German>"MEMBER denkt ans Aufhören, weil das Team ständig wechselt." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_10"><German>"MEMBER wird morgen verschwinden, wenn Sie nicht bald bessere Arbeit leisten." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_11"><German>"MEMBER sagt, daß Sie besser Ihre Rechnungen bezahlen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Ich wollte mein Gesicht nicht verlieren. Natürlich arbeite ich weiter mit Ihnen." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"Das ist ja unglaublich! Ich wollte doch nur für ein paar Dollar Respekt!" </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"I can try, boss, but I don't have a clear shot."</English></Key>
+  </Package>
+</Project>

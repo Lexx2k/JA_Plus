@@ -1,0 +1,6 @@
+[submodule "third_party/SR"]
+	path = source/third_party/SR
+	url = https://github.com/M-HT/SR.git
+[submodule "third_party/libADLMIDI"]
+	path = source/third_party/libADLMIDI
+	url = https://github.com/Wohlstand/libADLMIDI.git

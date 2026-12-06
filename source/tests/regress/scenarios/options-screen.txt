@@ -1,0 +1,73 @@
+# save combat-1
+# windows
+# The settings screen of the tactical map (patch-options-screen, host-options-screen.c): loads the
+# combat save, opens the screen with the OPT button, points at a setting (help strip), clicks Real
+# Time off and on again, goes through the four tabs, scrolls the Game tab with the arrow keys, steps Sound
+# FX down with the right button, presses QUIT and answers NO, closes with DONE, opens it again with F10
+# and closes with Escape.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+27000 move 426 12
+27300 down 426 12
+27450 up 426 12
+29000 capture 2 0
+30000 move 240 122
+31000 capture 3 0
+32000 down 240 100
+32150 up 240 100
+33000 capture 4 0
+34000 down 240 100
+34150 up 240 100
+35000 move 264 68
+35300 down 264 68
+35450 up 264 68
+36000 capture 5 0
+37000 move 366 68
+37300 down 366 68
+37450 up 366 68
+38000 capture 6 0
+39000 move 538 68
+39300 down 538 68
+39450 up 538 68
+40000 capture 7 0
+40500 move 240 100
+41000 rdown 240 100
+41150 rup 240 100
+42000 capture 8 0
+43000 move 162 68
+43300 down 162 68
+43450 up 162 68
+44000 capture 9 0
+45000 move 162 68
+45300 down 162 68
+45450 up 162 68
+46000 key 40 0
+46300 key 40 0
+46600 key 40 0
+46900 key 40 0
+47200 key 40 0
+47500 key 40 0
+47800 key 40 0
+48500 capture 10 0
+49000 move 394 366
+49300 down 394 366
+49450 up 394 366
+50500 capture 11 0
+51000 move 404 232
+51300 down 404 232
+51450 up 404 232
+52500 capture 12 0
+53000 move 544 366
+53300 down 544 366
+53450 up 544 366
+55000 capture 13 0
+56000 key 121 0
+58000 capture 14 0
+59000 key 27 0
+61000 capture 15 0
+62000 close 0 0

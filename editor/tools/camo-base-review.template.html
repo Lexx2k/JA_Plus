@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAPlus Neutral Portrait Review</title>
+<style>
+  :root { color-scheme: dark; font: 15px/1.45 system-ui, sans-serif; background: #171913; color: #e9e9df; }
+  body { margin: 0; }
+  header { position: sticky; top: 0; z-index: 1; background: #1d2018; border-bottom: 1px solid #44493a; }
+  header > div, main { max-width: 1540px; margin: auto; padding: 16px 22px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 650; }
+  h2 { margin: 0 0 8px; font-size: 15px; }
+  p { color: #bac0ad; margin: 4px 0 12px; }
+  section { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  input, select { font: inherit; }
+  input[type=search], select { color: inherit; background: #2f3527; border: 1px solid #5b654e; border-radius: 4px; padding: 5px 9px; }
+  #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 364px), 1fr)); gap: 10px; }
+  article { padding: 9px; border: 1px solid #3c4434; border-radius: 5px; background: #21251c; }
+  article[hidden] { display: none; }
+  .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  figure { margin: 0; }
+  img { display: block; width: min(100%, 168px); aspect-ratio: 56 / 50; image-rendering: pixelated; }
+  figcaption { margin-top: 3px; font-size: 12px; color: #c1c9b4; }
+  .grey img { filter: grayscale(1); }
+  .compare .faces { grid-template-columns: repeat(2, 1fr); }
+  .compare .authored { display: none; }
+  .mask-key[hidden] { display: none; }
+  @media (max-width: 500px) { header > div, main { padding: 12px; } }
+</style>
+<header><div>
+  <h1>Neutral portrait review</h1>
+  <p>Compare the original features with the edited and registered camo faces.</p>
+  <section>
+    <input id="search" type="search" aria-label="Search portraits" placeholder="Name or number">
+    <select id="group" aria-label="Roster">
+      <option value="">All rosters</option><option>Base game</option><option>Deadly Games</option><option>Custom</option>
+    </select>
+    <label><input id="grey" type="checkbox"> Grayscale</label>
+    <label><input id="compare" type="checkbox"> Hide previous camo</label>
+    <label><input id="mask" type="checkbox"> Show remake masks</label>
+  </section>
+</div></header>
+<main>
+  <p id="status" aria-live="polite"></p>
+  <p id="maskKey" class="mask-key" hidden>Teal marks the skin mask. The brighter marks show where paint is applied.</p>
+  <div id="gallery"></div>
+</main>
+<script>
+  'use strict';
+  const portraits = /* PORTRAITS */ [];
+  const get = id => document.getElementById(id);
+  const gallery = get('gallery');
+  const entries = [];
+  for (const portrait of portraits) {
+    const card = document.createElement('article');
+    const heading = document.createElement('h2');
+    heading.textContent = portrait.label;
+    const faces = document.createElement('div');
+    faces.className = 'faces';
+    ['Original', 'Previous camo', 'Registered camo'].forEach((caption, i) => {
+      const figure = document.createElement('figure');
+      if (i === 1) figure.className = 'authored';
+      const image = new Image(56, 50);
+      image.style.height = 'auto';
+      image.loading = 'lazy';
+      image.alt = caption + ' ' + portrait.label;
+      image.src = portrait.images[i];
+      const text = document.createElement('figcaption');
+      text.textContent = caption;
+      figure.append(image, text);
+      faces.append(figure);
+    });
+    card.append(heading, faces);
+    gallery.append(card);
+    entries.push({ card, portrait });
+  }
+  function filter() {
+    const query = get('search').value.trim().toLowerCase();
+    const group = get('group').value;
+    let visible = 0;
+    for (const { card, portrait } of entries) {
+      card.hidden = !portrait.label.toLowerCase().includes(query) || !!(group && portrait.group !== group);
+      if (!card.hidden) ++visible;
+    }
+    get('status').textContent = visible + ' of ' + portraits.length + ' portraits';
+  }
+  get('search').oninput = get('group').onchange = filter;
+  get('grey').onchange = () => gallery.classList.toggle('grey', get('grey').checked);
+  get('compare').onchange = () => gallery.classList.toggle('compare', get('compare').checked);
+  get('mask').onchange = () => {
+    const show = get('mask').checked;
+    get('maskKey').hidden = !show;
+    for (const { card, portrait } of entries) {
+      if (!portrait.mask) continue;
+      const figure = card.querySelector('.faces').lastElementChild;
+      figure.querySelector('img').src = show ? portrait.mask : portrait.images[2];
+      figure.querySelector('img').alt = (show ? 'Paint mask ' : 'Registered camo ') + portrait.label;
+      figure.querySelector('figcaption').textContent = show ? 'Paint mask' : 'Registered camo';
+    }
+  };
+  filter();
+</script>
+</html>

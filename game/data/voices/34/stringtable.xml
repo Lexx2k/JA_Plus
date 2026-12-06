@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="RelationSubtitles">
+    <!-- Deadly Games AIM line 15 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_0"><English>"I'm only signing on because the Snake already has!"</English><German>"Ich unterschreibe nur, weil Snake es auch getan hat!" </German></Key>
+    <!-- Deadly Games DAY line 11 (recording) -->
+    <Key ID="STR_JAP_VOICE_REL_1"><English>"The Snake is dead? What a downer, man..."</English><German>"Snake, die Schlange, ist tot? Schlechte Nachrichten, Mann ..." </German></Key>
+  </Package>
+  <Package name="GermanStock">
+    <Key ID="STR_JAP_VOICE_AIM_1"><German>"Keine Chance! Es gibt gar nicht genug Holz, um alle Leichen einzusargen, die Sie produziert haben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_2"><German>"Keine Chance! Was glauben Sie, was wir sind? Schülerlotsen? Tun Sie etwas gegen dieses Kommen und Gehen - und stellen Sie ein Team auf!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_4"><German>"Keine Chance! Sie sind der Kerl mit dem Gummischeckbuch!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_5"><German>"MEMBER hat unterschrieben und wurde gefeuert! Wenn Sie mein Gesicht sehen wollen, müssen Sie das Doppelte vom üblichen Preis zahlen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_6"><German>"Niemals! Nicht nach der Sache mit MEMBER!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_8"><German>"Sie Träumer glauben doch wohl nicht, daß ich wiederkomme?" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_9"><German>"Oh Mann... Ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_10"><German>"Klar, Mann! Ich bin bereit..." </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_11"><German>"Es geht da noch um ausstehendes Geld! Wenn Sie verzweifelt genug sind, dann können Sie mir das Dreifache zahlen - und ich komme wieder!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_12"><German>"Ich bin schockiert, daß Sie nach der Sache mit MEMBER immer noch weitermachen. Deswegen habe ich aufgehört... und ich habe nicht vor, wieder anzufangen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_AIM_13"><German>"Sie scheinen verzweifelter, als ich dachte! Zu verzweifelt, als daß ich wiederkommen würde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_0"><German>"Hier ist einer! Leicht zu beseitigen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><German>"Es wird auf mich geschossen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><German>"Hier fliegt mächtig Blei im Stahlmantel!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><German>"Hier scheint etwas zu sein." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><German>"Paßt hier bloß auf! Es gefällt mir hier nicht." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><German>"Ich brauche mehr Blei!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><German>"Ich hab das schon öfter versaut, wenn ich ehrlich bin!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><German>"Hey, Jungs... Wo soll's denn hingehen?" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><German>"Ich erledige das..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><German>"Schmerzen... Ich werde sterben, Mann..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><German>"Ich sinke... Kann nicht mehr länger..." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><German>"Die Jungs haben sie getötet, als wir in Sichtweite waren." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><German>"Der Kerl ist erledigt! Er ist Hundefutter, Kumpels!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><German>"Ich bin verwirrt...!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><German>"Vertrau mir, da unten ist nichts!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><German>"So ein Mistding!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><German>"Brauche Feuerschutz! Meine Waffe hakt!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><German>"Ohne die Verletzten gehen wir hier nicht weg!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><German>"War ein Fehler, das Ding jemand wie ihm zu geben!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><German>"Das ist zu gefährlich. Wir brauchen einen der Feuerwerker!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><German>"Sie haben sie uns einfach hier hingeworfen. Wir hatten keine Chance. Sie ist seit Tagen tot!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><German>"Diese Kerle haben sie!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><German>"Die Gegend ist feindfrei, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><German>"Ich krieg sie nicht auf." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><German>"Die Frau ist hier! Ich denke, sie ist okay." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><German>"Wir sollten jemand mit ihr schicken." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><German>"Ich bringe die Frau zurück. Mit mir wird ihr nichts passieren!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><German>"Ich kämpfe für eine Blume, unfaßbar!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><German>"Der Kerl ist verrückt genug, hier alles zu sprengen!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><German>"Wir haben sie fertig gemacht, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><German>"Ich bin am Ende, Mann!" </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><German>"Los, zurück! Jack will das bestimmt sehen." </German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><German>"Wir könnten auf dem Rückweg Probleme bekommen. Vielleicht besser, jetzt zurück zu gehen" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_0"><German>"Sie reden mit dem Iceman und das gefällt mir nicht!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_1"><German>"Hier auf Metavira haben schon zu viele ins Gras gebissen, als daß ich noch bleiben könnte!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_2"><German>"Sie scheinen uns nicht sehr ernst zu nehmen. Ich verschwinde!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_4"><German>"Sie geben zu viele ungedeckte Schecks aus! Machen Sie das mit jemandem, den das nicht interessiert!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_5"><German>"Nachdem was Sie mit MEMBER gemacht haben, bleibe ich nicht hier!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_12"><German>"Ich muß gehen! Ich habe... einen Zahnarzttermin." </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_13"><German>"Okay! Aber halten Sie sich dran!" </German></Key>
+    <Key ID="STR_JAP_VOICE_PST_14"><German>"So einfach ist das nicht." </German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Man, that's a miss waiting to happen."</English></Key>
+  </Package>
+</Project>

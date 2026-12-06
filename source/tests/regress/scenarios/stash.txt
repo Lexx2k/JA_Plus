@@ -1,0 +1,85 @@
+# save combat-1
+# Sector stash (patch-sector-stash.ps1): the combat save; M opens the guard map, I the stash of the
+# current sector (pointer below the map; frames during the opening animation); an item of Jimmy's
+# is taken from its slot, hovered over both halves of the helmet slot and the top edge, and dropped on the ground list.
+# It is inspected (right button), followed by the list scroll
+# and sort controls, next and previous merc, taken back from the ground and put back in its slot;
+# Esc closes (frames during the closing animation). Then the remote view of sector 13 (pointer over
+# it, I), Esc; the GEAR button (held: pressed art) opens the stash again, Esc; M closes the map.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 capture 1 0
+28000 key 77 0
+32000 capture 2 0
+33000 move 320 340
+34000 key 73 0
+34300 capture 19 0
+34700 capture 20 0
+38000 capture 3 0
+39000 move 450 190
+39500 down 450 190
+39650 up 450 190
+41000 capture 4 0
+41100 move 362 46
+41250 capture 24 0
+41400 move 362 22
+41550 capture 25 0
+41650 move 362 0
+41800 capture 26 0
+42000 move 100 132
+42500 down 100 132
+42650 up 100 132
+44000 capture 5 0
+45000 rdown 100 132
+46000 capture 6 0
+46500 rup 100 132
+48000 capture 7 0
+49000 move 176 160
+49500 down 176 160
+49650 up 176 160
+50500 move 176 234
+51000 down 176 234
+51150 up 176 234
+52000 move 176 196
+52500 down 176 196
+52650 up 176 196
+53500 capture 8 0
+54000 move 156 64
+54500 down 156 64
+54650 up 156 64
+56000 capture 9 0
+56500 move 36 64
+57000 down 36 64
+57150 up 36 64
+58500 capture 10 0
+59000 move 100 132
+59500 down 100 132
+59650 up 100 132
+61000 capture 11 0
+62000 move 450 190
+62500 down 450 190
+62650 up 450 190
+64000 capture 12 0
+65000 key 27 0
+65300 capture 21 0
+65700 capture 22 0
+69000 capture 13 0
+70000 move 100 60
+71000 key 73 0
+75000 capture 14 0
+76000 key 27 0
+80000 capture 15 0
+81000 move 514 366
+81500 down 514 366
+81600 capture 23 0
+81650 up 514 366
+85000 capture 16 0
+86000 key 27 0
+90000 capture 17 0
+91000 key 77 0
+94000 capture 18 0
+95000 close 0 0

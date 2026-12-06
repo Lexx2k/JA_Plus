@@ -1,0 +1,4 @@
+llasm.js check against SR's own llasm sources (third_party\SR\games\{Albion\SR-Main,Warcraft\SR-War}\llasm\SR-asm-calls.llasm),
+option sets: (none), -O1, -O, -O -no-tail-calls, -m64 -inline-idiv, -m64 -inline-idiv -pic -ptrofs, -m64 -inline-float -inline-float2.
+All 14 conversions: llasm.js exit 0, clang 22 -c accepted the output (i686-pc-windows-msvc for 32-bit, aarch64-linux-gnu for -m64);
+only "overriding the module target triple" warnings. There is no D compiler on this PC, so the output was not compared with llasm.d's.

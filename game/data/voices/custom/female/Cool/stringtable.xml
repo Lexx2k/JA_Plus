@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project name="JA Plus">
+  <Package name="VoiceSubtitles">
+    <!-- Cool (female) - Poised and worldly. Keeps her head and speaks directly to people. -->
+    <Key ID="STR_JAP_VOICE_DAY_0"><English>"I see him. He's still looking the other way."</English><German>"Ich sehe ihn. Er schaut immer noch in die andere Richtung."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_1"><English>"Somebody's got my range."</English><German>"Jemand hat meine Reichweite."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_2"><English>"Heads up. Company's here."</English><German>"Die Firma ist hier."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_3"><English>"There's something just there. See it?"</English><German>"Es ist etwas da. Siehst du es?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_4"><English>"Stay where you are a second. That ground looks wrong."</English><German>"Bleib da, wo du bist, der Boden sieht falsch aus."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_5"><English>"Last round's gone. Slide me a magazine."</English><German>"Die letzte Runde ist weg, schiebe mir ein Magazin."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_6"><English>"There goes that idea."</English><German>"Da ist diese Idee."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_7"><English>"Hold the door. I'm coming too."</English><German>"Halten Sie die Tür, ich komme auch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_8"><English>"Take another look. That's one of ours."</English><German>"Noch einen Blick. Das ist einer von uns."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_9"><English>"Stay a minute. I don't want to go alone."</English><German>"Bleibt eine Minute, ich will nicht allein gehen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_10"><English>"Over here! I can't keep my head up!"</English><German>"Hier drüben! Ich kann meinen Kopf nicht hochhalten!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_11"><English>"That's Brenda. We missed her by seconds."</English><German>"Das ist Brenda. Wir haben sie nach Sekunden verpasst."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_12"><English>"I need a minute with her."</English><German>"Ich brauche eine Minute mit ihr."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_13"><English>"I could use another way in."</English><German>"Ich könnte einen anderen Weg gebrauchen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_14"><English>"Easy, sweetheart. Hands to yourself."</English><German>"Einfach, Süße, Hände für sich selbst."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_15"><English>"Well. That used to work."</English><German>"Nun, das hat mal geklappt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_16"><English>"A jam. Cover me a second."</English><German>"Eine Marmelade, gib mir eine Sekunde."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_17"><English>"Nobody leaves until the wounded can come along."</English><German>"Niemand geht, bis die Verwundeten kommen können."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_18"><English>"There's the purifier. Jack gets his wish."</English><German>"Da ist der Putzer. Jack bekommt seinen Wunsch."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_19"><English>"Look at that little wire. Hands away."</English><German>"Sieh dir den kleinen Draht an, Hände weg."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_20"><English>"They left Brenda here. She's been dead for days."</English><German>"Sie haben Brenda hier gelassen. Sie ist seit Tagen tot."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_21"><English>"Her coat's still here. They must have taken Brenda."</English><German>"Ihr Mantel ist noch hier. Sie müssen Brenda genommen haben."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_22"><English>"Clear. Go ahead and breathe."</English><German>"Klar. Atme weiter."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_23"><English>"That one's keeping its secrets."</English><German>"Das Ding gibt seine Geheimnisse nicht preis."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_24"><English>"Brenda, there you are. How about a ride home?"</English><German>"Brenda, da bist du ja. Wie wäre es mit einer Heimfahrt?"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_25"><English>"She needs a familiar face on the way home."</English><German>"Sie braucht ein vertrautes Gesicht auf dem Heimweg."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_26"><English>"Walk with me, Brenda. I know the way."</English><German>"Geh mit mir, Brenda. Ich kenne den Weg."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_27"><English>"I've got the sapling. Our work here is done."</English><German>"Ich habe das Säubern. Unsere Arbeit hier ist erledigt."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_28"><English>"Out the door, now! This whole place is wired!"</English><German>"Aus der Tür, jetzt! Dieser ganze Ort ist verdrahtet!"</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_29"><English>"Would you look at that. We won."</English><German>"Sieh dir das an, wir haben gewonnen."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_30"><English>"Just catching my breath. Go easy."</English><German>"Nimm mir nur die Luft."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_31"><English>"That's the journal. Straight back to Jack with it."</English><German>"Das ist das Tagebuch, direkt zurück zu Jack."</German></Key>
+    <Key ID="STR_JAP_VOICE_DAY_32"><English>"Take a look at the light. Time we headed home."</English><German>"Schauen Sie sich das Licht an. Zeit, dass wir nach Hause fahren."</German></Key>
+  </Package>
+  <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Consider it done."</English><German>"Bedenke, dass es erledigt ist."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Lovely."</English><German>"Schön."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Pity."</English><German>"Tut mir leid."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_NOTHING"><English>"Nothing doing."</English><German>"Nichts tun."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_EMPTY"><English>"Empty again."</English><German>"Noch einmal."</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_HMM"><English>"I'm listening."</English><German>"Ich höre zu."</German></Key>
+  </Package>
+  <Package name="TacticalWarningSubtitles">
+    <Key ID="STR_JAP_VOICE_REL_2"><English>"Blocked from here. I'll wait for an opening."</English></Key>
+  </Package>
+</Project>
