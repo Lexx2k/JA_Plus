@@ -8,9 +8,8 @@ import importlib.util
 import re
 import sys
 from pathlib import Path
-from voice_stringtable import read_voice_table, voice_cues
-
 sys.dont_write_bytecode = True
+from voice_stringtable import read_voice_table, voice_cues
 
 
 def load_tool(name, file):
@@ -28,7 +27,7 @@ np = voice.np
 CAST = [(99, 22, 0, 1.0), (100, 34, 0, 1.07), (101, 30, 18, 1.0),
         (102, 74, 2, .93), (103, 68, 0, .95), (104, 71, 0, 1.055),
         (105, 51, 18, .975), (106, 41, 22, .95),
-        (107, 8, 18, .96), (108, 11, 22, .94), (109, 53, 18, 1.04),
+        (107, 8, 18, .96), (108, 11, 22, .94), (109, 41, 18, 1.0),
         (110, 9, 18, 1.04), (111, 54, 18, .97), (112, 16, 22, .98),
         (113, 45, 18, 1.035), (114, 29, 18, .965)]
 ROOT = Path(voice.VOICES)
@@ -53,9 +52,9 @@ def reference(donor, cue):
         samples = voice.u8_float(np.frombuffer(data[f"{donor}DAY{cue}.8"], np.uint8))
         return samples, voice.RATE, voice.spoken(voice.edt_text("DAYQUOTE.EDT", 33, donor, cue))
     folder = Path(voice.numbered_voice_folder(donor))
-    texts, _ = voice.read_lines_txt(str(folder))
+    texts = voice_cues(read_voice_table(folder))
     recording = next(p for p in (folder / "day").glob(f"{cue:02d} *.wav") if "_gen" not in p.name)
-    return *voice.read_u8_wav(recording), voice.spoken(texts[("day", cue)])
+    return *voice.read_u8_wav(recording), voice.spoken(texts[("day", str(cue))])
 
 
 def publish(path, pcm, rate):
@@ -93,6 +92,20 @@ def render(models, cast, force, recheck, master, only=None):
     folder = CUSTOM / PACKS[ident]
     ref, rate, transcript = reference(donor, cue)
     prompt = models.prompt(ref, round(rate * shift), transcript)
+    if (folder / "hd").is_dir():
+        import custom_story_voice
+        scripts = voice_cues(read_voice_table(folder))
+        if ident == 109:
+            import custom_wry_voice
+            expressive = {key: text for key, text in scripts.items()
+                          if key[0] == "day" and key[1] in custom_story_voice.EXPRESSIVE}
+            other = {key: text for key, text in scripts.items() if key not in expressive}
+            custom_wry_voice.render(models, voice, mastering, master, folder, prompt,
+                                    other, force, recheck, only)
+            scripts = expressive
+        custom_story_voice.render_hd(models, voice, mastering, master, folder, scripts, cast,
+                                     prompt, reference, force, recheck, only)
+        return
     if not only:
         battle_efforts(folder, donor, shift)
     pending = []
@@ -159,10 +172,12 @@ if __name__ == "__main__":
                         help="render only the named gender/style folder (repeatable)")
     args = parser.parse_args()
     if args.only:
-        match = re.fullmatch(r"(\d+):(day|battle):(\w+)", args.only)
+        match = re.fullmatch(r"(\d+):(day|battle|rel):(\w+)", args.only)
         if not match or int(match[1]) not in {cast[0] for cast in CAST}:
             parser.error("unknown voice or cue")
-        script = pack_script(CUSTOM / PACKS[int(match[1])])
+        ident = int(match[1])
+        folder = CUSTOM / PACKS[ident]
+        script = voice_cues(read_voice_table(folder)) if (folder / "hd").is_dir() else pack_script(folder)
         if (match[2], match[3]) not in script:
             parser.error("cue is absent from this script")
     models = voice.Models()

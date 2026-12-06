@@ -53,6 +53,12 @@ pwsh source\build\build-and-probe.ps1 -Full   (rebuild the listing and ja.obj ev
 pwsh source\build\stage.ps1                   (copies temp\out\ja-host.exe to game\japlus.exe)
 ```
 
+#### Windows release package
+
+Run `pwsh source/build/package-release.ps1` to create `temp/release/JAPlus-Windows.zip` from the staged Windows executable, its DLL, tracked game data, fresh settings and the repository README. Extract the ZIP and run `japlus.exe`. The launcher needs an English GOG Jagged Alliance 1.13 installation.
+
+On GitHub, run **Actions → Draft Windows release → Run workflow**, select the branch and enter a release tag. The workflow packages the files checked into that branch at the selected commit and attaches the ZIP to an unpublished release draft. Check in any new staged executable or DLL before running it.
+
 #### Build times and the ja.obj cache
 
 A full build (SR, patches, NASM, host) takes about one minute: SR about 1 s, the patch scripts about 40 s, NASM about 5 s, the host about 5 s. A build where only host C files changed takes about 5 seconds, because `build-and-probe.ps1` keeps `temp\out\ja.obj` between builds:

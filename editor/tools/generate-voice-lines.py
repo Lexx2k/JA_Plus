@@ -46,6 +46,8 @@ Every file this writes is synthetic speech, not a recording of the Deadly Games 
 """
 import argparse, difflib, glob, hashlib, json, os, re, sys, time, zlib
 from xml.etree import ElementTree
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # The Windows launcher uses isolated mode.
 from voice_stringtable import read_voice_table, voice_cues, write_generated_cues
 
 _cudnn = os.path.join(sys.prefix, 'Lib', 'site-packages', 'cudnn8_compat', 'nvidia', 'cudnn', 'bin')

@@ -44,6 +44,31 @@ Most of the new features can be toggled on or off in the settings menu. Core cha
 - Various original game fixes and even more QoL improvements.
 - New editing suit for mercs, items, maps, including a savegame editor. 
 
+## Screenshots
+
+Click any thumbnail to open the full-size image.
+
+<table>
+  <tr>
+    <td><a href="source/resources/screenshots/save7.png"><img src="docs/screenshot-thumbnails/save7.png" alt="A.I.M. mercenary roster" /></a></td>
+    <td><a href="source/resources/screenshots/custom.png"><img src="docs/screenshot-thumbnails/custom.png" alt="Custom mercenary portrait options" /></a></td>
+    <td><a href="source/resources/screenshots/save2.png"><img src="docs/screenshot-thumbnails/save2.png" alt="Mercenary inventory and equipment" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="source/resources/screenshots/save0.png"><img src="docs/screenshot-thumbnails/save0.png" alt="Squad moving through open terrain" /></a></td>
+    <td><a href="source/resources/screenshots/save1.png"><img src="docs/screenshot-thumbnails/save1.png" alt="Tactical view beside a thatched building" /></a></td>
+    <td><a href="source/resources/screenshots/save3.png"><img src="docs/screenshot-thumbnails/save3.png" alt="Combat in a wooded sector" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="source/resources/screenshots/save5.png"><img src="docs/screenshot-thumbnails/save5.png" alt="Tactical view outside a lakeside building" /></a></td>
+    <td><a href="source/resources/screenshots/save6.png"><img src="docs/screenshot-thumbnails/save6.png" alt="Squad near a bridge crossing" /></a></td>
+    <td><a href="source/resources/screenshots/save8.png"><img src="docs/screenshot-thumbnails/save8.png" alt="Zoomed-out tactical view of a lake" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="source/resources/screenshots/save9.png"><img src="docs/screenshot-thumbnails/save9.png" alt="Sector stash and its contents" /></a></td>
+  </tr>
+</table>
+
 ## Localization
 
 Out of the box, the JA+ supports english in text and voiceover, and german language in text. See the [localization guide](docs/localization.md) for exporting installed text and adding a language mod.
