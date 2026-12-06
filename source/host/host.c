@@ -34,13 +34,13 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-/* Version in the window title: v0.1.<number of commits>, the number passed by build-host.cmd */
+/* Keep the build sequence across the Git history rewrite. Build 335 starts at commit count 8. */
 #ifndef JA_BUILD_NUMBER
 #define JA_BUILD_NUMBER 0
 #endif
-#define JA_TEXT2(x) #x
-#define JA_TEXT(x) JA_TEXT2(x)
-#define JA_TITLE "Jagged Alliance Plus v0.1." JA_TEXT(JA_BUILD_NUMBER)
+#define JA_RELEASE_VERSION "1.0"
+enum { JA_COMMIT_BASELINE = 8, JA_BUILD_BASELINE = 335 };
+static char window_title[64];
 
 typedef struct Registers {
     uint32_t edi, esi, ebp, esp, ebx, edx, ecx, eax, flags, eip;
@@ -470,7 +470,7 @@ int HostDisplayActive(void) { return display_mode == 0x13 && video != NULL; }
 const unsigned char *HostFrame(void) { return video; }
 const uint32_t *HostPalette(void) { return palette; }
 void HostNotePaint(void) { ++frame_paints; }
-const char *HostWindowTitle(void) { return JA_TITLE; }
+const char *HostWindowTitle(void) { return window_title; }
 
 void HookVersionNotice(HookRegs *r)
 {
@@ -2269,6 +2269,9 @@ int main(int argc, char **argv)
 {
     (void)argc;
     (void)argv;
+    int commits_since_baseline = MAX(0, JA_BUILD_NUMBER - JA_COMMIT_BASELINE);
+    snprintf(window_title, sizeof window_title, "Jagged Alliance Plus v" JA_RELEASE_VERSION ".%d",
+             JA_BUILD_BASELINE + commits_since_baseline);
     int launched = HostLaunchStart();
     if (launched >= 0) return launched;
     return HostOsRunGame(run_game);

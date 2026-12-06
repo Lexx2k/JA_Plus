@@ -162,8 +162,8 @@ if(UNIX)
 endif()
 set_target_properties(ja-host PROPERTIES C_STANDARD 11 C_STANDARD_REQUIRED ON)
 
-# The version in the window title, v0.1.<number of commits> (as source/build/build-host.cmd); taken
-# when CMake configures. -DJA_BUILD_NUMBER=<n> sets it.
+# The commit count used for the build suffix is captured when CMake configures.
+# -DJA_BUILD_NUMBER=<n> overrides the commit count.
 if(NOT DEFINED JA_BUILD_NUMBER)
     set(JA_BUILD_NUMBER 0)
     find_package(Git QUIET)

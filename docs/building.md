@@ -55,6 +55,8 @@ pwsh source\build\stage.ps1                   (copies temp\out\ja-host.exe to ga
 
 #### Windows release package
 
+Set `JA_RELEASE_VERSION` in `source/host/host.c` to the release version (1.0, then 1.1, 1.2 and so on) before building. The window title and in-game version notice append a build number that advances with the Git commit count. Build 335 corresponds to commit count 8 in the rewritten history.
+
 Run `pwsh source/build/package-release.ps1` to create `temp/release/JAPlus-Windows.zip` from the staged Windows executable, its DLL, tracked game data, fresh settings and the repository README. Extract the ZIP and run `japlus.exe`. The launcher needs an English GOG Jagged Alliance 1.13 installation.
 
 On GitHub, run **Actions → Draft Windows release → Run workflow**, select the branch and enter a release tag. The workflow packages the files checked into that branch at the selected commit and attaches the ZIP to an unpublished release draft. Check in any new staged executable or DLL before running it.
