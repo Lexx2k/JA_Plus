@@ -11,9 +11,9 @@ Most of the new features can be toggled on or off in the settings menu. Core cha
 
 - Create your own merc on game start.
 - Real time until contact: enemy sectors stay in real time until someone is seen.
-- Outside of combat, several mercs can be selected and commanded at once.
+- Outside of combat, multiple mercs can be selected and commanded at once.
 - Merc swaps (press X on a nearby soldier for position swap).
-- Map view zoom levels (+/- keys or scroll wheel).
+- Map view zoom levels (scroll wheel).
 - New mercs for hire (Deadly Games).
 - Enhanced enemy AI (Deadly Games).
 - Enemy crouching and crouched firing (Deadly Games).
@@ -26,10 +26,9 @@ Most of the new features can be toggled on or off in the settings menu. Core cha
 - Sector stash, with CTRL-click quick transfer.
 - Auto-bandage after combat if a medic is available.
 - Enemy sight counter on portraits.
-- The cursor turns into the aim cursor over a visible enemy (and back when it leaves); a right-click aim stays as before.
-- Show Through (optional): mercs and seen enemies behind trees, roofs and walls shine through them.
+- The cursor turns into the aim cursor over a visible enemy (and back when it leaves).
+- Mercs and seen enemies shine through trees, roofs and walls that would otherwise cover them up.
 - The talking merc's portrait grows and shrinks smoothly and quickly.
-- Animations and pauses of the original game (the curtains at a turn change, the title, the death morph, the enemy turn's pauses) run at their intended speed instead of two to seven times slower.
 - Time compression (C) keeps soldiers moving. No more waiting until your slowest merc has crawled to the other end of the map.
 - Use (T) key to toggle tree canopy on/off.
 - Use (Y) key to toggle sneak mode on/off (SHIFT + click still works for sneak walk).
