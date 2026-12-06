@@ -1,0 +1,52 @@
+name: Draft Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (for example v1.0.0)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag }}
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Validate release tag
+        shell: pwsh
+        run: |
+          git check-ref-format "refs/tags/$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw 'The release tag is invalid.' }
+
+          $existingTag = git tag --list -- "$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not check the existing tags.' }
+          if ($existingTag) {
+              $tagCommit = git rev-parse --verify "refs/tags/${env:RELEASE_TAG}^{commit}"
+              if ($LASTEXITCODE -ne 0 -or $tagCommit -ne $env:GITHUB_SHA) {
+                  throw 'The tag does not point to the selected commit.'
+              }
+          }
+
+      - name: Package staged Windows build
+        shell: pwsh
+        run: ./source/build/package-release.ps1
+
+      - name: Create draft and attach ZIP
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create --draft --target "$env:GITHUB_SHA" --generate-notes --title "JAPlus $env:RELEASE_TAG" -- "$env:RELEASE_TAG" "temp/release/JAPlus-Windows.zip"
