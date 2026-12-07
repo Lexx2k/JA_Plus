@@ -5,7 +5,7 @@ import re
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, resample_poly, sosfilt
+from scipy.signal import butter, sosfilt
 
 RATE = 24000
 RUMBLE_FILTER = butter(2, 30, fs=RATE, btype="highpass", output="sos")
@@ -110,27 +110,9 @@ def publish(path, audio):
     sf.write(temporary, audio, RATE, format="WAV", subtype="PCM_16")
     temporary.replace(path)
 
-def efforts(voice, folder, donor, shift, force):
-    for name, entry in (("hit", "HIT.8"), ("die", "DIE.8")):
-        path = folder / "hd" / "battle" / (name + ".wav")
-        if path.exists() and not force:
-            continue
-        if donor < 60:
-            raw = voice.read_archive(Path(voice.INSTALL) / "SNDS" / str(donor))[0][entry]
-            audio, rate = voice.u8_float(np.frombuffer(raw, np.uint8)), 11025
-        else:
-            source = Path(voice.numbered_voice_folder(donor)) / "battle" / (name + ".wav")
-            audio, rate = sf.read(source, dtype="float32")
-        rate = round(rate * shift)
-        divisor = int(np.gcd(RATE, rate))
-        publish(path, np.clip(resample_poly(audio, RATE // divisor, rate // divisor), -.995, .995))
-
-
 def render_hd(models, voice, mastering, master, folder, scripts, cast, neutral_prompt, stock_reference,
               force, recheck, only):
     ident, donor, _, shift = cast
-    if not only:
-        efforts(voice, folder, donor, shift, force)
     for (kind, slot), text in scripts.items():
         if only and only != f"{ident}:{kind}:{slot}":
             continue

@@ -63,16 +63,36 @@ def publish(path, pcm, rate):
     temporary.replace(path)
 
 
-def battle_efforts(folder, donor, shift):
-    for name, entry in (("hit", "HIT.8"), ("die", "DIE.8")):
-        if donor < 60:
-            archive = voice.read_archive(Path(voice.INSTALL) / "SNDS" / str(donor))[0]
-            x = voice.u8_float(np.frombuffer(archive[entry], np.uint8))
-            rate = 11025
+def battle_efforts(cast, folder, force, only):
+    from custom_story_voice import publish as publish_hd
+    from custom_voice_efforts import original_effort, HURT_TONE
+    import soundfile as sf
+    from scipy.signal import resample_poly
+
+    ident = cast[0]
+    hd = (folder / "hd").is_dir()
+    destination = folder / "hd" / "battle" if hd else folder / "battle"
+    donor = cast[1]
+    tone = HURT_TONE[PACKS[ident]]
+    for name in ("hit", "die"):
+        path = destination / (name + ".wav")
+        if only and only != f"{ident}:battle:{name}":
+            continue
+        if path.exists() and not force:
+            continue
+        target = -16.
+        if path.exists():
+            previous = mastering.measure(*sf.read(path))
+            if previous is not None:
+                target = previous[0]
+        audio = original_effort(voice, donor, name, tone)
+        level = mastering.measure(audio, 24000)[0]
+        audio *= min(10 ** ((target - level) / 20), .97 / max(abs(audio)))
+        if hd:
+            publish_hd(path, audio)
         else:
-            x, rate = voice.read_u8_wav(Path(voice.numbered_voice_folder(donor)) / "battle" / (name + ".wav"))
-        y = voice.torchaudio.functional.resample(voice.torch.tensor(x), round(rate * shift), 11025)
-        publish(folder / "battle" / (name + ".wav"), np.clip(128 + 128 * y.numpy(), 0, 255), 11025)
+            signal = resample_poly(audio, 147, 320)
+            publish(path, np.clip(np.rint(128 + 128 * signal), 0, 255), 11025)
 
 
 def quality(models, pcm, rate, script):
@@ -92,9 +112,10 @@ def render(models, cast, force, recheck, master, only=None):
     folder = CUSTOM / PACKS[ident]
     ref, rate, transcript = reference(donor, cue)
     prompt = models.prompt(ref, round(rate * shift), transcript)
+    scripts = voice_cues(read_voice_table(folder))
+    battle_efforts(cast, folder, force, only)
     if (folder / "hd").is_dir():
         import custom_story_voice
-        scripts = voice_cues(read_voice_table(folder))
         from custom_attack_conversion import acknowledgement, needs_recording
         attack_path = folder / "hd/battle/attack.wav"
         attack_key = ("battle", "attack")
@@ -116,8 +137,6 @@ def render(models, cast, force, recheck, master, only=None):
         custom_story_voice.render_hd(models, voice, mastering, master, folder, scripts, cast,
                                      prompt, reference, force, recheck, only)
         return
-    if not only:
-        battle_efforts(folder, donor, shift)
     pending = []
     for (kind, slot), script in pack_script(folder).items():
         if only and only != f"{ident}:{kind}:{slot}":
@@ -188,7 +207,8 @@ if __name__ == "__main__":
         ident = int(match[1])
         folder = CUSTOM / PACKS[ident]
         script = voice_cues(read_voice_table(folder)) if (folder / "hd").is_dir() else pack_script(folder)
-        if (match[2], match[3]) not in script:
+        effort = match[2] == "battle" and match[3] in ("hit", "die")
+        if not effort and (match[2], match[3]) not in script:
             parser.error("cue is absent from this script")
     models = voice.Models()
     stock = stock_references()
