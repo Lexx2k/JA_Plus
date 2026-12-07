@@ -28,10 +28,9 @@ Most of the new features can be toggled on or off in the settings menu. Core cha
 - Enemy sight counter on portraits.
 - The cursor turns into the aim cursor over a visible enemy (and back when it leaves).
 - Mercs and seen enemies shine through trees, roofs and walls that would otherwise cover them up.
-- The talking merc's portrait grows and shrinks smoothly and quickly.
 - Time compression (C) keeps soldiers moving. No more waiting until your slowest merc has crawled to the other end of the map.
 - Use (T) key to toggle tree canopy on/off.
-- Use (Y) key to toggle sneak mode on/off (SHIFT + click still works for sneak walk).
+- Use (Y) key to toggle sneak mode on/off.
 - Use (L) key to look into a direction. Do it again to raise the weapon.
 - Holding (SHIFT) key while giving a move order to multiple mercs will make them try to hold formation.
 - Animated custom merc portraits, and detailed portraits on every screen.
