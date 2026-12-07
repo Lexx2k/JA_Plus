@@ -30,6 +30,22 @@ The shared host C files are listed in `source/build/host-sources.txt`. Each buil
 
 Both use the same operating-system layer (`host-platform-os-win32.c` on Windows, `host-platform-os-posix.c` on Linux) and produce the same picture, input and sound behaviour. The staged `game\japlus.exe` is still the Win32 host.
 
+## Local build files and scratch cleanup
+
+| Path | What it holds | How to recover it |
+| --- | --- | --- |
+| `temp/disc/` | Extracted English GOG JA1 disc, used by the editor and native build probes. The editor uses `DAT/INV.DAT` for item pictures. | Extract `JA1.gog` from the installed game, keeping its directory layout. The editor also accepts `JA_CD_ROOT` or `--disc` when you already have an extracted copy. |
+| `temp/out/` and `temp/out-llasm/` | The current build, generated listings, object cache, and locally built dependencies. The regular Windows build and staging commands use `temp/out/`. | Use the Windows build instructions below. Rebuild the local SR and libADLMIDI tools if their outputs were removed. |
+| `temp/runtime-saves/` | Legacy saves and the default overlay for the command-line editor extractor. | Keep these if they are the only copy of a save. Current play uses the launcher’s separate save location. |
+| `temp/release/JAPlus-Windows.zip` | Locally generated Windows release package. | Re-run `source/build/package-release.ps1` for the currently staged build. |
+| `temp/regress/` and individual QA folders | Test binaries, screenshots, logs and per-run write directories. A single write directory can contain a full generated game-data copy. | See [Regression tests](regression-tests.md) for the runner, scenario inputs and save fixtures. Keep any custom replay input or source save you still need. |
+
+The game installation has its own `temp/` folder for local experiments. Keep durable findings and reproducible steps in `docs/`. Keep reusable scenario inputs with `source/tests/` when they can be checked in. During cleanup, check for uncommitted changes and submodules in old Git worktrees and verify their features are in the current build before removing them with `git worktree remove`. Prefer the shared disc extraction to a copy in each QA directory.
+
+The standalone Windows regression scripts also create working folders under `%TEMP%`, including `ja-replay-*`, `ja-hostile-exit-*`, `ja-save-delete-*`, `ja-slot-overwrite-*`, `ja-campaign-library-*` and `ja-quick-rotation-*`. Completed runs can be removed once their logs are no longer needed. The scripts recreate their fixtures and working files from the repository.
+
+The QA archives under `temp/archived-*.zip` store identical files once. To retrieve a file, find its original path in `paths.json`, extract `files/<hash>`, and rename it to the original filename. Archives covering both temp folders also record whether that path was relative to the installation or repository temp folder. The launcher can regenerate its own disc cache from the installed disc image.
+
 ## Requirements
 
 - **Your `JA.EXE`** (English GOG 1.13, SHA-256 starting `93C51FF7`). Set `JA_EXE=<path>` or `-DJA_EXE=<path>`; the default is `D:\Games\Jagged Alliance\JA.EXE`.

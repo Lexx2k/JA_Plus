@@ -32,7 +32,7 @@
   "_showThrough": "1 = mercs and enemies you see that stand behind trees, roofs or walls shine through them at half strength; 0 = the original: scenery hides them",
   "showThrough": 1,
   "_treeStumps": "true = show stumps instead of full trees on the tactical map, false = show full trees. T toggles this setting.",
-  "treeStumps": true,
+  "treeStumps": false,
   "bulletSpeedPercent": 150,
   "_bulletTracer": "1 = draw a short line behind flying bullets, 0 = off; bulletTracerLength is its length in map pixels (2 to 64)",
   "bulletTracer": 1,
