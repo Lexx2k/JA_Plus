@@ -37,6 +37,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Take a look at the light. Time we headed home."</English><German>"Schauen Sie sich das Licht an. Zeit, dass wir nach Hause fahren."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Go ahead."</English><German>"Nur zu."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Consider it done."</English><German>"Bedenke, dass es erledigt ist."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Lovely."</English><German>"Schön."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Pity."</English><German>"Tut mir leid."</German></Key>

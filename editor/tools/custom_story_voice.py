@@ -111,7 +111,7 @@ def publish(path, audio):
     temporary.replace(path)
 
 def efforts(voice, folder, donor, shift, force):
-    for name, entry in (("attack", "ATT.8"), ("hit", "HIT.8"), ("die", "DIE.8")):
+    for name, entry in (("hit", "HIT.8"), ("die", "DIE.8")):
         path = folder / "hd" / "battle" / (name + ".wav")
         if path.exists() and not force:
             continue

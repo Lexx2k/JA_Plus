@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Come on, one last push before dark."</English><German>"Komm schon, ein letzter Schub vor Einbruch der Dunkelheit."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Ready!"</English><German>"Bereit!"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Lead the way!"</English><German>"Führt den Weg!"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"That's the stuff!"</English><German>"Das ist das Zeug!"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Damn it!"</English><German>"Verdammt!"</German></Key>

@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Look at those shadows. Time to take the circus home."</English><German>"Sieh dir diese Schatten an. Zeit, den Zirkus nach Hause zu bringen."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"My turn?"</English><German>"Bin ich dran?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Here I come."</English><German>"Hier komme ich."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Do it again!"</English><German>"Mach es noch mal!"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"That stinks."</English><German>"Das stinkt."</German></Key>

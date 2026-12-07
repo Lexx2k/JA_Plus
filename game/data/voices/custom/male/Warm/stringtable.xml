@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Getting dark. Let's bring everybody home."</English><German>"Es wird dunkel. Bringen wir alle nach Hause."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Right here."</English><German>"Bin hier."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Right with you."</English><German>"Genau mit dir."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"There we are."</English><German>"Da sind wir."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"That's a pity."</English><German>"Das ist schade."</German></Key>

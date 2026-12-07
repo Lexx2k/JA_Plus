@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Check the time. We need to be back by dark."</English><German>"Achte auf die Zeit. Wir müssen vor Einbruch der Dunkelheit zurück sein."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Orders?"</English><German>"Befehle?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Understood. Moving."</English><German>"Verstanden. Umzug."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Satisfactory."</English><German>"Zufriedenheit."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Poor result."</English><German>"Armes Ergebnis."</German></Key>

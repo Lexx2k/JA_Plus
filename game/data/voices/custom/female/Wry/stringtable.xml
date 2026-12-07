@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Even the sun's packing up. Shall we?"</English><German>"Auch die Sonne packt sich. Sollen wir?"</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Miss me?"</English><German>"Vermisst du mich?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"Might as well."</English><German>"Könnte auch sein."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"How about that."</English><German>"Wie wär's damit?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Charming."</English><German>"Charmierend."</German></Key>

@@ -37,6 +37,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Long shadows. Let's call it a day."</English><German>"Lange Schatten. Lass es uns einen Tag nennen."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"What's up?"</English><German>"Was gibt's?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"You got it."</English><German>"Du hast es geschafft."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Smooth."</English><German>"Glatt."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"That's a shame."</English><German>"Das ist eine Schande."</German></Key>

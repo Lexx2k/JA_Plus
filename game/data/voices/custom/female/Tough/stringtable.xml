@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Sun's going down. Get moving."</English><German>"Die Sonne geht unter."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"What is it?"</English><German>"Was ist?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"I'm on it."</English><German>"Ich bin dran."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Damn right."</English><German>"Verdammt richtig."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"Hell."</English><German>"Verdammt."</German></Key>

@@ -64,7 +64,7 @@ def publish(path, pcm, rate):
 
 
 def battle_efforts(folder, donor, shift):
-    for name, entry in (("attack", "ATT.8"), ("hit", "HIT.8"), ("die", "DIE.8")):
+    for name, entry in (("hit", "HIT.8"), ("die", "DIE.8")):
         if donor < 60:
             archive = voice.read_archive(Path(voice.INSTALL) / "SNDS" / str(donor))[0]
             x = voice.u8_float(np.frombuffer(archive[entry], np.uint8))
@@ -95,6 +95,16 @@ def render(models, cast, force, recheck, master, only=None):
     if (folder / "hd").is_dir():
         import custom_story_voice
         scripts = voice_cues(read_voice_table(folder))
+        from custom_attack_conversion import acknowledgement, needs_recording
+        attack_path = folder / "hd/battle/attack.wav"
+        attack_key = ("battle", "attack")
+        if attack_key in scripts:
+            selected = not only or only == f"{ident}:battle:attack"
+            if selected and needs_recording(models, voice, attack_path, scripts[attack_key], force, recheck):
+                target = -16.
+                take = acknowledgement(models, voice, mastering, folder, scripts, prompt, target)
+                custom_story_voice.publish(attack_path, take)
+            scripts.pop(attack_key)
         if ident == 109:
             import custom_wry_voice
             expressive = {key: text for key, text in scripts.items()

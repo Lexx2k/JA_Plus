@@ -36,6 +36,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Evening already. Let's get home before they set a place for us."</English><German>"Abend schon. Gehen wir nach Hause, bevor sie uns einen Platz einräumen."</German></Key>
   </Package>
   <Package name="BattleScripts">
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Is it time?"</English><German>"Ist es so weit?"</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"With pleasure."</English><German>"Mit Vergnügen."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"Exquisite."</English><German>"Exquisit."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_BAD"><English>"How tiresome."</English><German>"Wie ermüdend."</German></Key>
