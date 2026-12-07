@@ -244,6 +244,13 @@ int HostGroupMember(uint32_t slot)
     return (group_mask >> slot) & 1u;
 }
 
+uint32_t HostGroupSelectedSoldier(unsigned slot)
+{
+    if (!HostGroupMember(slot)) return 0;
+    uint32_t soldier = GROUP_SOLDIER(slot);
+    return soldier && group_eligible(soldier) ? soldier : 0;
+}
+
 GUEST_LABEL(loc_197D8);
 
 static void group_stop_others(const HookRegs *r, unsigned int except)

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <limits.h>
 
+enum { KeyNum9 = 0xc9, KeyNum3 = 0xd1 }; /* physical keypad IDs, distinct from PgUp and PgDn */
 enum { KeyBindingSlots = 2 };
 enum KeyContext { KeysField, KeysInventory, KeysPrep, KeysStash, KeysGuard, KeysAim,
     KeysOffice, KeysOptions, KeysSlots, KeysPrompt, KeysMessage, KeysWizard, KeysWizardConfirm,

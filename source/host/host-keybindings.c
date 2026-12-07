@@ -10,7 +10,7 @@
 #include <ctype.h>
 #include <errno.h>
 
-typedef struct { enum KeyContext context; const char *id, *label, *defaults, *retired; enum KeyContext display_group; } ActionDef;
+typedef struct { enum KeyContext context; const char *id, *label, *defaults, *retired; enum KeyContext display_group; unsigned command_scan; } ActionDef;
 static const ActionDef actions[] = {
     { KeysField, "field.selectAll", "Select all mercs", "Grave" },
     { KeysField, "field.nextMerc", "Next merc", "Space" },
@@ -36,8 +36,10 @@ static const ActionDef actions[] = {
     { KeysField, "field.scrollDown", "Scroll down", "Down" },
     { KeysField, "field.scrollLeft", "Scroll left", "Left" },
     { KeysField, "field.scrollRight", "Scroll right", "Right" },
-    { KeysField, "field.viewNext", "Next view", "PgUp" },
-    { KeysField, "field.viewPrev", "Previous view", "PgDn" },
+    { KeysField, "field.crouch", "Crouch", "PgDn", NULL, KeysField, 0xf1 },
+    { KeysField, "field.stand", "Stand up", "PgUp", NULL, KeysField, 0xf2 },
+    { KeysField, "field.viewNext", "Next view", "Num9", NULL, KeysField, 0x49 },
+    { KeysField, "field.viewPrev", "Previous view", "Num3", NULL, KeysField, 0x51 },
     { KeysField, "field.view", "Switch view", "Tab" },
     { KeysField, "field.automap", "Automap", "Ins" },
     { KeysField, "field.zoomIn", "Zoom in", "", "= + NumPlus" },
@@ -119,7 +121,7 @@ static const struct { const char *name; int scan, character; } specials[] = {
     {"Esc",1,27},{"Backspace",14,8},{"Tab",15,9},{"Enter",28,13},{"Space",57,32},
     {"Grave",41,0},{"Home",71,0},{"Up",72,0},{"PgUp",73,0},{"Left",75,0},{"Right",77,0},
     {"End",79,0},{"Down",80,0},{"PgDn",81,0},{"Ins",82,0},{"Del",83,0},{"NumPlus",78,'+'},
-    {"NumMinus",74,'-'},{"PrintScreen",PrintScan,0}
+    {"Num9",KeyNum9,0},{"Num3",KeyNum3,0},{"NumMinus",74,'-'},{"PrintScreen",PrintScan,0}
 };
 extern const char *HostSettingsDir(void);
 extern unsigned char guest_keys[], guest_key_read, guest_key_count;
@@ -425,7 +427,7 @@ static void init(void)
      * explicit screen-specific override, otherwise the shared assignment. */
     for (int a = 0; a < ActionCount; ++a) {
         enum KeyContext ctx = actions[a].context;
-        if (ctx != KeysMenuFlip && ctx != KeysFieldInventory && ctx != KeysMenuPages && ctx != KeysSectorMaps && ctx != KeysMenuRows && ctx != KeysCloseMenu && ctx < KeysVersion) continue;
+        if (!actions[a].command_scan && ctx != KeysMenuFlip && ctx != KeysFieldInventory && ctx != KeysMenuPages && ctx != KeysSectorMaps && ctx != KeysMenuRows && ctx != KeysCloseMenu && ctx < KeysVersion) continue;
         for (int b = 0; b < ActionCount; ++b) {
             if (a == b || !overlaps(a,b)) continue;
             for (int k = active[a].count - 1; k >= 0; --k) {
@@ -730,6 +732,12 @@ int KeyTranslate(enum KeyContext ctx, unsigned *scan, unsigned *ch, unsigned *mo
         if (!used_in(actions[a].context,ctx)) continue;
         enum KeyContext scope = actions[a].context;
         if (match_key(&active[a],scope,ctx,key) >= 0) {
+            if (actions[a].command_scan) {
+                *scan = actions[a].command_scan;
+                *ch = 0;
+                *mods &= ~15u;
+                return 1;
+            }
             if (scope != KeysDecline && scope != KeysAnswer && scope != KeysReplay && find_key(&defaults[a],key) >= 0) return 1;
             char token[32];
             sscanf(*actions[a].defaults ? actions[a].defaults : actions[a].retired,"%31s",token);
@@ -757,6 +765,15 @@ int KeyTranslate(enum KeyContext ctx, unsigned *scan, unsigned *ch, unsigned *mo
         }
         if (match_key(&defaults[a],scope,ctx,key) >= 0 || find_key(&retired[a],key) >= 0) removed = 1;
     }
+    /* Outside combat the unlocked keypad can still page through native menus.
+     * Resolve that fallback through the menu bindings so rebinding still works. */
+    if (!removed && ctx != KeysField && !*ch && (*scan == KeyNum9 || *scan == KeyNum3)) {
+        *scan = *scan == KeyNum9 ? 0x49 : 0x51;
+        return KeyTranslate(ctx,scan,ch,mods);
+    }
+    /* The DOS dispatcher interprets the Page scans as view cycling. Only a
+     * resolved layout binding should reach those commands in the field. */
+    if (ctx == KeysField && (*scan == 0x49 || *scan == 0x51)) return 0;
     /* Only the configured merc-slot chords should reach the stash as F1–F8. */
     if (ctx == KeysStash && *scan >= 0x3b && *scan <= 0x42) return 0;
     return !removed && (ctx > KeysCampaigns || find_key(&old_close_keys[ctx],key) < 0);

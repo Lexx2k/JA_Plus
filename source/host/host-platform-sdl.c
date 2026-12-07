@@ -95,10 +95,12 @@ static unsigned char pc_scan(SDL_Scancode code)
     case SDL_SCANCODE_PAUSE: case SDL_SCANCODE_NUMLOCKCLEAR: return 0x45;
     case SDL_SCANCODE_INSERT: case SDL_SCANCODE_KP_0: return 0x52;
     case SDL_SCANCODE_HOME: case SDL_SCANCODE_KP_7: return 0x47;
-    case SDL_SCANCODE_PAGEUP: case SDL_SCANCODE_KP_9: return 0x49;
+    case SDL_SCANCODE_PAGEUP: return 0x49;
+    case SDL_SCANCODE_KP_9: return KeyNum9;
     case SDL_SCANCODE_DELETE: case SDL_SCANCODE_KP_PERIOD: return 0x53;
     case SDL_SCANCODE_END: case SDL_SCANCODE_KP_1: return 0x4F;
-    case SDL_SCANCODE_PAGEDOWN: case SDL_SCANCODE_KP_3: return 0x51;
+    case SDL_SCANCODE_PAGEDOWN: return 0x51;
+    case SDL_SCANCODE_KP_3: return KeyNum3;
     case SDL_SCANCODE_RIGHT: case SDL_SCANCODE_KP_6: return 0x4D;
     case SDL_SCANCODE_LEFT: case SDL_SCANCODE_KP_4: return 0x4B;
     case SDL_SCANCODE_DOWN: case SDL_SCANCODE_KP_2: return 0x50;

@@ -20,10 +20,10 @@ Measured: two runs of each scenario give byte-identical frames. The runs use `se
 
 | Scenario | What it covers | Frames | Virtual / real time |
 |---|---|---|---|
-| `combat` | intro skip, main menu, Continue, the combat save, Page Up / Down (view modes) | 9 (+9 window) | 47 s / 11 s |
+| `combat` | intro skip, main menu, Continue, the combat save, Numpad 9 / 3 (view modes) | 9 (+9 window) | 47 s / 11 s |
 | `combat-turns` | the combat save, three enemy turns (AI moves and fires), a move order, scrolling | 31 (+31 window) | 115 s / 28 s |
 | `combat-fight` | the combat save, five rounds: Jimmy aims and fires at the enemy in view, then the enemies' turn | 36 (+36 window) | 217 s / 42 s |
-| `zoom` | Combat save, numpad zoom, firing, scrolling, Page Up / Down, enemy turn, zoom limit at the first sector boundary, Insert overview and return, zoom at pointer, Settings | 21 (+21 window) | 90 s / - |
+| `zoom` | Combat save, numpad zoom, firing, scrolling, Numpad 9 / 3, enemy turn, zoom limit at the first sector boundary, Insert overview and return, zoom at pointer, Settings | 21 (+21 window) | 90 s / - |
 | `saves-options` | Change Settings and volume, create a tactical save, load it with F12, cancel Settings Load, and dismiss the F11 overwrite prompt. | 18 (+18 window) | - |
 | `options-screen` | the combat save; the settings screen (OPT): help strip, Real Time off and on, the four tabs, Sound FX with the right button, the Game list scrolled with the arrow keys, QUIT answered NO, DONE, F10, Escape | 15 (+15 window) | 62 s / 47 s |
 | `options-quit` | Open and cancel the Settings Save and Load lists. Click Quit, accept the original exit prompt, and decline “Save day in progress?” to return to the main menu. | 8 (+8 window) | 62 s / 25 s |

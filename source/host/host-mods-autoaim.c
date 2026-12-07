@@ -239,6 +239,35 @@ static uint32_t look_call(HookRegs *r, uint32_t proc, uint32_t a, uint32_t d, ui
     return g.eax;
 }
 
+GUEST_LABEL(loc_17F90); /* native stance animation request */
+GUEST_LABEL(loc_92DCE);
+
+static void request_stance(HookRegs *r, uint32_t merc, int crouch)
+{
+    if (!G8(merc + InUse) || !G8(merc + InSector) || GS8(merc + Life) < 15) return;
+    unsigned state = merc_state(merc);
+    /* Let ongoing actions finish. Idle and weapon-ready poses accept a stance order. */
+    if (state != 4 && state != 5 && state != 27 && state != 31) return;
+    if (crouch == HostCrouchedPose(merc,state) ||
+        (look_call(r, GL(loc_23A34), merc, 0, 0, 0) & 255)) return;
+    if (crouch && !look_call(r, GL(loc_15960), merc, 2, 0, 0)) return;
+    look_call(r, GL(loc_17F90), merc, crouch ? 6 : 7, 1, 0);
+}
+
+void HookStanceKey(HookRegs *r)
+{
+    unsigned leader = G8(GL(loc_284F11));
+    if (leader >= 8 || !G8(GL(loc_92DCC)) || !G8(GL(loc_92DDF)) ||
+        (G8(GL(loc_92DCB)) && G8(GL(loc_92DCE)))) return;
+    int crouch = (r->eax & 255) == 0xf1;
+    request_stance(r, r->esi, crouch);
+    for (unsigned slot = 0; slot < 8; ++slot) {
+        if (slot == leader) continue;
+        uint32_t merc = HostGroupSelectedSoldier(slot);
+        if (merc) request_stance(r, merc, crouch);
+    }
+}
+
 void HookLookCancel(HookRegs *r)
 {
     if (!look_merc) return;

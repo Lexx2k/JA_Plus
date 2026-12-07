@@ -56,7 +56,8 @@ Use the section for the screen you have open. A key can change meaning between t
 | Alt + selected merc click | Toggle crouching. |
 | Hold Ctrl | Force the hand cursor, including on the ground beneath a squad member. Left-click to use the object beneath a squad member. If the tile has nothing to use, the click interacts with the merc. Right-click inspects the tile. |
 | Alt at the screen edge | Permit edge scrolling when Alt Scroll is enabled. |
-| Page Up / Page Down | Cycle forward / backward through sector overview, normal, wide and full layouts. |
+| Page Down / Page Up | Crouch / stand up. With a group selected, all eligible members receive the order together. |
+| Numpad 9 / Numpad 3 | Cycle forward / backward through sector overview, normal, wide and full layouts. |
 | Tab | Switch between normal and the last wide or full view. In sector overview, toggle the automap overlay. |
 | Insert | Show the quick automap for the current sector. |
 | Mouse wheel | Zoom in or out over the tactical field. Keyboard zoom starts unassigned. The widest tactical step fits the sector. One more zoom-out opens the sector overview. Zoom in to return. |

@@ -1562,6 +1562,8 @@
     <Key ID="STR_JAP_BIND_FIELD_SCROLLDOWN"><English>Scroll down</English><German>Nach unten scrollen</German></Key>
     <Key ID="STR_JAP_BIND_FIELD_SCROLLLEFT"><English>Scroll left</English><German>Nach links scrollen</German></Key>
     <Key ID="STR_JAP_BIND_FIELD_SCROLLRIGHT"><English>Scroll right</English><German>Nach rechts scrollen</German></Key>
+    <Key ID="STR_JAP_BIND_FIELD_CROUCH"><English>Crouch</English><German>Hinhocken</German></Key>
+    <Key ID="STR_JAP_BIND_FIELD_STAND"><English>Stand up</English><German>Aufstehen</German></Key>
     <Key ID="STR_JAP_BIND_FIELD_VIEWNEXT"><English>Next view</English><German>Nächste Ansicht</German></Key>
     <Key ID="STR_JAP_BIND_FIELD_VIEWPREV"><English>Previous view</English><German>Vorherige Ansicht</German></Key>
     <Key ID="STR_JAP_BIND_FIELD_VIEW"><English>Switch view</English><German>Ansicht wechseln</German></Key>

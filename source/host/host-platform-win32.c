@@ -265,7 +265,7 @@ void HostLayoutKeyName(unsigned scan, char *out, size_t size)
     if (!GetKeyNameTextA((LONG)(scan << 16),out,(int)size)) out[0] = 0;
 }
 
-static void key_message(UINT vk, UINT scan, int kind, int repeat)
+static void key_message(UINT vk, UINT scan, UINT physical_scan, int kind, int repeat)
 {
     if (!scan) return;
     BYTE state[256];
@@ -275,7 +275,7 @@ static void key_message(UINT vk, UINT scan, int kind, int repeat)
     if (ToAscii(vk, scan, state, &translated, 0) != 1) translated = 0;
     if (vk == VK_ESCAPE) translated = 27;
     if (vk == VK_RETURN) translated = 13;
-    HostOnKey(scan, translated, modifiers, kind, repeat);
+    HostOnKey(physical_scan, translated, modifiers, kind, repeat);
 }
 
 /* ---- the window ------------------------------------------------------------------------------------ */
@@ -364,19 +364,24 @@ static LRESULT CALLBACK window_message(HWND window, UINT message, WPARAM wparam,
     if (event == 2 && (wparam & MK_SHIFT)) event |= HostMouseShift;
     if (event) HostOnMouse(event, (short)LOWORD(lparam), (short)HIWORD(lparam));
     /* Alt + letter (Alt-X exit, Alt-S save, Alt-R restore) and F10 arrive as system keys. */
+    UINT scan = ((unsigned long)lparam >> 16) & 255;
+    UINT physical_scan = scan;
+    if (!(lparam & (1L << 24))) {
+        if (scan == 0x49) physical_scan = KeyNum9;
+        if (scan == 0x51) physical_scan = KeyNum3;
+    }
     BOOL alt_x = message == WM_SYSKEYDOWN && (lparam & (1L << 29)) && wparam >= 'A' && wparam <= 'Z';
     BOOL f10 = message == WM_SYSKEYDOWN && wparam == VK_F10;
     if (message == WM_SYSKEYDOWN && (lparam & (1L << 29)) && !alt_x && !f10)
-        alt_x = KeyUsesSystemChord(((unsigned long)lparam >> 16) & 255,HostKeyModifiers() | 8);
+        alt_x = KeyUsesSystemChord(physical_scan,HostKeyModifiers() | 8);
     if (message == WM_MOUSEWHEEL) {
         HostOnWheel(GET_WHEEL_DELTA_WPARAM(wparam));
         return 0;
     }
     if (message == WM_KEYDOWN && wparam == VK_SNAPSHOT) return 0;
     if (message == WM_KEYDOWN || alt_x || f10) {
-        UINT scan = ((unsigned long)lparam >> 16) & 0xff;
         if (!HostInputTraceReplaying())
-            key_message((UINT)wparam, scan, alt_x ? 1 : f10 ? 2 : 0, (lparam & (1L << 30)) != 0);
+            key_message((UINT)wparam, scan, physical_scan, alt_x ? 1 : f10 ? 2 : 0, (lparam & (1L << 30)) != 0);
         return 0;
     }
     /* TranslateMessage turns Alt + letter into WM_SYSCHAR as well; DefWindowProc would look for a
@@ -569,6 +574,7 @@ void HostDisplayPostKey(unsigned int vk, int alt)
     }
     UINT message = alt ? WM_SYSKEYDOWN : WM_KEYDOWN;
     LPARAM key = 1 | ((LPARAM)scan << 16) | (alt ? (1L << 29) : 0);
+    if (vk == VK_PRIOR || vk == VK_NEXT) key |= 1L << 24;
     PostMessageA(display, message, vk, key);
 }
 

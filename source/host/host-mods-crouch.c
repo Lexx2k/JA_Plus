@@ -145,6 +145,12 @@ static void crouch_row(uint32_t soldier, uint32_t *row)
 void HookCrouchRow(HookRegs *r)
 {
     HOOK_COUNT();
+    /* loc_15BB8 has set the interval for the new row. The outstanding timer
+     * still belongs to the old pose, which can idle for over a second. */
+    unsigned slot = G8(r->esi + 0x17a);
+    if ((slot < 8 || (slot >= 40 && slot < 48)) &&
+        (r->edx == SCRIPT_ROW(6) || r->edx == SCRIPT_ROW(7)))
+        G32(r->esi + 0xb0) = G16(r->esi + 0xd2);
     crouch_row(r->esi, &r->edx);
 }
 

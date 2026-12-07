@@ -65,5 +65,10 @@ jmp loc_501C3
     }
     $source = $source.Insert($dispatch,$jump.Replace("`r`n","`n") + "`nmenu_arrow_${site}:`n")
 }
+# The two new extended commands are consumed in the tactical dispatcher only.
+$anchor = "call loc_560F4`nHOST_HOOK HookGroupFkey"
+if (!$source.Contains($anchor)) { throw 'Missing tactical extended key dispatcher' }
+$source = $source.Replace($anchor, "call loc_560F4`ncmp al, 0xf1`nje tactical_stance_key`ncmp al, 0xf2`njne tactical_other_key`ntactical_stance_key:`nHOST_HOOK HookStanceKey`njmp loc_1409B`ntactical_other_key:`nHOST_HOOK HookGroupFkey")
+$source = "extern _HookStanceKey`n" + $source
 $head = ($sites.Values | Sort-Object -Unique | ForEach-Object { "extern _HookKeys$_" }) -join "`n"
 [IO.File]::WriteAllText($Path,"$head`n$source",[Text.Encoding]::ASCII)

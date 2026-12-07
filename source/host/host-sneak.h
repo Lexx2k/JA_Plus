@@ -8,5 +8,6 @@ void HostSneakLoad(const unsigned char *data, size_t size);
 void HostSneakTick(void);
 int HostSneakIndicator(uint32_t merc);
 int HostGroupMember(uint32_t slot);
+uint32_t HostGroupSelectedSoldier(unsigned slot);
 int HostGroupSneakFollower(unsigned slot, uint16_t destination);
 #endif
