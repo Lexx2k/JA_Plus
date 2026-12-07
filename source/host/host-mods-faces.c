@@ -50,6 +50,7 @@ unsigned char *HostModsInstalledEntry(const char *name, size_t *size);          
 int HostModsReadPng(const char *path, unsigned char *rgba, unsigned room, unsigned *width, unsigned *height);
 unsigned char HostModsNearestColour(const unsigned char *palette, const unsigned char *allowed, const unsigned char *rgb);
 
+static unsigned char custom_face_own[CustomPortraitCount];
 unsigned char guest_face_own[256];                 /* 1: merc has its own MORF<merc>.PCC in guest_face_archive */
 char guest_face_archive[16] = "dat\\" ARCHIVE_NAME; /* opened by the game like dat\mf2.dat (a DOS path) */
 
@@ -194,7 +195,7 @@ static int write_archive(const char *path, const char *name, const struct strip 
     return good;
 }
 
-static void load_face_archive(const char *archive_name, const char *subdir, unsigned first, unsigned end)
+static void load_face_archive(const char *archive_name, const char *subdir, int custom)
 {
     const char *data = HostModsDataDir();
     const char *root = getenv("JA_ASSET_CACHE");
@@ -208,11 +209,15 @@ static void load_face_archive(const char *archive_name, const char *subdir, unsi
     static unsigned char pixels[STRIP_PIXELS];
     unsigned char palette[768];
     unsigned int count = 0, converted = 0;
-    for (unsigned int merc = first; merc < end && count < ARCHIVE_PLACES - 1u; ++merc) {
+    unsigned int slots = custom ? CustomPortraitCount : CustomMercId - FIRST_ADDED_MERC;
+    for (unsigned int slot = 0; slot < slots && count < ARCHIVE_PLACES - 1u; ++slot) {
+        unsigned int merc = custom ? HostCustomPortraitId(slot) : FIRST_ADDED_MERC + slot;
         char path[HOST_MAX_PATH + 64];
         const char *pack = merc < CustomMercId ? HostMercPackShippedFolder(merc) : NULL;
         if (pack) {
             if (host_snprintf(path, sizeof path, "%s" HOST_SEP "portrait-talk.png", pack) < 0) continue;
+        } else if (custom) {
+            if (!HostCustomPortraitPath(path, sizeof path, merc, "-talk")) continue;
         } else if (!have || host_snprintf(path, sizeof path, "%s" HOST_SEP "%u-talk.png", folder, merc) < 0) continue;
         if (!host_path_exists(path)) continue;
         int read = read_indexed(path, pixels, palette);
@@ -236,7 +241,8 @@ static void load_face_archive(const char *archive_name, const char *subdir, unsi
     if (host_snprintf(dat, sizeof dat, "%s" HOST_SEP "DAT", root) >= 0) host_mkdir(dat);
     int written = write_archive(archive, archive_name, strips, count);
     for (unsigned int i = 0; i < count; ++i) {
-        if (written) guest_face_own[strips[i].merc] = 1;
+        if (written && custom) custom_face_own[HostCustomPortraitIndex(strips[i].merc)] = 1;
+        if (written && !custom) guest_face_own[strips[i].merc] = 1;
         free(strips[i].pcx);
     }
     if (written) fprintf(stderr, "Faces: own face animation for %u added mercs (%u converted from colour) in %s (from %s)\n",
@@ -246,9 +252,10 @@ static void load_face_archive(const char *archive_name, const char *subdir, unsi
 void HostModsLoadFaces(void)
 {
     memset(guest_face_own, 0, sizeof guest_face_own);
-    load_face_archive(ARCHIVE_NAME, "", FIRST_ADDED_MERC, CustomMercId);
+    memset(custom_face_own, 0, sizeof custom_face_own);
+    load_face_archive(ARCHIVE_NAME, "", 0);
     /* Each native directory holds 43 entries. Keep every editable roster slot available. */
-    load_face_archive(CUSTOM_ARCHIVE, HOST_SEP "custom", CustomPortraitFirst, CustomPortraitEnd);
+    load_face_archive(CUSTOM_ARCHIVE, HOST_SEP "custom", 1);
 }
 
 /* ---- hooks of patch-faces.ps1 (one HOST_HOOK line each, host-hook.h) ----------------------------
@@ -263,9 +270,10 @@ unsigned int HostCustomMercPortraitAlias(unsigned int merc);
 static void select_face_archive(HookRegs *r, uint32_t *merc)
 {
     unsigned id = HostCustomMercPortraitAlias(*merc);
-    int own = id < sizeof guest_face_own && guest_face_own[id];
+    int own = HostIsCustomPortrait(id) ? custom_face_own[HostCustomPortraitIndex(id)] :
+              id < sizeof guest_face_own && guest_face_own[id];
     /* A missing custom strip still needs a valid entry in the installed MORF archives. */
-    *merc = !own && HostIsCustomPortrait(id) ? (HostIsFemaleCustomPortrait(id) ? 8u : 0u) : id;
+    *merc = !own && HostIsCustomPortrait(id) ? (!HostCustomPortraitMatches(id, 0) ? 8u : 0u) : id;
     if (own) host_strcpy(guest_face_archive, sizeof guest_face_archive,
                          HostIsCustomPortrait(id) ? "dat\\" CUSTOM_ARCHIVE : "dat\\" ARCHIVE_NAME);
     hook_set_flag(r, HOOK_ZF, own);

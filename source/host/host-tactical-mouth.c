@@ -118,12 +118,12 @@ static void build_art(MouthArt *face, unsigned portrait, const uint8_t *native)
 
     char path[HOST_MAX_PATH];
     const char *dir = HostModsDataDir();
-    const char *subdir = HostIsCustomPortrait(portrait) ? "custom" HOST_SEP : "";
     unsigned char rgba[3*Pixels*4];
     unsigned width, height;
     const char *pack = HostMercPackFolder(portrait);
     int have_path = pack ? host_snprintf(path, sizeof path, "%s" HOST_SEP "portrait-mouth.png", pack) >= 0
-                        : dir && host_snprintf(path, sizeof path, "%s" HOST_SEP "portraits" HOST_SEP "%s%u-mouth.png", dir, subdir, portrait) >= 0;
+                        : HostIsCustomPortrait(portrait) ? HostCustomPortraitPath(path, sizeof path, portrait, "-mouth")
+                        : dir && host_snprintf(path, sizeof path, "%s" HOST_SEP "portraits" HOST_SEP "%u-mouth.png", dir, portrait) >= 0;
     if (have_path &&
         host_path_exists(path) && HostModsReadPng(path, rgba, 3*Pixels, &width, &height) == 1 &&
         width == 3*Width && height == Height) {

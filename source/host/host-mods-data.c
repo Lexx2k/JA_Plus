@@ -1027,7 +1027,7 @@ static void load_localized_panels(const unsigned char *installed, size_t install
 }
 
 enum { RosterPortraitSlots = CustomMercId - DATA_FIRST_ADDED_MERC,
-       PortraitSlots = RosterPortraitSlots + CustomPortraitEnd - CustomPortraitFirst };
+       PortraitSlots = RosterPortraitSlots + CustomPortraitCount };
 static int merc_pack_slot(unsigned id);
 static int add_pack_portrait_places(ArchiveEntry *entries, unsigned long *count);
 static void record_pack_portrait_offset(const char *name, unsigned long offset);
@@ -1035,20 +1035,126 @@ static void record_pack_portrait_offset(const char *name, unsigned long offset);
 static int portrait_id_for_slot(int slot)
 {
     return slot < RosterPortraitSlots ? DATA_FIRST_ADDED_MERC + slot :
-           CustomPortraitFirst + slot - RosterPortraitSlots;
+           HostCustomPortraitId(slot - RosterPortraitSlots);
 }
 
-static unsigned char custom_faces[CustomPortraitEnd - CustomPortraitFirst][FACE_WIDTH * FACE_HEIGHT];
-static unsigned char custom_loaded[CustomPortraitEnd - CustomPortraitFirst];
+typedef struct {
+    char stem[CustomPortraitKeySize + 2];
+    int gender;
+    int duplicate;
+} CustomPortrait;
+static CustomPortrait custom_portraits[CustomPortraitCount];
+
+static const char *portrait_key(const CustomPortrait *portrait)
+{
+    return portrait->stem + (portrait->gender >= 0 ? 2 : 0);
+}
+
+static int discover_custom_portrait(const char *name, int is_dir, void *context)
+{
+    int *next = context;
+    size_t length = strlen(name);
+    if (is_dir || length <= 4 || strcmp(name + length - 4, ".png")) return 0;
+    length -= 4;
+    int gender = name[1] == '_' && (name[0] == 'm' || name[0] == 'w') ? name[0] == 'w' : -1;
+    size_t prefix = gender >= 0 ? 2 : 0;
+    if (length <= prefix || length - prefix >= CustomPortraitKeySize) return 0;
+    const char *key = name + prefix;
+    if (strspn(key, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") != length - prefix)
+        return 0;
+    static const char *const companions[] = { "-face", "-mouth", "-talk", "-camo" };
+    for (unsigned i = 0; i < COUNT(companions); ++i) {
+        size_t size = strlen(companions[i]);
+        if (length >= size && !strncmp(name + length - size, companions[i], size)) return 0;
+    }
+
+    unsigned index = CustomPortraitCount;
+    char *end;
+    unsigned long number = strtoul(key, &end, 10);
+    if (end != key && end == name + length && key[0] != '0' && number <= CustomPortraitSlate)
+        index = HostCustomPortraitIndex((unsigned)number);
+
+    for (int i = 0; i < *next; ++i) {
+        CustomPortrait *existing = &custom_portraits[i];
+        if (*existing->stem && strlen(portrait_key(existing)) == length - prefix &&
+            !host_strnicmp(portrait_key(existing), key, length - prefix)) {
+            existing->duplicate = 1;
+            fprintf(stderr, "Custom portraits: duplicate name %s\n", name);
+            return 0;
+        }
+    }
+    if (index >= CustomPortraitCount) {
+        if (*next == CustomPortraitCount) {
+            fprintf(stderr, "Custom portraits: no free slot for %s\n", name);
+            return 0;
+        }
+        index = (unsigned)(*next)++;
+    }
+    CustomPortrait *portrait = &custom_portraits[index];
+    memcpy(portrait->stem, name, length);
+    portrait->stem[length] = '\0';
+    portrait->gender = gender;
+    return 0;
+}
+
+static int compare_custom_portraits(const void *left, const void *right)
+{
+    return host_stricmp(portrait_key(left), portrait_key(right));
+}
+
+static void discover_custom_portraits(void)
+{
+    memset(custom_portraits, 0, sizeof custom_portraits);
+    char folder[HOST_MAX_PATH];
+    const char *data = HostModsDataDir();
+    int next = CustomPortraitLegacyCount;
+    if (data && host_snprintf(folder, sizeof folder, "%s" HOST_SEP "portraits" HOST_SEP "custom", data) >= 0)
+        host_list_dir(folder, "*.png", discover_custom_portrait, &next);
+    qsort(custom_portraits + CustomPortraitLegacyCount, next - CustomPortraitLegacyCount,
+          sizeof custom_portraits[0], compare_custom_portraits);
+}
+
+const char *HostCustomPortraitKey(unsigned id)
+{
+    const CustomPortrait *portrait = HostIsCustomPortrait(id) ? &custom_portraits[HostCustomPortraitIndex(id)] : NULL;
+    return portrait && *portrait->stem && !portrait->duplicate ? portrait_key(portrait) : "";
+}
+
+int HostCustomPortraitFind(const char *key)
+{
+    for (unsigned i = 0; *key && i < CustomPortraitCount; ++i) {
+        unsigned id = HostCustomPortraitId(i);
+        if (HostModsHasCustomPortrait(id) && !host_stricmp(key, HostCustomPortraitKey(id))) return (int)id;
+    }
+    return -1;
+}
+
+int HostCustomPortraitMatches(unsigned id, int gender)
+{
+    if (!HostIsCustomPortrait(id)) return 0;
+    int tag = custom_portraits[HostCustomPortraitIndex(id)].gender;
+    return tag < 0 || tag == (gender == 1);
+}
+
+int HostCustomPortraitPath(char *path, size_t capacity, unsigned id, const char *suffix)
+{
+    const char *data = HostModsDataDir();
+    return data && *HostCustomPortraitKey(id) &&
+           host_snprintf(path, capacity, "%s" HOST_SEP "portraits" HOST_SEP "custom" HOST_SEP "%s%s.png",
+                         data, custom_portraits[HostCustomPortraitIndex(id)].stem, suffix) >= 0;
+}
+
+static unsigned char custom_faces[CustomPortraitCount][FACE_WIDTH * FACE_HEIGHT];
+static unsigned char custom_loaded[CustomPortraitCount];
 
 int HostModsHasCustomPortrait(int id)
 {
-    return HostIsCustomPortrait(id) && custom_loaded[id - CustomPortraitFirst];
+    return HostIsCustomPortrait(id) && custom_loaded[HostCustomPortraitIndex(id)];
 }
 
 void HostModsSelectCustomFace(int id)
 {
-    const unsigned char *face = custom_faces[id - CustomPortraitFirst];
+    const unsigned char *face = custom_faces[HostCustomPortraitIndex(id)];
     unsigned char *cell = guest_extra_faces + RosterPortraitSlots / FACE_COLUMNS * FACE_HEIGHT * FACE_SHEET_WIDTH
                                             + RosterPortraitSlots % FACE_COLUMNS * FACE_WIDTH;
     for (int y = 0; y < FACE_HEIGHT; ++y)
@@ -1085,6 +1191,7 @@ static unsigned char *build_archive(const unsigned char *installed, size_t insta
             break;
         }
     }
+    if (!add_pack_portrait_places(entries, &count)) return NULL;
     for (int slot = 0; slot < PortraitSlots; ++slot) {
         if (!portraits[slot]) continue;
         char name[17];
@@ -1092,13 +1199,18 @@ static unsigned char *build_archive(const unsigned char *installed, size_t insta
         unsigned long at = 0;
         while (at < count && host_stricmp(entries[at].name, name) != 0) ++at;
         if (at == count) {
-            if (count + 1 >= ARCHIVE_PLACES) return NULL;   /* one place is the header */
+            if (count + 1 >= ARCHIVE_PLACES) {
+                if (slot < RosterPortraitSlots) return NULL;
+                fprintf(stderr, "Custom portraits: %s skipped, the main archive is full\n",
+                        HostCustomPortraitKey((unsigned)portrait_id_for_slot(slot)));
+                continue;
+            }
             memcpy(entries[count++].name, name, sizeof name);
         }
+        if (slot >= RosterPortraitSlots) custom_loaded[slot - RosterPortraitSlots] = 1;
         entries[at].data = portraits[slot];
         entries[at].size = (unsigned long)portrait_sizes[slot];
     }
-    if (!add_pack_portrait_places(entries, &count)) return NULL;
     size_t total = ARCHIVE_PLACES * 32;
     for (unsigned long i = 0; i < count; ++i) {
         if (entries[i].size > ARCHIVE_LIMIT - total) return NULL;
@@ -1127,8 +1239,9 @@ static unsigned char *build_archive(const unsigned char *installed, size_t insta
 static int portrait_file(char path[HOST_MAX_PATH], int id, const char *suffix)
 {
     const char *folder = HostModsDataDir();
-    const char *subdir = HostIsCustomPortrait(id) ? "custom" HOST_SEP : "";
-    return folder && host_snprintf(path, HOST_MAX_PATH, "%s" HOST_SEP "portraits" HOST_SEP "%s%d%s.png", folder, subdir, id, suffix) >= 0 &&
+    int found = HostIsCustomPortrait(id) ? HostCustomPortraitPath(path, HOST_MAX_PATH, id, suffix) :
+        folder && host_snprintf(path, HOST_MAX_PATH, "%s" HOST_SEP "portraits" HOST_SEP "%d%s.png", folder, id, suffix) >= 0;
+    return found &&
            host_path_exists(path);
 }
 
@@ -1710,6 +1823,7 @@ static void load_portraits(void)
     char path[HOST_MAX_PATH];
     int count = 0, faces = 0, refused = 0;
     memset(custom_loaded, 0, sizeof custom_loaded);
+    discover_custom_portraits();
     size_t installed_size = 0;
     unsigned char *installed = read_file("DAT" HOST_SEP "MAIN.DAT", ARCHIVE_LIMIT, &installed_size);
     if (installed) {
@@ -1758,7 +1872,7 @@ static void load_portraits(void)
         }
         if (have_small) {
             if (HostIsCustomPortrait(id)) {
-                to_palette(small, FACE_WIDTH * FACE_HEIGHT, &small_colours, custom_faces[id - CustomPortraitFirst]);
+                to_palette(small, FACE_WIDTH * FACE_HEIGHT, &small_colours, custom_faces[HostCustomPortraitIndex(id)]);
                 ++faces;
                 continue;
             }
@@ -1780,10 +1894,10 @@ static void load_portraits(void)
         unsigned char *archive = build_archive(installed, installed_size, portraits, sizes, panels, &size);
         for (int i = 0; i < COUNT(panels); ++i) free(panels[i].data);
         wrote = archive ? publish(GEN_ARCHIVE, archive, size) : "NOT WRITTEN (the installed archive is damaged or full)";
-        if (archive && generated[GEN_ARCHIVE].current) {
-            for (int slot = RosterPortraitSlots; slot < PortraitSlots; ++slot)
-                custom_loaded[slot - RosterPortraitSlots] = portraits[slot] != NULL;
-        } else memset(pack_portrait_offsets, 0, sizeof pack_portrait_offsets);
+        if (!archive || !generated[GEN_ARCHIVE].current) {
+            memset(custom_loaded, 0, sizeof custom_loaded);
+            memset(pack_portrait_offsets, 0, sizeof pack_portrait_offsets);
+        }
         free(archive);
     }
     free(installed);

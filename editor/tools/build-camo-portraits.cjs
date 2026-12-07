@@ -81,9 +81,17 @@ function readPng(file, width, height) {
   return rgb;
 }
 
+function customPortraitName(id) {
+  const folder = path.join(gameData, 'portraits/custom');
+  const matches = [id, 'm_' + id, 'w_' + id].map(stem => stem + '.png')
+    .filter(name => fs.existsSync(path.join(folder, name)));
+  assert.equal(matches.length, 1, 'Expected one custom portrait for ' + id);
+  return matches[0];
+}
+
 function originalSheet(name, stock) {
   const custom = /^custom-(\d+)\.png$/.exec(name);
-  if (custom) return readPng(path.join(gameData, 'portraits/custom', `${custom[1]}.png`), sheetWidth, sheetHeight);
+  if (custom) return readPng(path.join(gameData, 'portraits/custom', customPortraitName(custom[1])), sheetWidth, sheetHeight);
   const dg = /^dg-([a-z0-9-]+)\.png$/.exec(name);
   if (dg) return readPng(path.join(gameData, 'mercs', dg[1], 'portrait.png'), sheetWidth, sheetHeight);
   const base = /^(\d+)-.+\.png$/.exec(name);
@@ -386,7 +394,7 @@ function build(original, output, preview) {
     const suffix = `-${hash.toString(16).padStart(8, '0')}.png`;
     const stem = path.basename(name, '.png');
     let filename = path.join('portraits/camo', stem + suffix);
-    if (stem.startsWith('custom-')) filename = path.join('portraits/custom/camo', stem.slice(7) + suffix);
+    if (stem.startsWith('custom-')) filename = path.join('portraits/custom', customPortraitName(stem.slice(7)).replace(/\.png$/, '-camo.png'));
     if (stem.startsWith('dg-')) filename = path.join('mercs', stem.slice(3), 'portrait-camo' + suffix);
     const rgb = paintSheet(clean, mask, name, totals);
     files.push({ filename: path.join(output, filename), png: rgbPng({ w: sheetWidth, h: sheetHeight, rgb }) });

@@ -17,7 +17,7 @@ const unsigned char *HostModsArchiveEntry(const unsigned char *archive, size_t a
 void HostPreviewPcm(const unsigned char *bytes, unsigned int length, unsigned int rate);
 
 static int selected_portrait = -1, selected_voice = -1;
-static char portrait_entry[4];
+static char portrait_entry[16];
 
 static int is_donor(int id)
 {
@@ -25,29 +25,29 @@ static int is_donor(int id)
 }
 
 /* This list is only for new hires. Saved campaigns may still have a roster portrait. */
-static int portrait_choices(int gender, unsigned char *ids)
+static int portrait_choices(int gender, int *ids)
 {
     int count = 0;
-    for (int id = CustomPortraitFirst; id < CustomPortraitEnd; ++id)
-        if (HostIsFemaleCustomPortrait(id) == (gender == 1) && HostModsHasCustomPortrait(id))
-            ids[count++] = (unsigned char)id;
+    for (unsigned index = 0; index < CustomPortraitCount; ++index) {
+        unsigned id = HostCustomPortraitId(index);
+        if (HostCustomPortraitMatches(id, gender) && HostModsHasCustomPortrait(id))
+            ids[count++] = (int)id;
+    }
     return count;
 }
 
-enum { MaxPortraitChoices = CustomPortraitEnd - CustomPortraitFirst };
-
 int HostCustomMercPortraitStep(int gender, int current_id, int direction)
 {
-    unsigned char ids[MaxPortraitChoices];
+    int ids[CustomPortraitCount];
     int count = portrait_choices(gender, ids);
     for (int i = 0; i < count; ++i)
         if (ids[i] == current_id) return ids[(i + count + (direction < 0 ? -1 : 1)) % count];
-    return count ? ids[0] : -1;
+    return count ? ids[0] : CustomPortraitNone;
 }
 
 int HostCustomMercPortraitNumber(int gender, int id)
 {
-    unsigned char ids[MaxPortraitChoices];
+    int ids[CustomPortraitCount];
     int count = portrait_choices(gender, ids);
     for (int i = 0; i < count; ++i)
         if (ids[i] == id) return i + 1;
@@ -148,7 +148,7 @@ void HookCustomMercFaceByte(HookRegs *r)
            Stock entries 0 and 5 supply rows 10 and 9 respectively. */
         switch (donor) {
         case 200: case 201: case 206: case 209: case 212:
-        case 213: case 214: case 216: case 217: r->esi = 0; break;
+        case 213: case 214: case 216: case 217: case CustomPortraitSlate: r->esi = 0; break;
         default: r->esi = 5; break;
         }
         return;

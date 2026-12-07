@@ -391,8 +391,7 @@ static int camo_path(char path[HOST_MAX_PATH], unsigned portrait, unsigned long 
     const char *data = HostModsDataDir();
     if (!data) return 0;
     if (HostIsCustomPortrait(portrait))
-        return host_snprintf(path, HOST_MAX_PATH, "%s" HOST_SEP "portraits" HOST_SEP "custom" HOST_SEP
-                             "camo" HOST_SEP "%u-%08lx.png", data, portrait, hash) >= 0;
+        return HostCustomPortraitPath(path, HOST_MAX_PATH, portrait, "-camo");
     char folder[HOST_MAX_PATH], pattern[32], name[HOST_MAX_PATH] = {0};
     return host_snprintf(folder, sizeof folder, "%s" HOST_SEP "portraits" HOST_SEP "camo", data) >= 0 &&
            host_snprintf(pattern, sizeof pattern, "%02u-*-%08lx.png", portrait, hash) >= 0 &&

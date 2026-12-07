@@ -562,7 +562,7 @@ static void change_gender(int gender)
     if (form.draft.gender != gender) {
         form.draft.gender = (unsigned char)gender;
         form.draft.voice = (unsigned char)HostCustomMercVoiceStep(gender, -1, 1);
-        form.draft.portrait = (unsigned char)HostCustomMercPortraitStep(gender, -1, 1);
+        form.draft.portrait = HostCustomMercPortraitStep(gender, -1, 1);
     }
 }
 
@@ -600,7 +600,7 @@ static void activate(int id)
         int q = selected_quirk();
         form.draft.quirk = (unsigned char)quirks[(q + QuirkCount + (id == QuirkNext ? 1 : -1)) % QuirkCount].id;
     } else if (id == PortraitPrev || id == PortraitNext)
-        form.draft.portrait = (unsigned char)HostCustomMercPortraitStep(form.draft.gender, form.draft.portrait,
+        form.draft.portrait = HostCustomMercPortraitStep(form.draft.gender, form.draft.portrait,
                                                                          id == PortraitNext ? 1 : -1);
     else if (id == VoicePrev || id == VoiceNext) {
         form.draft.voice = (unsigned char)HostCustomMercVoiceStep(form.draft.gender, form.draft.voice,
@@ -701,7 +701,7 @@ int HostCustomMercCreate(CustomMercDraft *draft)
     memset(&form, 0, sizeof form);
     memset(form.draft.stats, 50, sizeof form.draft.stats);
     form.draft.voice = (unsigned char)HostCustomMercVoiceStep(0, -1, 1);
-    form.draft.portrait = (unsigned char)HostCustomMercPortraitStep(0, -1, 1);
+    form.draft.portrait = HostCustomMercPortraitStep(0, -1, 1);
     form.draft.map_colour = 2;
     form.drag = -1;
     form.preview_request = -2;

@@ -24,8 +24,9 @@ GUEST_LABEL(loc_94452);
 enum { ProfileSize = 90, SoldierSize = 512 };
 /* Explicit values keep the appended save record independent of compiler struct layout. */
 enum { Available = 0, LegacyDeclined = 1, Created = 2, AlreadyHired = 3 };
-static unsigned char offer, portrait, gender;
-static char voice_key[CustomVoiceKeySize];
+static unsigned char offer, gender;
+static int portrait;
+static char voice_key[CustomVoiceKeySize], portrait_key[CustomPortraitKeySize];
 static unsigned char previous_profile[ProfileSize];
 unsigned char guest_custom_merc_active;
 
@@ -38,6 +39,7 @@ static void reset(unsigned char state)
     offer = state;
     portrait = gender = 0;
     memset(voice_key, 0, sizeof voice_key);
+    memset(portrait_key, 0, sizeof portrait_key);
     HostCustomMercSetAppearance(-1, -1);
 }
 
@@ -99,6 +101,8 @@ void HookCustomMercLaptop(HookRegs *r)
     memcpy(voice_key, key, strlen(key) + 1);
     p[78] = CustomMercId;
     portrait = d.portrait;
+    key = HostCustomPortraitKey(portrait);
+    memcpy(portrait_key, key, strlen(key) + 1);
     gender = d.gender;
     guest_custom_merc_active = 1;
     HostCustomMercSetAppearance(portrait, d.voice);
@@ -131,15 +135,16 @@ int HostCustomMercSave(HookRegs *r)
     unsigned char bytes[SaveLength] = {0};
     memcpy(bytes, mark, sizeof mark);
     bytes[8] = offer;
-    bytes[9] = portrait;
+    if (portrait >= 0 && portrait < CustomPortraitNamedFirst) bytes[9] = (unsigned char)portrait;
     /* Byte 10 was a numeric voice in version 1. */
     bytes[11] = gender;
     if (offer == Created) {
         memcpy(bytes + 12, profile(), ProfileSize);
-        bytes[7] = 2;
+        bytes[7] = 3;
     }
     if (!HostCampaignWrite(r, bytes, sizeof bytes)) return 0;
-    return bytes[7] != 2 || HostCampaignWrite(r, (unsigned char *)voice_key, sizeof voice_key);
+    return offer != Created || (HostCampaignWrite(r, (unsigned char *)voice_key, sizeof voice_key) &&
+                               HostCampaignWrite(r, (unsigned char *)portrait_key, sizeof portrait_key));
 }
 
 int HostCustomMercLoad(HookRegs *r)
@@ -147,18 +152,32 @@ int HostCustomMercLoad(HookRegs *r)
     unsigned char bytes[SaveLength];
     reset(Available);
     if (!HostCampaignRead(r, bytes, sizeof bytes) ||
-        memcmp(bytes, mark, 7) || (bytes[7] != 1 && bytes[7] != 2) || bytes[8] > AlreadyHired) return 0;
+        memcmp(bytes, mark, 7) || (bytes[7] < 1 || bytes[7] > 3) || bytes[8] > AlreadyHired) return 0;
     offer = bytes[8] == LegacyDeclined ? Available : bytes[8];
     if (offer != Created) return 1;
-    memcpy(previous_profile, profile(), ProfileSize);
-    memcpy(profile(), bytes + 12, ProfileSize);
     portrait = bytes[9];
     gender = bytes[11];
-    if (bytes[7] == 2) {
+    if (bytes[7] >= 2) {
         if (!HostCampaignRead(r, (unsigned char *)voice_key, sizeof voice_key) ||
             !memchr(voice_key, 0, sizeof voice_key))
             memset(voice_key, 0, sizeof voice_key);
     }
+    if (bytes[7] >= 3) {
+        if (!HostCampaignRead(r, (unsigned char *)portrait_key, sizeof portrait_key) ||
+            !memchr(portrait_key, 0, sizeof portrait_key)) {
+            reset(Available);
+            return 0;
+        }
+        if (*portrait_key) {
+            portrait = HostCustomPortraitFind(portrait_key);
+            if (portrait < 0) portrait = HostCustomMercPortraitStep(gender, -1, 1);
+        }
+    } else {
+        const char *key = HostCustomPortraitKey(portrait);
+        memcpy(portrait_key, key, strlen(key) + 1);
+    }
+    memcpy(previous_profile, profile(), ProfileSize);
+    memcpy(profile(), bytes + 12, ProfileSize);
     profile()[78] = CustomMercId;
     guest_custom_merc_active = 1;
     HostCustomMercSetAppearance(portrait, HostCustomMercFindVoice(gender, voice_key));

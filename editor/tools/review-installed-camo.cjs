@@ -60,11 +60,12 @@ function build(original, output, previousReview) {
   }
 
   const custom = path.join(data, 'portraits/custom');
-  const customNames = fs.readdirSync(custom).filter(name => /^\d+\.png$/.test(name)).sort();
+  const customNames = fs.readdirSync(custom).filter(name => /^(?:[mw]_)?\d+\.png$/.test(name)).sort();
   for (const name of customNames) {
-    const id = path.basename(name, '.png');
-    portraits.push(readData(`custom-${name}`, `custom:${id}`, `Custom #${id}`, 'Custom', stock,
-      hash => path.join(custom, 'camo', `${id}-${hash}.png`)));
+    const stem = path.basename(name, '.png');
+    const id = stem.replace(/^[mw]_/, '');
+    portraits.push(readData(`custom-${id}.png`, `custom:${id}`, `Custom #${id}`, 'Custom', stock,
+      () => path.join(custom, stem + '-camo.png')));
   }
 
   const snapshot = sha(JSON.stringify(portraits.map(({ id, normalSha256, camoSha256 }) =>
