@@ -37,7 +37,7 @@
     <Key ID="STR_JAP_VOICE_DAY_32"><English>"Light's going. Time to head in."</English><German>"Das Licht geht. Zeit, reinzugehen."</German></Key>
   </Package>
   <Package name="BattleScripts">
-    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Yeah, boss?"</English><German>"Ja, Boss?"</German></Key>
+    <Key ID="STR_JAP_VOICE_BATTLE_ATTACK"><English>"Yeah?"</English><German>"Ja?"</German></Key>
     <!-- Short responses. Attack, hit and death use retuned vocal efforts. -->
     <Key ID="STR_JAP_VOICE_BATTLE_OK"><English>"On it."</English><German>"Darauf."</German></Key>
     <Key ID="STR_JAP_VOICE_BATTLE_GOOD"><English>"That'll hold."</English><German>"Das wird reichen."</German></Key>
