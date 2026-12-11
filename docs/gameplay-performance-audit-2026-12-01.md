@@ -88,7 +88,7 @@ On the audit baseline, `HostInitSequence` opened the MIDI player and decoded the
 | `day-1.ogg` | 20.58 MiB | 162.1 ms | 159.2–175.0 ms |
 | `intro-1.ogg` | 36.86 MiB | 281.6 ms | 268.8–288.1 ms |
 
-The remaining timing question is the outgoing fade. The existing `retire_music` synthesizes or copies 33,075 future frames while the music mutex is held. Time that separately with MIDI and HD selected. The prebuffer measurements above exclude this work. [Audio implementation](../source/host/host-audio.c)
+**The outgoing fade is fixed too.** `retire_music` used to synthesize or copy 33,075 future frames while the music mutex was held: 30–45 ms with MIDI, under 1 ms with HD. The old music now goes on playing through its fade in the mixer, block by block, and is freed afterwards. The mixed sound of a replaced, stopped or restarted piece differs from the old build by at most 1 in 16 bits. The fade is still rendered at once when the same MIDI piece restarts or the music changes again within the 0.75 seconds. [Audio implementation](../source/host/host-audio.c)
 
 ### 3. Cover evaluation repeats a costly original path search
 

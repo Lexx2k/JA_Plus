@@ -159,6 +159,7 @@ if (Test-Path -LiteralPath "$patches\patch-portrait-sight.ps1") { & "$patches\pa
 & "$patches\patch-portraitoverlay.ps1"
 & "$patches\patch-portrait-grow.ps1"
 & "$patches\patch-delay.ps1"
+& "$patches\patch-idle-poll.ps1"
 & "$patches\patch-autobandage.ps1"
 & "$patches\patch-patient-duty.ps1"
 & "$patches\patch-swap-mercs.ps1"

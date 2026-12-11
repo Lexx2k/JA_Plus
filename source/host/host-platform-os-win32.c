@@ -18,7 +18,7 @@
 
 #pragma comment(lib, "shell32.lib")
 #pragma comment(lib, "advapi32.lib")
-#pragma comment(lib, "winmm.lib")   /* timeBeginPeriod (JA_PROFILE) */
+#pragma comment(lib, "winmm.lib")   /* timeBeginPeriod */
 
 /* ---- time, process ------------------------------------------------------------------------- */
 
@@ -45,7 +45,13 @@ uint64_t HostOsCounterFrequency(void)
     return frequency;
 }
 
-void HostOsSleep(unsigned int milliseconds) { Sleep(milliseconds); }
+/* Windows' own step is 15.6 ms: the waits of the game (host-delay.c) need single milliseconds. */
+void HostOsSleep(unsigned int milliseconds)
+{
+    static int fine;
+    if (!fine) { fine = 1; timeBeginPeriod(1); }
+    Sleep(milliseconds);
+}
 void HostOsExit(int status) { ExitProcess((UINT)status); }
 unsigned long HostOsLastError(void) { return GetLastError(); }
 unsigned long HostOsProcessId(void) { return GetCurrentProcessId(); }
