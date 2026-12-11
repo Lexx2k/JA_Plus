@@ -640,6 +640,7 @@ void HostDisplayPump(void)
             break;
         case SDL_EVENT_WINDOW_FOCUS_LOST:
             focused = 0;
+            HostOnFocusLost();
             update_pointer_rules();
             break;
         case SDL_EVENT_WINDOW_MOVED:

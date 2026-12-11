@@ -152,6 +152,7 @@ static unsigned int mouse_buttons;
  * dismissal or timeout brings the map back while the button is still down. */
 GUEST_LABEL(loc_92DCC);
 static unsigned notice_buttons;
+static unsigned ignored_buttons;   /* pressed outside the picture: the release is dropped too */
 static int notice_accepts_click, notice_clicked;
 
 void HookNoticeInputOpen(HookRegs *r)
@@ -278,6 +279,8 @@ static void post_probe_events(uint64_t elapsed)
         } else if (strcmp(event->action, "chord") == 0) {
             /* Physical scan and held modifier bits, independent of desktop keyboard state. */
             HostOnKey(event->first, 0, event->second, 0, 0);
+        } else if (strcmp(event->action, "blur") == 0) {
+            HostOnFocusLost();   /* what losing the focus does to held buttons */
         } else if (strcmp(event->action, "close") == 0) {
             HostDisplayPostClose();
         } else if (strcmp(event->action, "wheel") == 0) {
@@ -485,13 +488,53 @@ static int modal_boundary(int64_t coord, int source_size, int output_size)
     return (int)((coord * output_size + source_size - 1) / source_size);
 }
 
+/* The source column of each output column for a 320-wide picture, kept until the width changes: a
+ * 64-bit division per pixel took most of the time of these pictures. NULL without memory. */
+static const int *scale_columns(int width)
+{
+    static int *table, table_width;
+    if (table && table_width == width) return table;
+    int *next = realloc(table, (size_t)width * sizeof *table);
+    if (!next) return NULL;
+    table = next;
+    table_width = width;
+    for (int x = 0; x < width; ++x) table[x] = (int)((int64_t)x * 320 / width);
+    return table;
+}
+
+void HostScaleFrame(uint32_t *out, int stride, int width, int height, const unsigned char *frame, const uint32_t *colours)
+{
+    if (width <= 0 || height <= 0) return;
+    const int *columns = scale_columns(width);
+    int last = -1;
+    for (int y = 0; y < height; ++y, out += stride) {
+        int row = (int)((int64_t)y * 200 / height);
+        if (row == last) {   /* the same frame row again */
+            memcpy(out, out - stride, (size_t)width * sizeof *out);
+            continue;
+        }
+        last = row;
+        const unsigned char *line = frame + row * 320;
+        if (columns) for (int x = 0; x < width; ++x) out[x] = colours[line[columns[x]]];
+        else for (int x = 0; x < width; ++x) out[x] = colours[line[(int64_t)x * 320 / width]];
+    }
+}
+
 static void paint_modal_region(uint32_t *out, const uint32_t *source, int width, int height,
                                int left, int top, int right, int bottom, int mx, int my)
 {
+    const int *columns = scale_columns(width);
+    int last = -1;
     for (int y = top; y < bottom; ++y) {
         int iy = (int)((int64_t)y * 200 / height);
+        if (iy == last) {
+            uint32_t *row = out + (size_t)y * width + left;
+            memcpy(row, row - width, (size_t)MAX(0, right - left) * sizeof *row);
+            continue;
+        }
+        last = iy;
         for (int x = left; x < right; ++x) {
-            int ix = (int)((int64_t)x * 320 / width);
+            int ix = columns ? columns[x] : (int)((int64_t)x * 320 / width);
             uint32_t colour = source[iy * 320 + ix];
             int64_t dx = (int64_t)ix - mx, dy = (int64_t)iy - my;
             if (dx >= 0 && dx <= dy && dy <= 7)
@@ -1065,15 +1108,10 @@ void HostCompose(uint32_t *pixels, int width, int height, int stride)
     int picture_w = picture.right - picture.left, picture_h = picture.bottom - picture.top;
     if (picture_w <= 0 || picture_h <= 0) return;
     const uint32_t *composed = HostComposePicture(picture_w, picture_h);
-    for (int y = 0; y < picture_h; ++y) {
-        uint32_t *out = pixels + (size_t)(picture.top + y) * stride + picture.left;
-        if (composed) {
-            memcpy(out, composed + (size_t)y * picture_w, (size_t)picture_w * 4);
-            continue;
-        }
-        const unsigned char *line = video + (int)((int64_t)y * 200 / picture_h) * 320;
-        for (int x = 0; x < picture_w; ++x) out[x] = palette[line[(int64_t)x * 320 / picture_w]];
-    }
+    uint32_t *out = pixels + (size_t)picture.top * stride + picture.left;
+    if (!composed) HostScaleFrame(out, stride, picture_w, picture_h, video, palette);
+    else for (int y = 0; y < picture_h; ++y)
+        memcpy(out + (size_t)y * stride, composed + (size_t)y * picture_w, (size_t)picture_w * 4);
 }
 
 /* ---- input from the window ------------------------------------------------------------------- */
@@ -1088,7 +1126,6 @@ void HostOnMouse(unsigned int event, int client_x, int client_y)
     event &= ~HostMouseShift;
     unsigned int previous_buttons = mouse_buttons;
     unsigned int previous_x = mouse_x, previous_y = mouse_y;
-    static unsigned int ignored_buttons;
     unsigned int down = event == 2 ? 1u : event == 8 ? 2u : event == 32 ? 4u : 0u;
     unsigned int up = event == 4 ? 1u : event == 16 ? 2u : event == 64 ? 4u : 0u;
     if (up & ignored_buttons) { ignored_buttons &= ~up; return; }
@@ -1169,6 +1206,25 @@ void HostOnMouse(unsigned int event, int client_x, int client_y)
     queue_mouse(event | shift);
     HostInputTraceRecord(input_elapsed(), InputTraceMouse,
                          event | shift, mouse_buttons, mouse_x, mouse_y);
+}
+
+/* Windows sends the release of a held button to the window that has the focus then, so the game
+ * would go on seeing it held. Release it where the pointer is; on the host's own screens at the top
+ * edge, where there is no button, so that nothing is pressed by it. */
+void HostOnFocusLost(void)
+{
+    static const unsigned up[] = { 4, 16, 64 };
+    if (HostInputTraceReplaying()) return;
+    unsigned int y = mouse_y;
+    if (modal_screen()) mouse_y = 0;
+    for (unsigned i = 0; i < COUNT(up); ++i) {
+        if (!(mouse_buttons & (1u << i))) continue;
+        mouse_buttons &= ~(1u << i);
+        queue_mouse(up[i]);
+        HostInputTraceRecord(input_elapsed(), InputTraceMouse, up[i], mouse_buttons, mouse_x, mouse_y);
+    }
+    mouse_y = y;
+    ignored_buttons = 0;
 }
 
 /* The item list of the preparation inventory screen and of the sector stash scrolls with the wheel

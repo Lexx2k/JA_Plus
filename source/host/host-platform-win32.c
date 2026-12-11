@@ -104,6 +104,59 @@ void HostDisplaySavePlacement(void)
     HostOnSavePlacement(&rect, IsZoomed(display) != 0);
 }
 
+/* ---- display scaling (japlus.manifest: per monitor, so every size here is in real pixels) ------- */
+
+typedef UINT (WINAPI *DpiForWindow)(HWND);
+typedef BOOL (WINAPI *AdjustForDpi)(LPRECT, DWORD, BOOL, DWORD, UINT);
+typedef HANDLE (WINAPI *SetThreadDpi)(HANDLE);
+
+/* Windows 10 1607 and later; NULL before that */
+static void *user32(const char *name)
+{
+    return (void *)GetProcAddress(GetModuleHandleA("user32.dll"), name);
+}
+
+static UINT window_dpi(HWND window)
+{
+    DpiForWindow get = (DpiForWindow)user32("GetDpiForWindow");
+    UINT dpi = get ? get(window) : 0;
+    return dpi ? dpi : 96;
+}
+
+/* The window rectangle around a client area, with the frame of a display scaled to dpi. */
+static void frame_rect(RECT *rect, DWORD style, UINT dpi)
+{
+    AdjustForDpi adjust = (AdjustForDpi)user32("AdjustWindowRectExForDpi");
+    if (!adjust || !adjust(rect, style, FALSE, 0, dpi)) AdjustWindowRect(rect, style, FALSE);
+}
+
+/* The borderless window over the whole monitor it is on. */
+static void cover_monitor(HWND window, const RECT *monitor)
+{
+    SetWindowPos(window, HWND_TOP, monitor->left, monitor->top, monitor->right - monitor->left,
+                 monitor->bottom - monitor->top, SWP_FRAMECHANGED | SWP_NOACTIVATE);
+}
+
+static void cover_current_monitor(HWND window)
+{
+    MONITORINFO info = { sizeof info };
+    if (GetMonitorInfoA(MonitorFromWindow(window, MONITOR_DEFAULTTOPRIMARY), &info)) cover_monitor(window, &info.rcMonitor);
+}
+
+/* The window came to a display with another scale: its picture keeps its size in pixels, only the
+ * frame around it changes. */
+static void dpi_changed(HWND window, UINT dpi)
+{
+    if (HostWindowFullscreen()) { cover_current_monitor(window); return; }
+    if (IsZoomed(window) || IsIconic(window)) return;
+    RECT now, wanted;
+    GetWindowRect(window, &now);
+    GetClientRect(window, &wanted);
+    frame_rect(&wanted, (DWORD)GetWindowLongPtrA(window, GWL_STYLE), dpi);
+    SetWindowPos(window, NULL, now.left, now.top, wanted.right - wanted.left, wanted.bottom - wanted.top,
+                 SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
 /* Size and mode from settings.json (host-mods-window.c); returns the show command to use. */
 static UINT window_apply(HWND window, UINT show)
 {
@@ -117,9 +170,7 @@ static UINT window_apply(HWND window, UINT show)
         if (!GetMonitorInfoA(monitor, &info)) return show;
         HostWindowNoteFullscreen(1);
         SetWindowLongPtrA(window, GWL_STYLE, WS_POPUP);
-        SetWindowPos(window, HWND_TOP, info.rcMonitor.left, info.rcMonitor.top,
-                     info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top,
-                     SWP_FRAMECHANGED | SWP_NOACTIVATE);
+        cover_monitor(window, &info.rcMonitor);
         fprintf(stderr, "Window: full screen (borderless) %ld x %ld\n",
                 info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top);
         return SW_SHOW;
@@ -129,7 +180,7 @@ static UINT window_apply(HWND window, UINT show)
          * monitor's work area is moved so that its title bar stays reachable. */
         RECT now, wanted = { 0, 0, width, height };
         GetWindowRect(window, &now);
-        AdjustWindowRect(&wanted, (DWORD)GetWindowLongPtrA(window, GWL_STYLE), FALSE);
+        frame_rect(&wanted, (DWORD)GetWindowLongPtrA(window, GWL_STYLE), window_dpi(window));
         int outer_w = wanted.right - wanted.left, outer_h = wanted.bottom - wanted.top;
         MONITORINFO info = { sizeof info };
         int x = now.left, y = now.top;
@@ -298,6 +349,13 @@ static LRESULT CALLBACK window_message(HWND window, UINT message, WPARAM wparam,
         if (screenshot_hotkey) UnregisterHotKey(window, ScreenshotHotkey);
         screenshot_hotkey = FALSE;
         release_cursor();
+        HostOnFocusLost();
+        break;
+    case WM_DPICHANGED:
+        dpi_changed(window, HIWORD(wparam));
+        return 0;
+    case WM_DISPLAYCHANGE:
+        if (display_shown && HostWindowFullscreen()) cover_current_monitor(window);
         break;
     case WM_MOVE:
     case WM_SIZE:
@@ -410,15 +468,27 @@ int HostDisplayCreate(void)
         fprintf(stderr, "VGA window class failed: %lu\n", GetLastError());
         return 0;
     }
-    RECT size = { 0, 0, 1280, 800 };
-    AdjustWindowRect(&size, WS_OVERLAPPEDWINDOW, FALSE);
     display = CreateWindowA(class_name, HostWindowTitle(), WS_OVERLAPPEDWINDOW,
-                            CW_USEDEFAULT, CW_USEDEFAULT, size.right - size.left, size.bottom - size.top,
-                            NULL, NULL, instance, NULL);
+                            CW_USEDEFAULT, CW_USEDEFAULT, 1280, 800, NULL, NULL, instance, NULL);
     if (!display) {
         fprintf(stderr, "VGA window creation failed: %lu\n", GetLastError());
         return 0;
     }
+    /* The size without any setting grows with the display's scale. */
+    UINT dpi = window_dpi(display);
+    RECT size = { 0, 0, MulDiv(1280, dpi, 96), MulDiv(800, dpi, 96) };
+    frame_rect(&size, WS_OVERLAPPEDWINDOW, dpi);
+    RECT now;
+    GetWindowRect(display, &now);
+    int w = size.right - size.left, h = size.bottom - size.top, x = now.left, y = now.top;
+    MONITORINFO info = { sizeof info };
+    if (GetMonitorInfoA(MonitorFromWindow(display, MONITOR_DEFAULTTOPRIMARY), &info)) {
+        w = min(w, info.rcWork.right - info.rcWork.left);
+        h = min(h, info.rcWork.bottom - info.rcWork.top);
+        x = max(info.rcWork.left, min(x, info.rcWork.right - w));
+        y = max(info.rcWork.top, min(y, info.rcWork.bottom - h));
+    }
+    SetWindowPos(display, NULL, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
     return 1;
 }
 
@@ -450,9 +520,7 @@ void HostDisplayApplySettings(void)
             if (IsZoomed(display)) ShowWindow(display, SW_RESTORE);
             HostWindowNoteFullscreen(1);
             SetWindowLongPtrA(display, GWL_STYLE, WS_POPUP | visible);
-            SetWindowPos(display, HWND_TOP, info.rcMonitor.left, info.rcMonitor.top,
-                         info.rcMonitor.right - info.rcMonitor.left, info.rcMonitor.bottom - info.rcMonitor.top,
-                         SWP_FRAMECHANGED | SWP_NOACTIVATE);
+            cover_monitor(display, &info.rcMonitor);
             fprintf(stderr, "Window: full screen (borderless) from the settings screen\n");
         }
     } else {
@@ -467,7 +535,7 @@ void HostDisplayApplySettings(void)
             SetWindowLongPtrA(display, GWL_STYLE, WS_OVERLAPPEDWINDOW | visible);
         } else if (IsZoomed(display)) ShowWindow(display, SW_RESTORE);
         RECT wanted = { 0, 0, width, height };
-        AdjustWindowRect(&wanted, WS_OVERLAPPEDWINDOW, FALSE);
+        frame_rect(&wanted, WS_OVERLAPPEDWINDOW, window_dpi(display));
         int outer_w = wanted.right - wanted.left, outer_h = wanted.bottom - wanted.top;
         RECT now;
         GetWindowRect(display, &now);
@@ -673,12 +741,16 @@ void HostProgressOpen(void)
     wc.hCursor = LoadCursor(NULL, IDC_WAIT);
     wc.lpszClassName = "JaggedAlliancePrepare";
     RegisterClassA(&wc);
+    /* Windows enlarges this plain window on scaled displays; the game's own is drawn in real pixels. */
+    SetThreadDpi set_dpi = (SetThreadDpi)user32("SetThreadDpiAwarenessContext");
+    HANDLE before = set_dpi ? set_dpi((HANDLE)(intptr_t)-1) : NULL;   /* DPI_AWARENESS_CONTEXT_UNAWARE */
     RECT r = { 0, 0, 460, 96 };
     AdjustWindowRect(&r, WS_CAPTION | WS_SYSMENU, FALSE);
     int w = r.right - r.left, h = r.bottom - r.top;
     progress_window = CreateWindowA(wc.lpszClassName, "Jagged Alliance", WS_CAPTION | WS_SYSMENU | WS_VISIBLE,
                                     (GetSystemMetrics(SM_CXSCREEN) - w) / 2, (GetSystemMetrics(SM_CYSCREEN) - h) / 2, w, h,
                                     NULL, NULL, wc.hInstance, NULL);
+    if (before) set_dpi(before);
 }
 
 void HostProgressClose(void)
@@ -697,15 +769,70 @@ static WAVEHDR headers[BLOCK_COUNT];
 static short blocks[BLOCK_COUNT][MAX_BLOCK * 2];
 static unsigned int block_frames;
 static void (*render_block)(short *out, unsigned int frames);
+static unsigned int output_rate;
 static volatile LONG stopping;
+enum { RetryMs = 1000, StallMs = 2000, MaxCatchUp = 20 };
 
+static void device_close(void)
+{
+    if (!device) return;
+    waveOutReset(device);
+    for (unsigned int i = 0; i < BLOCK_COUNT; ++i)
+        if (headers[i].dwFlags & WHDR_PREPARED) waveOutUnprepareHeader(device, &headers[i], sizeof(headers[i]));
+    waveOutClose(device);
+    device = NULL;
+    ZeroMemory(headers, sizeof(headers));
+}
+
+static MMRESULT device_open(void)
+{
+    WAVEFORMATEX format = { WAVE_FORMAT_PCM, 2, output_rate, output_rate * 4, 4, 16, 0 };
+    MMRESULT result = waveOutOpen(&device, WAVE_MAPPER, &format, (DWORD_PTR)signal_event, 0, CALLBACK_EVENT);
+    if (result != MMSYSERR_NOERROR) {
+        device = NULL;
+        return result;
+    }
+    for (unsigned int i = 0; i < BLOCK_COUNT; ++i) {
+        headers[i].lpData = (char *)blocks[i];
+        headers[i].dwBufferLength = block_frames * 4;
+        result = waveOutPrepareHeader(device, &headers[i], sizeof(headers[i]));
+        if (result != MMSYSERR_NOERROR) {
+            device_close();
+            return result;
+        }
+    }
+    return MMSYSERR_NOERROR;
+}
+
+/* Feeds the device. Without one (none at the start, or it was unplugged) the blocks are mixed and
+ * dropped at the same pace, so that speech and effects still end, and the default device is tried
+ * again every second. */
 static DWORD WINAPI audio_worker(void *context)
 {
     (void)context;
     SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
     unsigned int starvations = 0;
     int started = 0;
+    ULONGLONG moved = GetTickCount64(), retry = moved + RetryMs, silent_since = moved, silent_blocks = 0;
     while (!InterlockedCompareExchange(&stopping, 0, 0)) {
+        ULONGLONG now = GetTickCount64();
+        if (!device) {
+            if (now >= retry) {
+                if (waveOutGetNumDevs() && device_open() == MMSYSERR_NOERROR) {
+                    fprintf(stderr, "Native audio output opened again\n");
+                    started = 0;
+                    moved = now;
+                    continue;
+                }
+                retry = now + RetryMs;
+            }
+            ULONGLONG due = (now - silent_since) * output_rate / 1000 / block_frames;
+            if (due > silent_blocks + MaxCatchUp) silent_blocks = due - MaxCatchUp;   /* the computer slept */
+            for (; silent_blocks < due; ++silent_blocks) render_block(blocks[0], block_frames);
+            WaitForSingleObject(signal_event, 12);
+            continue;
+        }
+        MMRESULT failure = MMSYSERR_NOERROR;
         unsigned int queued = 0;
         for (unsigned int i = 0; i < BLOCK_COUNT; ++i)
             if (headers[i].dwFlags & WHDR_INQUEUE) ++queued;
@@ -717,9 +844,17 @@ static DWORD WINAPI audio_worker(void *context)
             render_block(blocks[i], block_frames);
             MMRESULT result = waveOutWrite(device, header, sizeof(*header));
             if (result != MMSYSERR_NOERROR) {
-                fprintf(stderr, "Native audio submission failed (%u)\n", result);
-                return 1;
+                failure = result;
+                break;
             }
+            moved = now;
+        }
+        if (failure != MMSYSERR_NOERROR || now - moved > StallMs) {
+            fprintf(stderr, "Native audio output lost (%u), looking for a device\n", failure);
+            device_close();
+            retry = silent_since = now;
+            silent_blocks = 0;
+            continue;
         }
         started = 1;
         WaitForSingleObject(signal_event, 12);
@@ -731,31 +866,16 @@ int HostAudioOpen(unsigned int rate, unsigned int frames, void (*render)(short *
 {
     if (frames > MAX_BLOCK) return 0;
     block_frames = frames;
+    output_rate = rate;
     render_block = render;
     InterlockedExchange(&stopping, 0);
     signal_event = CreateEventW(NULL, FALSE, FALSE, NULL);
     if (!signal_event) return 0;
-    WAVEFORMATEX format = { WAVE_FORMAT_PCM, 2, rate, rate * 4, 4, 16, 0 };
-    MMRESULT result = waveOutOpen(&device, WAVE_MAPPER, &format, (DWORD_PTR)signal_event, 0, CALLBACK_EVENT);
-    if (result != MMSYSERR_NOERROR) {
-        fprintf(stderr, "Native audio device unavailable (%u)\n", result);
-        device = NULL;
-        HostAudioClose();
-        return 0;
-    }
-    for (unsigned int i = 0; i < BLOCK_COUNT; ++i) {
-        headers[i].lpData = (char *)blocks[i];
-        headers[i].dwBufferLength = frames * 4;
-        result = waveOutPrepareHeader(device, &headers[i], sizeof(headers[i]));
-        if (result != MMSYSERR_NOERROR) {
-            fprintf(stderr, "Native audio buffer preparation failed (%u)\n", result);
-            HostAudioClose();
-            return 0;
-        }
-    }
+    MMRESULT result = device_open();
     audio_thread = CreateThread(NULL, 0, audio_worker, NULL, 0, NULL);
     if (!audio_thread) { HostAudioClose(); return 0; }
-    fprintf(stderr, "Native Windows audio output opened at %u Hz\n", rate);
+    if (result == MMSYSERR_NOERROR) fprintf(stderr, "Native Windows audio output opened at %u Hz\n", rate);
+    else fprintf(stderr, "Native audio device unavailable (%u), waiting for one\n", result);
     return 1;
 }
 
@@ -768,16 +888,9 @@ void HostAudioClose(void)
         CloseHandle(audio_thread);
         audio_thread = NULL;
     }
-    if (device) {
-        waveOutReset(device);
-        for (unsigned int i = 0; i < BLOCK_COUNT; ++i)
-            if (headers[i].dwFlags & WHDR_PREPARED) waveOutUnprepareHeader(device, &headers[i], sizeof(headers[i]));
-        waveOutClose(device);
-        device = NULL;
-    }
+    device_close();
     if (signal_event) CloseHandle(signal_event);
     signal_event = NULL;
-    ZeroMemory(headers, sizeof(headers));
 }
 
 struct HostThread {

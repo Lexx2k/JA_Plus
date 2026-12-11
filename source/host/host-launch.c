@@ -77,6 +77,7 @@ const char *HostSettingsDir(void);  /* host-mods-window.c */
 int HostSavesPrepare(void);         /* host-mods-saves.c */
 
 #define KEEP_SESSIONS   20
+#define KEEP_SNAPSHOTS  3       /* save snapshots for replay (about 35 MB each), this session's included */
 #define VGA_RETRIES     8
 #define EXIT_VGA        102
 #define SECTOR          2048u
@@ -280,18 +281,20 @@ static int remove_entry(const char *name, int is_dir, void *context)
 }
 
 /* Keeps the newest `keep` sessions: ja-<stamp>.log and everything named ja-<stamp>.log.* (input
- * recording, its .saves snapshot folder, replay folders). */
-static void prune_sessions(const char *dir, int keep)
+ * recording, its .saves snapshot folder, replay folders). Sessions older than the newest `snapshots`
+ * keep their small files only. */
+static void prune_sessions(const char *dir, int keep, int snapshots)
 {
     static char names[512][HOST_PATH];
     static char *order[512];
     NameList list = { names, order, 0, 512 };
     if (!HostPathList(dir, "ja-*.log", collect_log, &list)) return;
     qsort(order, list.count, sizeof order[0], compare_names);
-    for (int i = keep; i < list.count; ++i) {
+    for (int i = snapshots; i < list.count; ++i) {
         char path[HOST_PATH], pattern[HOST_PATH];
-        if (join(path, dir, order[i])) HostPathDeleteForce(path);
-        if (snprintf(pattern, HOST_PATH, "%s.*", order[i]) >= HOST_PATH) continue;
+        int drop = i >= keep;
+        if (drop && join(path, dir, order[i])) HostPathDeleteForce(path);
+        if (snprintf(pattern, HOST_PATH, drop ? "%s.*" : "%s.input.saves*", order[i]) >= HOST_PATH) continue;
         Removal removal = { dir };
         HostPathList(dir, pattern, remove_entry, &removal);
     }
@@ -359,7 +362,7 @@ static int open_log(void)
     HostOsLocalTime(&t);
     char debug_log[HOST_PATH];
     int archived = join(debug_log, exe_dir, "debug.log") && archive_previous(debug_log, dir);
-    prune_sessions(dir, KEEP_SESSIONS - 1);
+    prune_sessions(dir, KEEP_SESSIONS - 1, KEEP_SNAPSHOTS - 1);
     int console = debug_console_wanted();
     char console_note[160] = "";
     int opened = 0;

@@ -161,6 +161,8 @@ const uint32_t *HostPalette(void);     /* 256 entries 0x00RRGGBB */
  * is not just the frame scaled (zoomed-out map, bullet tracer): picture_w x picture_h pixels,
  * 0x00RRGGBB. NULL: show the frame scaled to the picture (nearest pixel). */
 const uint32_t *HostComposePicture(int picture_w, int picture_h);
+/* The 320 x 200 frame scaled to width x height, nearest pixel (stride in pixels). */
+void HostScaleFrame(uint32_t *out, int stride, int width, int height, const unsigned char *frame, const uint32_t *colours);
 /* Scale a 320 x 200 modal picture and draw its software pointer. */
 const uint32_t *HostModalPicture(const uint32_t *source, unsigned revision, int mx, int my, int width, int height);
 /* The whole client area as shown (bars, picture) into pixels (stride in pixels). */
@@ -170,6 +172,7 @@ const char *HostWindowTitle(void);     /* the game window's title, with the vers
 /* Input, in client pixels; event bits 1 move, 2/4 left down/up, 8/16 right, 32/64 middle. */
 enum { HostMouseShift = 128 }; /* Shift held at button-down, in a live or recorded event */
 void HostOnMouse(unsigned int event, int client_x, int client_y);
+void HostOnFocusLost(void);            /* another window gets the button releases from now on */
 void HostOnWheel(int delta);           /* 120 per notch, positive away from the player */
 /* A key: PC scan code (set 1), the character it types (0 none), modifier bits as the BIOS keeps
  * them (1 right shift, 2 left shift, 4 ctrl, 8 alt, 16 scroll, 32 num, 64 caps lock), kind 0

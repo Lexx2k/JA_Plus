@@ -693,11 +693,7 @@ const uint32_t *HostPortraitPaint(int width, int height, const unsigned char *fr
         memcpy(memory_pixels, under, (size_t)width * height * sizeof *memory_pixels);
     } else {
         /* the frame scaled to the nearest pixel, as the core shows it */
-        for (int y = 0; y < height; ++y) {
-            const unsigned char *line = frame + (int)((int64_t)y * FrameHeight / height) * FrameWidth;
-            uint32_t *out = memory_pixels + (size_t)y * width;
-            for (int x = 0; x < width; ++x) out[x] = palette[line[(int64_t)x * FrameWidth / width]];
-        }
+        HostScaleFrame(memory_pixels, width, width, height, frame, palette);
     }
     Pointer pointer;
     read_pointer(&pointer,0);

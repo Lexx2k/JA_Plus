@@ -590,7 +590,8 @@ static int fd_err = -1, fd_out = -1;   /* the descriptors on the log or the cons
 int HostOsOpenLog(const char *path, int console, int console_hidden, char *note, size_t note_size)
 {
     SECURITY_ATTRIBUTES inherit = { sizeof inherit, NULL, TRUE };
-    log_handle = CreateFileA(path, FILE_APPEND_DATA | SYNCHRONIZE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+    /* no FILE_SHARE_DELETE: a second game must not move this one's debug.log into logs\ */
+    log_handle = CreateFileA(path, FILE_APPEND_DATA | SYNCHRONIZE, FILE_SHARE_READ | FILE_SHARE_WRITE,
                              &inherit, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, NULL);
     if (log_handle == INVALID_HANDLE_VALUE) return 0;
     HANDLE first = log_handle, second;

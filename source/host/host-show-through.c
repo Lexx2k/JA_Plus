@@ -333,24 +333,28 @@ uint32_t HostShowThroughBlend(size_t at, unsigned char index, const uint32_t *pa
     return flags & LayerCovered ? half(rgb, palette[index]) : rgb;
 }
 
-/* 1x: the frame shows the view 1:1 at the view's place. Is the overlay still the frame's? (Most of
-   its pixels still show the scenery it was made over; another screen or a stale pass does not.) */
-static int plain_place(const Covered *c, const unsigned char *frame, int *fx, int *fy)
+/* 1x: the frame shows the view 1:1 at the view's place. 0: the pixel is outside it. */
+static int plain_in_view(const Covered *c, int *fx, int *fy)
 {
     *fx = shown_left + c->x - ViewLeft;
     *fy = shown_top + c->y - ViewTop;
-    if (c->x < ViewLeft || c->y < ViewTop || c->x - ViewLeft >= shown_width || c->y - ViewTop >= shown_height ||
-        *fx < 0 || *fy < 0 || *fx >= 320 || *fy >= 200)
-        return 0;
-    return frame[*fy * 320 + *fx] == c->scene;
+    return c->x >= ViewLeft && c->y >= ViewTop && c->x - ViewLeft < shown_width && c->y - ViewTop < shown_height &&
+           *fx >= 0 && *fy >= 0 && *fx < 320 && *fy < 200;
 }
+
+/* Is the overlay still the frame's? (Most of its pixels in the view still show the scenery it was
+   made over; another screen or a stale pass does not. Soldiers outside the view do not count.) */
 
 int HostShowThroughPlainReady(const unsigned char *frame)
 {
     if (!shown_count || HostZoomTacticalMode(frame) <= 0) return 0;
-    int fitting = 0, fx, fy;
-    for (int i = 0; i < shown_count; ++i) fitting += plain_place(&shown[i], frame, &fx, &fy);
-    return fitting * 4 >= shown_count * 3;
+    int fitting = 0, visible = 0, fx, fy;
+    for (int i = 0; i < shown_count; ++i) {
+        if (!plain_in_view(&shown[i], &fx, &fy)) continue;
+        ++visible;
+        fitting += frame[fy * 320 + fx] == shown[i].scene;
+    }
+    return visible && fitting * 4 >= visible * 3;
 }
 
 /* Over the window picture (the frame scaled to width x height, nearest pixel). */
@@ -359,7 +363,7 @@ void HostShowThroughPlain(uint32_t *pixels, int width, int height, const unsigne
     int fx, fy;
     for (int i = 0; i < shown_count; ++i) {
         const Covered *c = &shown[i];
-        if (!plain_place(c, frame, &fx, &fy)) continue;
+        if (!plain_in_view(c, &fx, &fy) || frame[fy * 320 + fx] != c->scene) continue;
         uint32_t colour = soldier_rgb(palette[c->colour], c->flags);
         if (c->flags & LayerCovered) colour = half(colour, palette[c->scene]);
         int left = (int)(((int64_t)fx * width + 319) / 320), top = (int)(((int64_t)fy * height + 199) / 200);

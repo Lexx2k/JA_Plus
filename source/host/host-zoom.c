@@ -482,11 +482,7 @@ static const uint32_t *tracer_plain(int width, int height, const unsigned char *
         plain_height = plain_pixels ? height : 0;
         if (!plain_pixels) return NULL;
     }
-    for (int y = 0; y < height; ++y) { /* the frame scaled to the nearest pixel (StretchDIBits did this) */
-        const unsigned char *line = frame + (int)((int64_t)y * FrameHeight / height) * FrameWidth;
-        uint32_t *out = plain_pixels + (size_t)y * width;
-        for (int x = 0; x < width; ++x) out[x] = palette[line[(int64_t)x * FrameWidth / width]];
-    }
+    HostScaleFrame(plain_pixels, width, width, height, frame, palette); /* as StretchDIBits did */
     if (shine) HostShowThroughPlain(plain_pixels, width, height, frame, palette);
     for (int n = 0; n < count; ++n) {
         const TracerLine *line = &lines[n];
@@ -1032,9 +1028,16 @@ void HostWaitForTacticalFrame(void)
     field_geometry_set = 0;
 }
 
+int HostOptionsScreenVisible(void);
+int HostOptionsQuestionVisible(void);
+int HostCustomMercVisible(void);
+
 int HostTacticalFramePending(void)
 {
     if (!waiting_for_field) return 0;
+    /* A settings screen opened before the first map frame is drawn by the host itself: show it now,
+     * and go on waiting for the map when it closes. */
+    if (HostOptionsScreenVisible() || HostOptionsQuestionVisible() || HostCustomMercVisible()) return 0;
     if (!HostWindowFullscreen()) {
         waiting_for_field = 0;
         return 0;

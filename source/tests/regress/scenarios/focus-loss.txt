@@ -1,0 +1,29 @@
+# save combat-1
+# windows
+# The window loses the focus while the left button is held on the map and on the settings screen's
+# QUIT button: the game sees the button released, and QUIT is not pressed by it. Frames 2 and 3 are
+# the same but for the pointer, frame 5 shows no question.
+1900 key 27 0
+4200 key 27 0
+6700 key 27 0
+10000 move 190 148
+10300 down 190 148
+10450 up 190 148
+26000 move 300 200
+26500 capture 1 0
+27000 down 300 200
+27400 move 380 260
+27800 capture 2 0
+28000 blur 0 0
+28400 move 400 280
+28800 capture 3 0
+30000 key 121 0
+32000 move 400 367
+32300 down 400 367
+32600 capture 4 0
+32800 blur 0 0
+33200 move 200 330
+33600 capture 5 0
+34000 up 400 367
+34500 capture 6 0
+36000 close 0 0
