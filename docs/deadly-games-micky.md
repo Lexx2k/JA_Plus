@@ -85,7 +85,7 @@ Routines `loc_BFCA8` (713 instructions), `loc_BFA38`, `loc_BFB8C`, `loc_BF4D0`, 
 - **Refused**: while a bid is pending ("Micky is quite busy at this time..."); items without a price; damaged below 10 %; items with something attached or a vest with filled pockets (he wants it "one piece at a time"); items he has no demand for this mission. C
 - **Demand** (`loc_BF4D0`, rolled per mission for every priced item, stored in `loc_2D3D34`): 20 % no demand; otherwise 75-125 % the first time, later the old value +/-25, kept within 50-200 %. C
 - **His valuation** (`loc_BFA38`): per unit, price x max(75 - glut, 10) % x condition % x demand %, where glut = (units he already holds + units in this sale) x 10 / price class; 10 % off in one further case (line 205 of his text: the gun is jammed). Rounded as above.
-- **Haggling**: he opens at 50 % of his valuation and will go to 90-110 % of it. The player names a price in a dialog (`loc_BF6B4`, art `HAGBRUSH.PCC`); Micky accepts, raises his offer, makes a final offer, or loses patience (counter `loc_2D3F01`; where it starts was not found) and walks away for the rest of the mission.
+- **Haggling** (in Plus, Enter takes ACCEPT / OFFER and Esc CANCEL, as in the bid panel): he opens at 50 % of his valuation and will go to 90-110 % of it. The player names a price in a dialog (`loc_BF6B4`, art `HAGBRUSH.PCC`); Micky accepts, raises his offer, makes a final offer, or loses patience (counter `loc_2D3F01`; where it starts was not found) and walks away for the rest of the mission.
 - **Result** (`loc_BFB8C`): cash added, the item removed, and Micky's stock of that item raised. That stock makes him pay less for more of the same and sell that item cheaper later (2.2 steps 1 and 9).
 
 ### 2.5 Presentation

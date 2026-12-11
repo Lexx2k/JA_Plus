@@ -23,6 +23,7 @@
 #include <string.h>
 #include "host-sys.h"
 #include "host-expanded-roster.h"
+#include "host-custom-merc.h"
 
 #define QUIRK_MERCS 256
 #define PROFILE_SIZE 90
@@ -55,6 +56,7 @@ void HostModsLoadQuirks(void)
     }
     fclose(file);
     if (nonzero) memcpy(guest_likes, likes, count);
+    guest_likes[CustomMercId] = 99;   /* his reserved record holds 0, which would be Needle */
     if (getenv("JA_QUIRK_LOG")) fprintf(stderr, "QUIRKS likes: %u profiles read, %s\n", count, nonzero ? "using byte 79" : "byte 79 empty, nobody likes anybody");
 }
 

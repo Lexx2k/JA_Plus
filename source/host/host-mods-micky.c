@@ -1661,7 +1661,14 @@ static int haggle_dialog(const char *question, int amount, int his_offer, int hi
     show(work, DialogX, DialogY, PanelW, DialogH);
     while (result == -2) {
         G(F_POLL, 0, 0, 0, 0);
-        if (!(V32(P_BUTTONS) & 1)) continue;
+        if (G(F_KEY, 0, 0, 0, 0)) {   /* Escape = CANCEL, Enter = ACCEPT / OFFER, as in the bid panel */
+            KeyTranslateGuest(KeysAmount);
+            int key = (int)(G(F_GETKEY, 0, 0, 0, 0) & 0xff);
+            if (!key) G(F_GETKEY, 0, 0, 0, 0);
+            else if (key == 0x1b) result = -1;
+            else if (key == 0x0d) result = amount;
+        }
+        if (result != -2 || !(V32(P_BUTTONS) & 1)) continue;
         for (int b = 0; b < buttons; ++b) {
             if (!hag_in(b)) continue;
             G(F_CLICK, 0, 0, 0, 0);

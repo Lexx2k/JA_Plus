@@ -1432,7 +1432,7 @@ static int saves_quiet;                         /* 1 = do not ask "Save day in p
 enum { ExitSaveIdle, ExitSaveWriting, ExitSaveFailed, ExitSaveStored };
 static int exit_save;
 unsigned HostDosWriteFailures(void);
-static unsigned exit_write_failures;
+static unsigned write_failures;                  /* HostDosWriteFailures() when the save now running began */
 static HostFileInfo before;                     /* quick.sav before the game's save */
 static int before_exists;
 static int office_store;                        /* the slot the office save being written goes into */
@@ -1505,6 +1505,25 @@ static int load_on_tactical(int slot)
     G8(GL(loc_92E75)) = 0;
     G8(GL(loc_92E74)) = 1; /* "abort this day": back to the office, which reads OFFICE.SAV */
     return 0;
+}
+
+/* Draw the map view again: the game leaves its "Saving..." box on it, which would show through
+ * the translucent message box. */
+static void redraw_map(const HookRegs *r)
+{
+    HookRegs view = *r;
+    G8(GL(loc_93DBE)) = 1;
+    view.eax = G8(GL(loc_92DD4));
+    saves_game(&view, GL(loc_1CB78));
+}
+
+/* The game's own message box (tactical and office): waits for a key or click. */
+static void save_failed_message(const HookRegs *r, int tactical)
+{
+    HookRegs message = *r;
+    if (tactical) redraw_map(r);
+    message.eax = guest_addr(HostText("STR_JAP_SAVES_FAILED", "The game could not be saved!"));
+    saves_game(&message, GL(loc_27D24));
 }
 
 /* Regular tactical saves obey the campaign setting. The original exit sequence offers
@@ -1596,6 +1615,7 @@ void HookSavesBefore(HookRegs *r)
     char path[HOST_MAX_PATH];
     HOOK_COUNT();
     (void)r;
+    write_failures = HostDosWriteFailures();
     before_exists = in_root(path, "quick.sav") && host_file_info(path, &before);
 }
 
@@ -1608,17 +1628,27 @@ void HookSavesAfter(HookRegs *r)
     HOOK_COUNT();
     r->eflags &= ~(uint32_t)(HOOK_CF | HOOK_AF | HOOK_SF | HOOK_OF);
     r->eflags |= HOOK_ZF | HOOK_PF;
-    /* A failed open or fclose leaves its error in eax. The previous working copy
-     * may still exist and must never be published as a new save. */
-    if (r->eax != 0 || exit_save == ExitSaveFailed ||
-        (exit_save == ExitSaveWriting && HostDosWriteFailures() != exit_write_failures)) return;
-    if (!in_root(path, "quick.sav") || !host_file_info(path, &after)) return;
+    /* A failed open or fclose leaves its error in eax, a full disk is only counted. The previous
+     * working copy may still exist and must never be published as a new save. HostSavesWriteOnQuit
+     * reports its own failures. */
+    if (r->eax != 0 || exit_save == ExitSaveFailed || HostDosWriteFailures() != write_failures) {
+        fprintf(stderr, "Tactical save failed (%d, %u failed writes): no slot was changed\n", (int)r->eax,
+                HostDosWriteFailures() - write_failures);
+        if (exit_save == ExitSaveIdle) save_failed_message(r, 1);
+        return;
+    }
+    if (!in_root(path, "quick.sav")) return;
+    if (!host_file_info(path, &after)) {
+        if (saves_quiet && exit_save == ExitSaveIdle) save_failed_message(r, 1);
+        return;
+    }
     /* the player answered "no" (a save that asked nothing is copied even when the time is
      * unchanged: the clock may be coarse, FAT or seconds only) */
     if (!saves_quiet && before_exists && before.modified == after.modified &&
         (uint32_t)before.size == (uint32_t)after.size) return;
     int stored = store_current(saves_target ? saves_target : QuickSlot, KindTactical, root(), G8(GL(loc_22A039)));
     if (exit_save == ExitSaveWriting && stored) exit_save = ExitSaveStored;
+    if (exit_save == ExitSaveIdle && !stored) save_failed_message(r, 1);
 }
 
 
@@ -1626,7 +1656,6 @@ int HostSavesWriteOnQuit(const HookRegs *r)
 {
     HookRegs save = *r;
     exit_save = ExitSaveWriting;
-    exit_write_failures = HostDosWriteFailures();
     saves_quiet = 1;    /* the player has just answered the native save question */
     saves_game(&save, GL(loc_2D880));
     saves_quiet = 0;
@@ -1634,6 +1663,7 @@ int HostSavesWriteOnQuit(const HookRegs *r)
     exit_save = ExitSaveIdle;
     if (!stored) {
         char error[128];
+        redraw_map(r);
         host_snprintf(error, sizeof error, (const char *)guest_ptr(GL(loc_99687)), "QUICK.SAV");
         save.eax = guest_addr(error);
         saves_game(&save, GL(loc_27D24));
@@ -1743,8 +1773,12 @@ void HookSavesOffice(HookRegs *r)
     if (mode == SaveMode) {
         /* Keep the previous failed save through a cancelled picker. Start a new guest write
          * with a clean temporary so its post-save hook cannot publish stale bytes. */
-        if (!in_root(file, office_temp) || (exists(file) && !host_delete_file(file))) return;
+        if (!in_root(file, office_temp) || (exists(file) && !host_delete_file(file))) {
+            save_failed_message(r, 0);
+            return;
+        }
         office_store = slot;
+        write_failures = HostDosWriteFailures();
     } else {
         struct Slot saved = read_slot(picked_campaign, slot);
         if (!saved.filled) return;
@@ -1763,11 +1797,13 @@ void HookSavesOfficeStored(HookRegs *r)
 {
     char file[HOST_MAX_PATH];
     HOOK_COUNT();
-    (void)r;
     int slot = office_store;
     office_store = 0;
     if (!slot || !in_root(file, office_temp)) return;
-    if (store_current(slot, KindOffice, file, 0)) host_delete_file(file);
+    unsigned failed = HostDosWriteFailures() - write_failures;
+    if (failed) fprintf(stderr, "Office save failed (%u failed writes): no slot was changed\n", failed);
+    if (!failed && store_current(slot, KindOffice, file, 0)) host_delete_file(file);
+    else save_failed_message(r, 0);
 }
 
 /* Alt-S in the office, before the save button's code (loc_4F1CA): quicksave without the list. */

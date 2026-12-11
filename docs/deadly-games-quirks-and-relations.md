@@ -97,7 +97,7 @@ The port:
 | Who reacts to a death | team, present, not out, not dying, life ≥ 15, likes him | on the team (+0x182), not dying (+0x188), life ≥ 15, likes him, has rel 1. "Present" and "not out" have no identified counterpart and are dropped (adapted) |
 | When the line is spoken | queued, 5000 ms | queued with the game's own queue `loc_1B2A4` (DG `loc_21FB8`), delay 0 like the game's other queued lines (adapted) |
 | Trigger for the 25 % | let go before byte 102 missions → refuses to return | let go and takes offence: the place where `loc_5097C` sets profile byte 61 "refuses to return" (the game's own rule, soldier +0x19D = 0); our profile has no byte 102 (adapted) |
-| 25 % | +25 % of the base fee to the demand while the flag is set | profile fee +25 % once per merc and session (exact amount; the "once" flag is not saved) |
+| 25 % | +25 % of the base fee to the demand while the flag is set | profile fee +25 % once per merc and campaign (exact amount; the "once" flag is saved, see `savegame-format.md`). A liker on the team also gets it on his contract salary (soldier +0x110), because the game copies that over the profile fee at every end of day (`loc_65B40`) |
 | Liker on the team | complains (3 / 4) until paid | complains once at the next end of day with the game's complaint 2 (turnover) and its own raise talk; the raise asked follows the game's raise rules, not exactly 25 % (adapted) |
 | Liker not on the team | refuses at A.I.M. (lines 4 / 5) | hires at the 25 % higher fee (adapted: our A.I.M. hires at the profile fee) |
 

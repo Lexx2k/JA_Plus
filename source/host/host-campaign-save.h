@@ -18,6 +18,10 @@ int HostLockDamageLoad(HookRegs *r, uint32_t length);
 void HostWpnVegReset(void);
 void HostWpnVegSave(HookRegs *r);
 void HostWpnVegLoad(HookRegs *r, uint32_t length);
+#define CampaignRelMark "JARELAT\x01"
+void HostRelVoicesReset(void);
+void HostRelVoicesSave(HookRegs *r);
+int HostRelVoicesLoad(HookRegs *r, uint32_t length);
 int HostCustomMercSave(HookRegs *r);
 int HostCustomMercLoad(HookRegs *r);
 #endif

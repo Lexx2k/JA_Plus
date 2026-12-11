@@ -38,6 +38,7 @@
 #include "host-merc-packs.h"
 #include "host-custom-merc.h"
 #include "host-expanded-roster.h"
+#include "host-campaign-save.h"
 
 #define MERCS          256u
 #define REL_LINES      4u
@@ -71,12 +72,42 @@ static uint32_t warned_shooter, warned_origin, warned_target;
 static int warning_height = -1;
 static int warning_speaking;
 
-/* Loading a campaign clears raises and complaints from the previous session. */
+/* A new or loaded campaign starts without the raises and complaints of the previous one. */
 void HostRelVoicesReset(void)
 {
     warned_shooter = 0;
     memset(raised, 0, sizeof raised);
     memset(guest_rel_complain, 0, sizeof guest_rel_complain);
+}
+
+/* Campaign block JARELAT: one two-byte entry (merc, bit 0 = raised, bit 1 = complaint pending) per
+ * merc that has either. Nothing is written when nobody has. Older builds stop at the unknown mark,
+ * so the block goes last. */
+void HostRelVoicesSave(HookRegs *r)
+{
+    static unsigned char block[12 + MERCS * 2];
+    uint32_t length = 0;
+    for (unsigned merc = 0; merc < MERCS; ++merc) {
+        unsigned flags = (raised[merc] ? 1u : 0u) | (guest_rel_complain[merc] ? 2u : 0u);
+        if (!flags) continue;
+        block[12 + length++] = (unsigned char)merc;
+        block[12 + length++] = (unsigned char)flags;
+    }
+    if (!length) return;
+    memcpy(block, CampaignRelMark, 8);
+    memcpy(block + 8, &length, sizeof length);
+    HostCampaignWrite(r, block, 12 + length);
+}
+
+int HostRelVoicesLoad(HookRegs *r, uint32_t length)
+{
+    static unsigned char entries[MERCS * 2];
+    if (!length || length > sizeof entries || (length & 1) || !HostCampaignRead(r, entries, length)) return 0;
+    for (uint32_t i = 0; i < length; i += 2) {
+        raised[entries[i]] = entries[i + 1] & 1;
+        guest_rel_complain[entries[i]] = (entries[i + 1] >> 1) & 1;
+    }
+    return 1;
 }
 
 static int log_on = -1;
@@ -323,14 +354,14 @@ void HostModsLoadRelVoices(void)
 }
 
 /* ---- reactions -------------------------------------------------------------------------------- */
-static int alive_on_team(unsigned int merc)
+static unsigned char *on_team(unsigned int merc)
 {
     unsigned capacity = HostRosterCapacity();
     for (unsigned slot = 0; slot < capacity; ++slot) {
-        const unsigned char *s = guest_ptr(HostRosterRecord(slot));
-        if (s[0x182] && s[0x179] == merc && (signed char)s[0x183] > 0) return 1;
+        unsigned char *s = guest_ptr(HostRosterRecord(slot));
+        if (s[0x182] && s[0x179] == merc && (signed char)s[0x183] > 0) return s;
     }
-    return 0;
+    return NULL;
 }
 
 /* Deadly Games loc_4B650 (loop at loc_4BA5F): every member of the dead merc's team, other than
@@ -360,25 +391,28 @@ unsigned int guest_rel_died(const unsigned char *dead, const unsigned char *sold
  * 1 = not), which adds 25 % of his fee to what he asks (loc_88F98) and, on the team, makes him
  * complain. Here the trigger is the game's own "takes offence" (loc_5097C sets profile byte 61),
  * the 25 % goes onto the profile fee once, and a liker on the team complains at the next end of
- * day (turnover). */
+ * day (turnover). A liker on the team gets it on his contract salary (+0x110) too: the game copies
+ * that over the profile fee at every end of day (loc_65B40), which would take the raise back. */
 static void guest_rel_fired(int merc)
 {
     if (merc < 0 || (unsigned int)merc >= MERCS) return;
     for (unsigned int who = 0; who < MERCS; ++who) {
         if ((who >= 64u && who < 67u) || who == (unsigned int)merc || guest_likes[who] != (unsigned int)merc) continue;
         unsigned char *profile = guest_profiles + who * PROFILE_BYTES;
-        unsigned int fee = profile[0x28] | (profile[0x29] << 8), before = fee;
+        unsigned char *member = on_team(who);
+        const unsigned char *from = member ? member + 0x110 : profile + 0x28;
+        unsigned int fee = from[0] | (from[1] << 8), before = fee;
         if (!raised[who]) {
             fee += (fee * 25u) / 100u;
             if (fee > 0xFFFFu) fee = 0xFFFFu;
             profile[0x28] = (unsigned char)fee;
             profile[0x29] = (unsigned char)(fee >> 8);
+            if (member) memcpy(member + 0x110, profile + 0x28, 2);
             raised[who] = 1;
         }
-        int on_team = alive_on_team(who);
-        if (on_team) guest_rel_complain[who] = 1;
+        if (member) guest_rel_complain[who] = 1;
         if (logging()) fprintf(stderr, "RELATIONS fired: merc %u liked merc %d: fee %u -> %u%s\n", who, merc, before, fee,
-                               on_team ? ", on the team: complains at the end of the day" : "");
+                               member ? ", on the team: complains at the end of the day" : "");
     }
     if (logging()) fflush(stderr);
 }

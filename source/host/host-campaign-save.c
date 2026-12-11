@@ -17,7 +17,6 @@ GUEST_LABEL(loc_75FE3);
 GUEST_LABEL(loc_FA958);
 extern unsigned char guest_profiles[];
 void HostGroupReset(void);
-void HostRelVoicesReset(void);
 
 static const unsigned char mark[8] = { 'M', 'I', 'C', 'K', 'Y', 1, 0, 0 };
 enum { HeaderBytes = 12, StockOffset = CampaignHistoryBytes + 2,
@@ -144,6 +143,7 @@ void HookCampaignSave(HookRegs *r)
         HostMercPacksSave(r);
         HostLockDamageSave(r);
         HostCampaignScriptsSave(r);
+        HostRelVoicesSave(r);
     }
 }
 
@@ -202,7 +202,7 @@ void HookCampaignLoad(HookRegs *r)
     HostLockDamageReset();
     int have_roster = 0, have_packs = 0;
     unsigned char header[HeaderBytes];
-    if (HostCustomMercLoad(r)) for (int i = 0; i < 6 && HostCampaignRead(r, header, sizeof header); ++i) {
+    if (HostCustomMercLoad(r)) for (int i = 0; i < 7 && HostCampaignRead(r, header, sizeof header); ++i) {
         uint32_t length;
         memcpy(&length, header + 8, sizeof length);
         if (!memcmp(header, roster_mark, sizeof roster_mark)) {
@@ -220,6 +220,8 @@ void HookCampaignLoad(HookRegs *r)
             if (!HostLockDamageLoad(r, length)) break;
         } else if (!memcmp(header, CampaignScriptSaveMark, 8)) {
             if (!HostCampaignScriptsRestore(r, length)) break;
+        } else if (!memcmp(header, CampaignRelMark, 8)) {
+            if (!HostRelVoicesLoad(r, length)) break;
         } else break;
     }
     if (!have_roster) restore_legacy_hires();

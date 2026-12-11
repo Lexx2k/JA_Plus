@@ -92,6 +92,7 @@ void HookRosterNewCampaign(HookRegs *r)
 {
     (void)r;
     HostRosterReserveReset();
+    HostRelVoicesReset();
 }
 
 /* Keep the original eight-slot full result when the setting is off. */

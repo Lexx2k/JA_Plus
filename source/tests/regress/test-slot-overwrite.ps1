@@ -41,7 +41,8 @@ Fill-Rotation O 7 0 0
 function Run-Save([string]$name, [bool]$save, [switch]$Tactical) {
     $events = @('1900 key 27 0','4200 key 27 0','6700 key 27 0','10000 move 190 148',
                 '10300 down 190 148','10450 up 190 148')
-    if ($save) { $events += '32000 key 83 1' }
+    $env:JA_CAPTURE_PREFIX = Join-Path $work $name   # <name>-1: the picture before the save, -2: 2.5 s after it
+    if ($save) { $events += '31900 capture 1 0','32000 key 83 1','34500 capture 2 0' }
     $events + '43000 close 0 0' | Set-Content -LiteralPath $env:JA_PROBE_EVENTS -Encoding ascii
     $log = Join-Path $work "$name.log"
     $process = Start-Process -FilePath (Join-Path $bin 'japlus.exe') -WorkingDirectory $GameFolder -WindowStyle Hidden -PassThru -RedirectStandardError $log -RedirectStandardOutput (Join-Path $work "$name.out")
@@ -52,6 +53,16 @@ function Run-Save([string]$name, [bool]$save, [switch]$Tactical) {
     if ($process.ExitCode -ne 0 -or !$restored) { throw "Continue failed: $log" }
     return $lines
 }
+# A failed save says so in the game's message box: its band is dark or lettered where the map or office was.
+function Message-Shown([string]$name) {
+    Add-Type -AssemblyName System.Drawing
+    $a = [Drawing.Bitmap]::new((Join-Path $work "$name-1.bmp")); $b = [Drawing.Bitmap]::new((Join-Path $work "$name-2.bmp"))
+    try {
+        $changed = 0
+        for ($y = 60; $y -lt 84; $y += 2) { for ($x = 70; $x -lt 250; $x += 3) { if ($a.GetPixel($x, $y) -ne $b.GetPixel($x, $y)) { ++$changed } } }
+        return $changed -gt 360   # of 720
+    } finally { $a.Dispose(); $b.Dispose() }
+}
 $original = (Get-FileHash $payload).Hash
 $originalMeta = (Get-FileHash $meta).Hash
 $lock = [IO.File]::Open($payload, 'Open', 'Read', 'Read')
@@ -60,6 +71,7 @@ try {
     if ($result -notmatch 'could not be copied into (save )?slot 1' -or
         (Get-FileHash $payload).Hash -ne $original -or (Get-FileHash $meta).Hash -ne $originalMeta -or
         !(Test-Path -LiteralPath (Join-Path $work 'write/slot.sav'))) { throw "Failed overwrite not preserved: $work" }
+    if (!(Message-Shown 'locked')) { throw "Failed office save shows no message: $work" }
 } finally { $lock.Dispose() }
 $null = Run-Save 'restart-old' $false
 # Simulate a process stopping after moving the live directory aside, before publishing its replacement.
@@ -89,9 +101,19 @@ try {
     if ($result -notmatch 'could not be copied into (save )?slot 1' -or (SlotHashes) -ne $before) {
         throw "Failed tactical overwrite changed slot: $work"
     }
+    if (!(Message-Shown 'tactical-locked')) { throw "Failed tactical save shows no message: $work" }
 } finally { $lock.Dispose() }
 $result = Run-Save 'tactical-retry' $true -Tactical
 if ($result -notmatch 'Tactical save copied into save slot 1' -or
     (Get-Content (Join-Path $slot 'slot.txt') -Raw) -notmatch '^JA_SLOT_2 T (\d+) ' -or [long]$Matches[1] -le 9) { throw "Tactical retry failed: $work" }
 $null = Run-Save 'tactical-reload' $false -Tactical
+# The relation block (raises and pending complaints, docs/savegame-format.md) survives loading and saving.
+$block = [byte[]](0x4A,0x41,0x52,0x45,0x4C,0x41,0x54,1, 4,0,0,0, 12,1, 40,3)
+$saved = Join-Path $slot 'quick.sav'
+[IO.File]::WriteAllBytes($saved, [byte[]]([IO.File]::ReadAllBytes($saved) + $block))
+$result = Run-Save 'relations' $true -Tactical
+if ($result -notmatch 'Tactical save copied into save slot (\d+)' ) { throw "Relation save failed: $work" }
+$newest = Get-ChildItem -LiteralPath (Split-Path $slot -Parent) -Directory | Sort-Object { [long]((Get-Content (Join-Path $_.FullName 'slot.txt') -Raw) -split ' ')[2] } | Select-Object -Last 1
+$bytes = [IO.File]::ReadAllBytes((Join-Path $newest.FullName 'quick.sav'))
+if ($newest.FullName -eq $slot -or (Compare-Object $bytes[-16..-1] $block -SyncWindow 0)) { throw "Relation block lost: $work" }
 "Office and tactical overwrite, restart, recovery and retry checks passed: $work"

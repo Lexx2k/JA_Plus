@@ -164,6 +164,7 @@
     <Key ID="STR_JAP_SAVES_LEGACY_GAMES"><English>Legacy Games</English><German>Alte Spielstände</German></Key>
     <Key ID="STR_JAP_SAVES_UNDATED"><English>Undated #%u</English><German>Ohne Datum #%u</German></Key>
     <Key ID="STR_JAP_SAVES_HOSTILE_SECTOR"><English>Can't save in hostile sectors!</English><German>Speichern im feindlichen Sektor unmöglich!</German></Key>
+    <Key ID="STR_JAP_SAVES_FAILED"><English>The game could not be saved!</English><German>Das Spiel konnte nicht gespeichert werden!</German></Key>
     <Key ID="STR_JAP_SAVES_SAVE_GAME"><English>SAVE GAME</English><German>SPIEL SPEICHERN</German></Key>
     <Key ID="STR_JAP_SAVES_LOAD_GAME"><English>LOAD GAME</English><German>SPIEL LADEN</German></Key>
     <Key ID="STR_JAP_SAVES_ONE_SAVE"><English>%u save</English><German>%u Spielstand</German></Key>

@@ -50,6 +50,10 @@ Defaults: `temp\out\ja-host.exe`, output in `temp\regress\<scenario>`. The run u
 
 To check a change: build before it, run the scenarios into one folder each, build after it, run again, compare. A change that should not alter behaviour must give identical frames. Data files (`game\data`) must be the same for both runs.
 
+## Separate checks
+
+`test-slot-overwrite.ps1` runs saves against a locked slot (office and tactical: the old save stays, the game says that it could not save), recovery, and a save that carries the relation block. `test-relation-raises.ps1` and `test-micky-purchase.ps1` compile the production routines with clang and need no game: the raise a merc asks after his friend was let go and the block that keeps it; Micky's settlement and the keys of his sell question.
+
 ## The llasm build against the x86 build
 
 The 64-bit llasm build (`building.md`) passes the same timer checkpoints as the x86 build, so the same scenario gives the same frames:
