@@ -480,9 +480,20 @@ enum { FADE_FRAMES = AUDIO_RATE * 3 / 4 };
 static short fade_tail[FADE_FRAMES * 2];
 static unsigned int tail_pos, tail_left, fade_in_left;
 
-static int has_hd_music(void)
+/* The music that was replaced or stopped: render_block goes on playing it while it fades out. It
+ * owns its player and HD track once `music` has another (HostInitSequence); the game thread frees
+ * them afterwards (free_music), because the HD decoder's thread is joined there. */
+typedef struct Leaving {
+    Sequence from;
+    unsigned int left, fade_in;   /* frames of the fade-out still to play; of its own fade-in */
+    int owned;
+} Leaving;
+static Leaving leaving;
+static volatile int leaving_spent;   /* owned and played to the end */
+
+static int has_hd_music(const Sequence *s)
 {
-    return music.hd && !music.hd->failed;
+    return s->hd && !s->hd->failed;
 }
 
 static void free_hd_music(HdMusic *track)
@@ -497,72 +508,109 @@ static void free_hd_music(HdMusic *track)
     free(track);
 }
 
-static void read_music(short *backing, unsigned int count)
+static void read_music(Sequence *s, short *backing, unsigned int count)
 {
-    if (music.status == PLAYING && has_hd_music()) {
-        const HdMusic *track = music.hd;
+    if (s->status == PLAYING && has_hd_music(s)) {
+        const HdMusic *track = s->hd;
         unsigned int written = 0;
         while (written < count) {
-            unsigned int frames = track->ready - music.hd_position;
+            unsigned int frames = track->ready - s->hd_position;
             if (!frames) break;    /* keep the playhead at the next undecoded frame */
             if (frames > count - written) frames = count - written;
-            memcpy(backing + written * 2, track->pcm + music.hd_position * 2, frames * 2 * sizeof(short));
-            music.hd_position += frames;
+            memcpy(backing + written * 2, track->pcm + s->hd_position * 2, frames * 2 * sizeof(short));
+            s->hd_position += frames;
             written += frames;
-            if (music.hd_position == track->frames) {
-                if (!track->loop) { music.status = DONE; break; }
-                music.hd_position = 0;
+            if (s->hd_position == track->frames) {
+                if (!track->loop) { s->status = DONE; break; }
+                s->hd_position = 0;
             }
         }
-    } else if (music.status == PLAYING) {
-        if (music.hd_position) {
-            adl_positionSeek(music.player, (double)music.hd_position / AUDIO_RATE);
-            music.hd_position = 0;
+    } else if (s->status == PLAYING) {
+        if (s->hd_position) {
+            adl_positionSeek(s->player, (double)s->hd_position / AUDIO_RATE);
+            s->hd_position = 0;
         }
-        int generated = adl_play(music.player, count * 2, backing);
-        if (generated <= 0 || adl_atEnd(music.player)) music.status = DONE;
+        int generated = adl_play(s->player, count * 2, backing);
+        if (generated <= 0 || adl_atEnd(s->player)) s->status = DONE;
     }
 }
 
-static double sequence_gain(void)
+static double sequence_gain(Sequence *s, unsigned int *fade_in)
 {
-    if (music.volume_frames) {
-        music.volume += music.volume_step;
-        if (--music.volume_frames == 0) music.volume = music.target_volume;
+    if (s->volume_frames) {
+        s->volume += s->volume_step;
+        if (--s->volume_frames == 0) s->volume = s->target_volume;
     }
-    double gain = music.volume / 127.0;
-    if (fade_in_left) {
-        gain *= (double)(FADE_FRAMES - fade_in_left) / FADE_FRAMES;
-        --fade_in_left;
+    double gain = s->volume / 127.0;
+    if (*fade_in) {
+        gain *= (double)(FADE_FRAMES - *fade_in) / FADE_FRAMES;
+        --*fade_in;
     }
     return gain;
 }
 
-/* Preserve the audible mix before the game releases or rewinds its sequence.
- * On rapid screen changes the previous tail is already in this circular buffer. */
-static void retire_music(void)
+/* The next `count` frames (at most BLOCK_FRAMES) of the leaving music, faded, onto mix. */
+static void mix_leaving(double *mix, unsigned int count)
 {
-    if (music.status != PLAYING) return;
-    for (unsigned int pos = 0; pos < FADE_FRAMES; pos += BLOCK_FRAMES) {
-        short next[BLOCK_FRAMES * 2] = { 0 };
-        unsigned int count = FADE_FRAMES - pos;
-        if (count > BLOCK_FRAMES) count = BLOCK_FRAMES;
-        read_music(next, count);
-        for (unsigned int i = 0; i < count; ++i) {
-            unsigned int frame = pos + i;
-            unsigned int index = ((tail_pos + frame) % FADE_FRAMES) * 2;
-            double gain = sequence_gain();
-            double fade = (double)(FADE_FRAMES - frame) / FADE_FRAMES;
-            for (unsigned int ch = 0; ch < 2; ++ch) {
-                double mixed = next[i * 2 + ch] * gain;
-                if (frame < tail_left) mixed += fade_tail[index + ch];
-                mixed *= fade;
-                fade_tail[index + ch] = (short)(mixed < -32768 ? -32768 : mixed > 32767 ? 32767 : mixed);
-            }
+    short next[BLOCK_FRAMES * 2] = { 0 };
+    if (count > leaving.left) count = leaving.left;
+    if (!count) return;
+    read_music(&leaving.from, next, count);
+    for (unsigned int i = 0; i < count; ++i) {
+        double gain = sequence_gain(&leaving.from, &leaving.fade_in) * leaving.left-- / FADE_FRAMES;
+        mix[i * 2] += next[i * 2] * gain;
+        mix[i * 2 + 1] += next[i * 2 + 1] * gain;
+    }
+    if (!leaving.left && leaving.owned) leaving_spent = 1;
+}
+
+/* Plays the rest of the leaving music into the circular tail at once (about 60 ms of synthesizer
+ * work). Only when its synthesizer is to start again, or the music changes again within the fade. */
+static void finish_leaving(void)
+{
+    unsigned int total = leaving.left;
+    for (unsigned int pos = 0; pos < total; pos += BLOCK_FRAMES) {
+        double mix[BLOCK_FRAMES * 2] = { 0 };
+        unsigned int count = total - pos < BLOCK_FRAMES ? total - pos : BLOCK_FRAMES;
+        mix_leaving(mix, count);
+        for (unsigned int i = 0; i < count * 2; ++i) {
+            unsigned int index = ((tail_pos + pos + i / 2) % FADE_FRAMES) * 2 + (i & 1);
+            double mixed = mix[i] + (pos + i / 2 < tail_left ? fade_tail[index] : 0);
+            fade_tail[index] = (short)(mixed < -32768 ? -32768 : mixed > 32767 ? 32767 : mixed);
         }
     }
-    tail_left = FADE_FRAMES;
-    music.status = DONE;
+    if (tail_left < total) tail_left = total;
+}
+
+/* Under music_lock: what free_music may free after it. */
+static Leaving take_spent(void)
+{
+    Leaving spent = { 0 };
+    if (!leaving.left && leaving.owned) {
+        spent = leaving;
+        leaving = (Leaving){ 0 };
+    }
+    leaving_spent = 0;
+    return spent;
+}
+
+/* Under music_lock: the playing music fades out from here. */
+static Leaving retire_music(void)
+{
+    if (music.status == PLAYING) finish_leaving();
+    Leaving spent = take_spent();
+    if (music.status == PLAYING) {
+        leaving = (Leaving){ .from = music, .left = FADE_FRAMES, .fade_in = fade_in_left };
+        fade_in_left = 0;
+        music.status = DONE;
+    }
+    return spent;
+}
+
+static void free_music(HdMusic *hd, struct ADL_MIDIPlayer *player)
+{
+    free_hd_music(hd);
+    if (player) adl_close(player);
 }
 
 static void render_block(short *out)
@@ -571,11 +619,13 @@ static void render_block(short *out)
     int mixed[BLOCK_FRAMES * 2];
     int has_music = 0, has_effect = 0;
     HostMutexLock(music_lock);
-    int hd_backing = has_hd_music();
-    read_music(backing, BLOCK_FRAMES);
+    int hd_backing = has_hd_music(&music);
+    double fading[BLOCK_FRAMES * 2] = { 0 };
+    mix_leaving(fading, BLOCK_FRAMES);
+    read_music(&music, backing, BLOCK_FRAMES);
     for (unsigned int i = 0; i < BLOCK_FRAMES; ++i) {
-        double gain = sequence_gain();
-        double left = backing[i * 2] * gain, right = backing[i * 2 + 1] * gain;
+        double gain = sequence_gain(&music, &fade_in_left);
+        double left = backing[i * 2] * gain + fading[i * 2], right = backing[i * 2 + 1] * gain + fading[i * 2 + 1];
         if (tail_left) {
             left += fade_tail[tail_pos * 2];
             right += fade_tail[tail_pos * 2 + 1];
@@ -687,8 +737,10 @@ void HostAudioShutdown(void)
     if (output_open && !host_virtual_step_ns) HostAudioClose();
     output_open = 0;
     tail_pos = tail_left = fade_in_left = 0;
-    free_hd_music(music.hd);
-    if (music.player) adl_close(music.player);
+    if (leaving.owned) free_music(leaving.from.hd, leaving.from.player);
+    leaving = (Leaving){ 0 };
+    leaving_spent = 0;
+    free_music(music.hd, music.player);
     memset(&music, 0, sizeof(music));
     for (unsigned int i = 0; i < SAMPLE_COUNT; ++i) {
         reset_sample(&samples[i]);
@@ -1066,13 +1118,20 @@ int HostInitSequence(Sequence *sequence, const unsigned char *data, int song)
     }
     HdMusic *track = load_hd_music(data, length, song);
     HostMutexLock(music_lock);
-    retire_music();
+    Leaving spent = retire_music();
     HdMusic *old_track = sequence->hd;
     struct ADL_MIDIPlayer *old = sequence->player;
+    if (old && leaving.from.player == old) {
+        if (leaving.left) {   /* still fading: its now */
+            leaving.owned = 1;
+            old_track = NULL;
+            old = NULL;
+        } else leaving = (Leaving){ 0 };
+    }
     *sequence = (Sequence){ .player = player, .hd = track, .volume = 127, .target_volume = 127, .status = DONE };
     HostMutexUnlock(music_lock);
-    free_hd_music(old_track);
-    if (old) adl_close(old);
+    free_music(spent.from.hd, spent.from.player);
+    free_music(old_track, old);
     fprintf(stderr, "Native XMIDI loaded sequence %d (%lu bytes)\n", song, length);
     return 1;
 }
@@ -1081,21 +1140,24 @@ void HostStartSequence(Sequence *sequence)
 {
     if (sequence != &music || !sequence->player) return;
     HostMutexLock(music_lock);
-    retire_music();
+    Leaving spent = retire_music();
+    if (leaving.from.player == sequence->player) finish_leaving();   /* the same synthesizer plays on */
     fade_in_left = FADE_FRAMES;
     sequence->hd_position = 0;
     adl_positionRewind(sequence->player);
     sequence->status = PLAYING;
     HostMutexUnlock(music_lock);
+    free_music(spent.from.hd, spent.from.player);
 }
 
 void HostEndSequence(Sequence *sequence)
 {
     if (sequence != &music) return;
     HostMutexLock(music_lock);
-    retire_music();
+    Leaving spent = retire_music();
     sequence->status = DONE;
     HostMutexUnlock(music_lock);
+    free_music(spent.from.hd, spent.from.player);
 }
 
 void HostSetSequenceVolume(Sequence *sequence, unsigned int volume, unsigned int milliseconds)
@@ -1112,6 +1174,12 @@ void HostSetSequenceVolume(Sequence *sequence, unsigned int volume, unsigned int
 int HostSequenceStatus(Sequence *sequence)
 {
     if (sequence != &music) return DONE;
+    if (leaving_spent) {
+        HostMutexLock(music_lock);
+        Leaving spent = take_spent();
+        HostMutexUnlock(music_lock);
+        free_music(spent.from.hd, spent.from.player);
+    }
     return sequence->status;   /* polled often; a whole int, no lock needed */
 }
 
@@ -1119,7 +1187,7 @@ void HostSequencePosition(Sequence *sequence, int *beat, int *measure)
 {
     if (sequence != &music || !sequence->player) return;
     HostMutexLock(music_lock);
-    double seconds = has_hd_music() ? (double)sequence->hd_position / AUDIO_RATE : adl_positionTell(sequence->player);
+    double seconds = has_hd_music(sequence) ? (double)sequence->hd_position / AUDIO_RATE : adl_positionTell(sequence->player);
     int beats = (int)(seconds * 2);
     HostMutexUnlock(music_lock);
     if (beat) *beat = beats % 4;

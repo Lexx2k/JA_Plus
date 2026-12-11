@@ -77,6 +77,7 @@ const uint32_t *HostDetailedPortraitsPaint(int width, int height, const unsigned
                                            const uint32_t *composed);
 const uint32_t *HostDetailedPortraitsLayer(int width,int height,const unsigned char *frame,const uint32_t *palette,unsigned *revision);
 int HostDetailedPortraitsOverMap(int left,int right);
+const unsigned char *HostDetailedPortraitsRows(unsigned parent);
 unsigned HostZoomPaintRevision(void);
 const unsigned *HostZoomRowRevisions(unsigned parent);
 void HostPortraitMouse(int x, int y, int width, int height, int allow_box,
@@ -832,23 +833,27 @@ static const uint32_t *wide_compose(const WideLayout *l, int height)
     int map_faces = !floating && hud && HostDetailedPortraitsOverMap(l->area.left,l->area.right);
     static unsigned old_hud, old_world;
     static WideLayout old_layout;
-    static int old_height, old_enabled;
+    static int old_height, old_enabled, old_faces;
     static unsigned char old_frame[320*200];
     static uint32_t old_palette[256];
     int reuse = world_revision && !floating && !wide_pointer_decoration && !seam_cursor;
     int same_world = old_world == world_revision;
     const unsigned *row_revisions = HostZoomRowRevisions(old_world);
-    int partial = reuse && old_enabled && old_hud == hud_revision && height == old_height &&
+    /* a blinking or speaking face: only its rows */
+    int same_hud = old_hud == hud_revision, shown_faces = hud ? 1 + map_faces : 0;
+    const unsigned char *hud_rows = same_hud ? NULL : HostDetailedPortraitsRows(old_hud);
+    int partial = reuse && old_enabled && (same_hud || (hud_rows && shown_faces == old_faces)) && height == old_height &&
                   !memcmp(l,&old_layout,sizeof *l) && !memcmp(old_palette,palette,sizeof old_palette) &&
                   (same_world || row_revisions);
     unsigned char frame_dirty[200];
     if (partial) {
-        if (same_world && !memcmp(old_frame,video,sizeof old_frame)) return wide_picture;
+        if (same_world && same_hud && !memcmp(old_frame,video,sizeof old_frame)) return wide_picture;
         for (int y=0; y<200; ++y)
-            frame_dirty[y] = memcmp(old_frame+y*320,video+y*320,320) != 0;
+            frame_dirty[y] = memcmp(old_frame+y*320,video+y*320,320) != 0 || (hud_rows && hud_rows[y]);
     }
     old_enabled = reuse;
     if (reuse) {
+        old_faces=shown_faces;
         old_world=world_revision; old_hud=hud_revision; old_layout=*l; old_height=height;
         memcpy(old_frame,video,sizeof old_frame); memcpy(old_palette,palette,sizeof old_palette);
     }
@@ -1035,12 +1040,15 @@ static const uint32_t *wide_inventory(int w, int h)
     HostRect pointer = {0};
     int stride = 0;
     const unsigned char *under = wide_pointer_decoration ? HostPortraitPointerBackground(&pointer,&stride) : NULL;
-    int redraw = init || wide_pointer_decoration != last_decoration || last_faces != faces_revision ||
-                 memcmp(last_palette,palette,sizeof last_palette);
+    static int last_shown;
+    const unsigned char *face_rows = last_faces == faces_revision ? NULL : HostDetailedPortraitsRows(last_faces);
+    int redraw = init || wide_pointer_decoration != last_decoration || last_shown != (faces != NULL) ||
+                 (last_faces != faces_revision && !face_rows) || memcmp(last_palette,palette,sizeof last_palette);
     last_faces = faces_revision;
+    last_shown = faces != NULL;
     unsigned char dirty[200];
     for (int fy=0; fy<200; ++fy)
-        dirty[fy] = redraw || memcmp(last_frame+fy*320,video+fy*320,320);
+        dirty[fy] = redraw || (face_rows && face_rows[fy]) || memcmp(last_frame+fy*320,video+fy*320,320);
     memcpy(last_palette,palette,sizeof last_palette);
     memcpy(last_frame,video,sizeof last_frame);
     for (int y=0; y<h; ++y) {

@@ -624,6 +624,40 @@ void HostDetailedPortraitsDraw(uint32_t *pixels, int width, int height, const un
 static unsigned layer_revision;
 enum { LayerFaces = GalleryFaces > Slots + Others ? GalleryFaces : Slots + Others };
 static int layer_visible[LayerFaces];
+static struct { int x, y; } layer_at[LayerFaces];   /* where a visible face is in the layer (frame pixels) */
+static unsigned layer_step;                          /* the revision made from the one before by redrawing ... */
+static unsigned char layer_rows[FrameHeight];        /* ... faces in these frame rows only */
+
+/* The frame rows whose faces changed since revision `parent`; NULL: take the whole layer as new. */
+const unsigned char *HostDetailedPortraitsRows(unsigned parent)
+{
+    return parent && layer_step == layer_revision && layer_step == parent + 1 ? layer_rows : NULL;
+}
+
+/* The face rectangle in the window, as draw_face rounds it. */
+static void face_window(int x, int y, int width, int height, int out[4])
+{
+    out[0] = (int)((double)x * width / FrameWidth + 0.5);
+    out[1] = (int)((double)y * height / FrameHeight + 0.5);
+    out[2] = (int)((double)(x + FaceWidth) * width / FrameWidth + 0.5);
+    out[3] = (int)((double)(y + FaceHeight) * height / FrameHeight + 0.5);
+    if (out[0] < 0) out[0] = 0;
+    if (out[1] < 0) out[1] = 0;
+    if (out[2] > width) out[2] = width;
+    if (out[3] > height) out[3] = height;
+}
+
+static int faces_overlap(int ax, int ay, int bx, int by)
+{
+    return ax < bx + FaceWidth && bx < ax + FaceWidth && ay < by + FaceHeight && by < ay + FaceHeight;
+}
+
+/* A window row can round to the frame row above the face's first one. */
+static void note_face_rows(int y)
+{
+    for (int row = y - 1; row <= y + FaceHeight; ++row)
+        if (row >= 0 && row < FrameHeight) layer_rows[row] = 1;
+}
 
 static const Face *layer_face(int slot)
 {
@@ -650,8 +684,9 @@ const uint32_t *HostDetailedPortraitsLayer(int width, int height, const unsigned
         memset(layer_visible, 0, sizeof layer_visible);
         return NULL;
     }
-    int changed = needs_refresh || width != lw || height != lh || gallery_active != previous_gallery ||
-                  memcmp(old_palette,palette,sizeof old_palette);
+    int all = needs_refresh || !layer || width != lw || height != lh || gallery_active != previous_gallery ||
+              memcmp(old_palette,palette,sizeof old_palette), some = 0;
+    unsigned char changed[LayerFaces] = {0}, drawable[LayerFaces] = {0};
     previous_gallery = gallery_active;
     int face_count = gallery_active ? GalleryFaces : Slots + Others;
     int pointer[4] = {0,0,0,0};
@@ -661,30 +696,36 @@ const uint32_t *HostDetailedPortraitsLayer(int width, int height, const unsigned
         pointer[2] = pointer[0] + GS32(GL(loc_229C30));
         pointer[3] = pointer[1] + GS32(GL(loc_229C58));
     }
-    int any = 0, on_pointer = 0;
+    int moved = memcmp(old_pointer,pointer,sizeof pointer) != 0;
+    int any = 0;
     for (int i=0; i<face_count; ++i) {
         const Face *f = layer_face(i);
         unsigned char camo = f->valid && face_has_camo(f);
-        changed |= previous_camo[i] != camo;
+        changed[i] = previous_camo[i] != camo;
         previous_camo[i] = camo;
         if (memcmp(&previous[i],f,sizeof *f)) {
             previous[i] = *f;
-            changed = 1;
+            changed[i] = 1;
         }
-        if (!f->valid || f->y+FaceHeight > FrameHeight) continue;
-        any = 1;
-        on_pointer |= pointer[0] < f->x+FaceWidth && pointer[2] > f->x &&
-                      pointer[1] < f->y+FaceHeight && pointer[3] > f->y;
-        for (int y=0; y<FaceHeight; ++y) {
-            unsigned char *old = backing[i]+y*FaceWidth;
-            const unsigned char *now = frame+(f->y+y)*FrameWidth+f->x;
-            if (memcmp(old,now,FaceWidth)) { memcpy(old,now,FaceWidth); changed = 1; }
+        drawable[i] = f->valid && f->y+FaceHeight <= FrameHeight;
+        if (drawable[i]) {
+            any = 1;
+            /* the pointer's rectangle says which pixels of the face count (draw_face) */
+            for (int k=0; moved && k<2; ++k) {
+                const int *p = k ? pointer : old_pointer;
+                changed[i] |= p[0] < f->x+FaceWidth && p[2] > f->x && p[1] < f->y+FaceHeight && p[3] > f->y;
+            }
+            for (int y=0; y<FaceHeight; ++y) {
+                unsigned char *old = backing[i]+y*FaceWidth;
+                const unsigned char *now = frame+(f->y+y)*FrameWidth+f->x;
+                if (memcmp(old,now,FaceWidth)) { memcpy(old,now,FaceWidth); changed[i] = 1; }
+            }
         }
+        some |= changed[i];
     }
-    if (!any) { visible=0; memset(layer_visible,0,sizeof layer_visible); return NULL; }
-    if (!on_pointer) memset(pointer,0,sizeof pointer);
-    changed |= memcmp(old_pointer,pointer,sizeof pointer) != 0;
-    if (changed || !layer) {
+    memcpy(old_pointer,pointer,sizeof pointer);
+    if (!any) { visible=0; needs_refresh=1; memset(layer_visible,0,sizeof layer_visible); return NULL; }
+    if (all) {
         if (width != lw || height != lh || !layer) {
             if ((size_t)width > SIZE_MAX/sizeof *layer/(size_t)height) return NULL;
             uint32_t *next = realloc(layer,(size_t)width*height*sizeof *layer);
@@ -692,20 +733,57 @@ const uint32_t *HostDetailedPortraitsLayer(int width, int height, const unsigned
             layer = next; lw = width; lh = height;
         }
         memset(layer,0xff,(size_t)width*height*sizeof *layer);
-        memcpy(old_pointer,pointer,sizeof pointer);
         memcpy(old_palette,palette,sizeof old_palette);
+        memset(changed,1,sizeof changed);
+        memset(layer_visible,0,sizeof layer_visible);
         needs_refresh = 0;
+    } else if (some) {
+        /* A face that shares pixels with a redrawn one is drawn again too, in the same order. */
+        for (int again = 1; again;) {
+            again = 0;
+            for (int i=0; i<face_count; ++i) for (int j=0; changed[i] && j<face_count; ++j) {
+                if (changed[j] || !drawable[j]) continue;
+                const Face *f = layer_face(i), *g = layer_face(j);
+                if ((drawable[i] && faces_overlap(f->x,f->y,g->x,g->y)) ||
+                    (layer_visible[i] && faces_overlap(layer_at[i].x,layer_at[i].y,g->x,g->y)))
+                    changed[j] = again = 1;
+            }
+        }
+    }
+    if (all || some) {
+        int shown = all;
+        memset(layer_rows,0,sizeof layer_rows);
+        for (int i=0; !all && i<face_count; ++i) {
+            if (!changed[i] || !layer_visible[i]) continue;
+            int box[4];
+            face_window(layer_at[i].x,layer_at[i].y,width,height,box);
+            for (int y=box[1]; y<box[3]; ++y)
+                memset(layer+(size_t)y*width+box[0],0xff,(size_t)(box[2]-box[0])*sizeof *layer);
+            note_face_rows(layer_at[i].y);
+            layer_visible[i] = 0;
+            shown = 1;
+        }
         visible = 0;
         for (int i=0; i<face_count; ++i) {
             const Face *f = layer_face(i);
-            layer_visible[i] = 0;
-            if (!f->valid || f->y+FaceHeight > FrameHeight) continue;
-            const double rect[4] = { (double)f->x*width/FrameWidth, (double)f->y*height/FrameHeight,
-                (double)(f->x+FaceWidth)*width/FrameWidth, (double)(f->y+FaceHeight)*height/FrameHeight };
-            layer_visible[i] = draw_face(layer,width,height,frame,palette,f,rect);
+            if (changed[i] && drawable[i]) {
+                const double rect[4] = { (double)f->x*width/FrameWidth, (double)f->y*height/FrameHeight,
+                    (double)(f->x+FaceWidth)*width/FrameWidth, (double)(f->y+FaceHeight)*height/FrameHeight };
+                layer_visible[i] = draw_face(layer,width,height,frame,palette,f,rect);
+                if (layer_visible[i]) {
+                    layer_at[i].x = f->x;
+                    layer_at[i].y = f->y;
+                    note_face_rows(f->y);
+                    shown = 1;
+                }
+            }
             visible |= layer_visible[i];
         }
-        ++layer_revision;
+        /* a remembered face that is not on the screen changes nothing */
+        if (shown) {
+            ++layer_revision;
+            layer_step = all ? 0 : layer_revision;
+        }
     }
     *revision = layer_revision;
     return visible ? layer : NULL;
@@ -735,12 +813,15 @@ const uint32_t *HostDetailedPortraitsPaint(int width, int height, const unsigned
         if (!next) return composed;
         picture=next; capacity=cells;
     }
-    for (int y=0; y<height; ++y) {
-        const unsigned char *line=frame+(int)((int64_t)y*FrameHeight/height)*FrameWidth;
-        size_t pos=(size_t)y*width;
-        for (int x=0; x<width; ++x,++pos)
-            picture[pos] = layer[pos] != UINT32_MAX ? layer[pos] : composed ? composed[pos] :
-                           palette[line[(int64_t)x*FrameWidth/width]];
+    if (composed) memcpy(picture,composed,cells*sizeof *picture);
+    else HostScaleFrame(picture,width,width,height,frame,palette);
+    for (int i=0; i<LayerFaces; ++i) if (layer_visible[i]) {   /* nothing else is in the layer */
+        int box[4];
+        face_window(layer_at[i].x,layer_at[i].y,width,height,box);
+        for (int y=box[1]; y<box[3]; ++y) for (int x=box[0]; x<box[2]; ++x) {
+            size_t pos=(size_t)y*width+x;
+            if (layer[pos] != UINT32_MAX) picture[pos]=layer[pos];
+        }
     }
     return picture;
 }
