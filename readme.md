@@ -4,7 +4,7 @@
 
 A rebuild of JA1 for modern windows systems. Comes with a variety of quality of life features and mechanic modernizations. 
 
-Source is available, so recompilation into Linux, Max, or anything else is possible.
+Source is available, so recompilation into Linux, Mac, or anything else is possible.
 
 ## Features
 Most of the new features can be toggled on or off in the settings menu. Core changes such as enhanced AI and weapon usage are always on.

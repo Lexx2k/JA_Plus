@@ -66,7 +66,9 @@ static unsigned char rt_fire[48];
 enum {
     RecordSize = 0x200, Mercs = 8, OurSeers = 16, Ours = 40, Enemies = 8,
     InUse = 0x182, InSector = 0x138, Life = 0x183, Opponents = 0x13a, Alert = 0xbb, UnderFire = 0x1c4,
-    Tile = 0x114, Facing = 0x1a1, Points = 0x1a5, Action = 0x1d1, Finished = 0x1b0,
+    LastStepTile = 0xf4, Tile = 0x114, PositionX = 0x116, PositionY = 0x118,
+    TargetX = 0x126, TargetY = 0x128, StepPending = 0x193,
+    Facing = 0x1a1, Points = 0x1a5, Action = 0x1d1, Finished = 0x1b0,
     HeardNoise = 0x1c0, Suspicious = 1, HighAlert = 2
 };
 
@@ -423,6 +425,8 @@ GUEST_LABEL(loc_17F90);    /* request an animation state */
 GUEST_LABEL(loc_196F8);
 GUEST_LABEL(loc_197D8);    /* cancel orders and stop at the current tile */
 GUEST_LABEL(loc_23A34);    /* soldier is in water */
+GUEST_LABEL(loc_39C10);    /* terrain energy cost */
+GUEST_LABEL(loc_329BC);    /* deduct AP (in turns) and energy */
 GUEST_LABEL(loc_1D8B8);    /* clear the path preview and invalidate its hover tile */
 GUEST_LABEL(loc_284F14);   /* redraw the tactical map */
 GUEST_LABEL(loc_100A18);   /* tactical tiles, with preview markers at byte 7 */
@@ -434,6 +438,7 @@ GUEST_LABEL(loc_73578);
 GUEST_LABEL(loc_740FC);
 
 static unsigned char rt_ready, rt_first, rt_check;   /* rt_first: 0 nobody yet, 1 our side, 2 an enemy saw first */
+static unsigned rt_first_idle;   /* mercs who just stopped walking at contact */
 static int rt_viewer, rt_target;
 
 #define SOLDIER(slot) (GL(loc_FA958) + (uint32_t)(slot) * 0x200u)
@@ -507,6 +512,14 @@ void HostSettleStoppedMercMovement(const HookRegs *r, uint32_t man, int recover_
     if (!land_movement && !water_movement) return;
     if (recover_only && (!water_movement || state == 49)) return;
 
+    /* At contact loc_197D8 has aimed the interrupted step at the occupied
+     * tile. Finish the interpolation before the first turn is drawn, since
+     * the idle animation can delay the next movement update. */
+    if (!recover_only && G16(man + Tile) < 56 * 56) {
+        G16(man + PositionX) = G16(man + TargetX);
+        G16(man + PositionY) = G16(man + TargetY);
+    }
+
     HookRegs g = *r;
     g.eax = man;
     rt_call(&g, GL(loc_23A34));
@@ -523,17 +536,39 @@ void HostSettleStoppedMercMovement(const HookRegs *r, uint32_t man, int recover_
     g.ebx = 1;
     g.ecx = 1; /* replace the interrupted movement animation */
     rt_call(&g, GL(loc_17F90));
+    if (!recover_only && idle == 4 && G8(man + 0x17a) < Mercs)
+        rt_first_idle |= 1u << G8(man + 0x17a);
+}
+
+/* Settle the cost now, while movement is still free of AP. Keep the pending
+ * step so the native update still processes tile-entry effects and sight. */
+static void rt_settle_step_cost(const HookRegs *r, uint32_t man)
+{
+    unsigned tile = G16(man + Tile);
+    if (!G8(man + StepPending) || tile >= 56 * 56 || tile == G16(man + LastStepTile)) return;
+
+    HookRegs g = *r;
+    g.eax = tile;
+    rt_call(&g, GL(loc_39C10));
+    g.ebx = (uint32_t)(int32_t)(int16_t)g.eax;
+    g.eax = man;
+    g.edx = 0;
+    rt_call(&g, GL(loc_329BC));
+    G16(man + LastStepTile) = (uint16_t)tile;
 }
 
 /* Everyone stops where he is, orders and interrupts are dropped. */
 static void rt_halt(HookRegs *r)
 {
     HookRegs g = *r;
+    rt_first_idle = 0;
     G8(GL(loc_92DD0)) = G8(GL(loc_92DCF)) = G8(GL(loc_92DD1)) = 0;
     g.eax &= ~0xffu;
     for (uint32_t slot = 0; slot < 0x30; ++slot) {
         uint32_t man = SOLDIER(slot);
-        if ((slot >= 8 && slot < 0x28) || !rt_present(man)) continue;
+        if (!rt_present(man)) continue;
+        rt_settle_step_cost(r, man);
+        if (slot >= Mercs && slot < Ours) continue;
         g.ecx = slot;
         g.esi = man;
         g.eax = man;
@@ -703,6 +738,7 @@ void HookRtLoaded(HookRegs *r)
 {
     HostWaitForTacticalFrame();
     HOOK_COUNT();
+    rt_first_idle = 0;
     /* Tactical saves include the tile array with its old cursor footprints.
      * Discard both the marks and their bookkeeping before the first redraw. */
     for (unsigned tile = 0; tile < 56u * 56u; ++tile)
@@ -840,6 +876,17 @@ void HookCompressDraw(HookRegs *r)
 void HookCompressStep(HookRegs *r)
 {
     HOOK_COUNT();
+    /* The first normal update handles tile entry. Stagger only the following
+     * idle frame so the whole squad doesn't shift weight in unison. */
+    if (rt_first_idle) {
+        unsigned slot = G8(r->esi + 0x17a);
+        if (slot < Mercs && (rt_first_idle & (1u << slot))) {
+            rt_first_idle &= ~(1u << slot);
+            unsigned state = G16(r->esi + 0x1e8 + 2 * G8(r->esi + 0x1f3));
+            if (state == 4 && G8(GL(loc_92DCB)) && (int32_t)r->eax > 0)
+                r->eax = r->eax * (slot + 1) / Mercs;
+        }
+    }
     if (!G8(GL(loc_9300C))) return;
     int32_t owed = (int32_t)G32(r->esi + 0xb0);
     if (owed >= 0) return;

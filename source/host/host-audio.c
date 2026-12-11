@@ -61,7 +61,7 @@ typedef struct Sequence {
     unsigned int hd_position;
     double volume, target_volume, volume_step;
     unsigned int volume_frames;
-    volatile int status;   /* also read without the lock (HostSequenceStatus) */
+    int status;
 } Sequence;
 
 /* Two locks, so the synthesizer (adl_play, the longest part of a block) does not hold up the
@@ -489,7 +489,6 @@ typedef struct Leaving {
     int owned;
 } Leaving;
 static Leaving leaving;
-static volatile int leaving_spent;   /* owned and played to the end */
 
 static int has_hd_music(const Sequence *s)
 {
@@ -561,7 +560,6 @@ static void mix_leaving(double *mix, unsigned int count)
         mix[i * 2] += next[i * 2] * gain;
         mix[i * 2 + 1] += next[i * 2 + 1] * gain;
     }
-    if (!leaving.left && leaving.owned) leaving_spent = 1;
 }
 
 /* Plays the rest of the leaving music into the circular tail at once (about 60 ms of synthesizer
@@ -590,7 +588,6 @@ static Leaving take_spent(void)
         spent = leaving;
         leaving = (Leaving){ 0 };
     }
-    leaving_spent = 0;
     return spent;
 }
 
@@ -739,7 +736,6 @@ void HostAudioShutdown(void)
     tail_pos = tail_left = fade_in_left = 0;
     if (leaving.owned) free_music(leaving.from.hd, leaving.from.player);
     leaving = (Leaving){ 0 };
-    leaving_spent = 0;
     free_music(music.hd, music.player);
     memset(&music, 0, sizeof(music));
     for (unsigned int i = 0; i < SAMPLE_COUNT; ++i) {
@@ -1174,13 +1170,12 @@ void HostSetSequenceVolume(Sequence *sequence, unsigned int volume, unsigned int
 int HostSequenceStatus(Sequence *sequence)
 {
     if (sequence != &music) return DONE;
-    if (leaving_spent) {
-        HostMutexLock(music_lock);
-        Leaving spent = take_spent();
-        HostMutexUnlock(music_lock);
-        free_music(spent.from.hd, spent.from.player);
-    }
-    return sequence->status;   /* polled often; a whole int, no lock needed */
+    HostMutexLock(music_lock);
+    int status = sequence->status;
+    Leaving spent = take_spent();
+    HostMutexUnlock(music_lock);
+    free_music(spent.from.hd, spent.from.player);
+    return status;
 }
 
 void HostSequencePosition(Sequence *sequence, int *beat, int *measure)
