@@ -24,6 +24,7 @@
 #include "host-sys.h"
 #include "host-expanded-roster.h"
 #include "host-custom-merc.h"
+#include "host-merc-packs.h"
 
 #define QUIRK_MERCS 256
 #define PROFILE_SIZE 90
@@ -121,7 +122,7 @@ void guest_rel_log(int kind, int a, int b);
 /* The merc is on the team and alive (DG loc_58B2C). */
 static int quirk_alive_on_team(unsigned int merc)
 {
-    if ((merc & 0xffu) >= 0x63) return 0;
+    if (merc >= 99 && !HostMercPackBound(merc)) return 0;
     unsigned capacity = HostRosterCapacity();
     for (unsigned slot = 0; slot < capacity; ++slot) {
         uint32_t man = HostRosterRecord(slot);
@@ -139,8 +140,8 @@ static int quirk_relation(uint32_t attacker, uint32_t target)
 {
     unsigned int a = G8(attacker + 0x179), t = G8(target + 0x179);
     int modifier;
-    if (a >= 0x40 && (a < 0x43 || a >= 0x63)) return 0;
-    if (t >= 0x40 && (t < 0x43 || t >= 0x63)) return 0;
+    if (a >= 0x40 && (a < 0x43 || (a >= 0x63 && !HostMercPackBound(a)))) return 0;
+    if (t >= 0x40 && (t < 0x43 || (t >= 0x63 && !HostMercPackBound(t)))) return 0;
     unsigned int hates = guest_profiles[a * 0x5au + 0x3c];
     if (hates == t || (hates == 0x64 && (t == 0x1 || t == 0xc || t == 0x35))) modifier = 20;
     else if (guest_likes[a] == t) modifier = -20;

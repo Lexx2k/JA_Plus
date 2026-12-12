@@ -1,6 +1,6 @@
 'use strict';
 
-// Usage: node editor/tools/build-camo-portraits.cjs <original MAIN.DAT> [output data folder] [preview.html]
+// Usage: node editor/tools/build-camo-portraits.cjs <original MAIN.DAT> [output data folder] [preview.html] [guide.json]
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -92,8 +92,8 @@ function customPortraitName(id) {
 function originalSheet(name, stock) {
   const custom = /^custom-(\d+)\.png$/.exec(name);
   if (custom) return readPng(path.join(gameData, 'portraits/custom', customPortraitName(custom[1])), sheetWidth, sheetHeight);
-  const dg = /^dg-([a-z0-9-]+)\.png$/.exec(name);
-  if (dg) return readPng(path.join(gameData, 'mercs', dg[1], 'portrait.png'), sheetWidth, sheetHeight);
+  const pack = /^(?:dg|merc)-([a-z0-9-]+)\.png$/.exec(name);
+  if (pack) return readPng(path.join(gameData, 'mercs', pack[1], 'portrait.png'), sheetWidth, sheetHeight);
   const base = /^(\d+)-.+\.png$/.exec(name);
   assert(base, `Unknown camo portrait filename ${name}`);
   const entry = stock.get(String(Number(base[1])));
@@ -368,15 +368,16 @@ function paintSheet(clean, boundary, name, totals) {
 }
 function previewPortrait(name, clean, camo) {
   const png = rgb => rgb && `data:image/png;base64,${rgbPng({ w: sheetWidth, h: sheetHeight, rgb }).toString('base64')}`;
-  const category = name.startsWith('custom-') ? 'Custom' : name.startsWith('dg-') ? 'Deadly Games' : 'Base game';
-  const label = category === 'Custom' ? `Custom #${name.slice(7)}` : category === 'Deadly Games' ?
+  const category = /^(?:custom|merc)-/.test(name) ? 'Custom' : name.startsWith('dg-') ? 'Deadly Games' : 'Base game';
+  const label = name.startsWith('merc-') ? name[5].toUpperCase() + name.slice(6) :
+    name.startsWith('custom-') ? `Custom #${name.slice(7)}` : category === 'Deadly Games' ?
     name[3].toUpperCase() + name.slice(4) : name.replace('-', ' · ');
   return { label, category, normal: png(clean), camo: png(camo) };
 }
 
-function build(original, output, preview) {
+function build(original, output, preview, guideFile = path.join(edits, 'camo-mask-guide.json')) {
   const stock = archive(fs.readFileSync(original));
-  const guide = JSON.parse(fs.readFileSync(path.join(edits,'camo-mask-guide.json'),'utf8'));
+  const guide = JSON.parse(fs.readFileSync(guideFile, 'utf8'));
   assert(guide.format==='ja-camo-boundary-v2' && guide.width===faceWidth && guide.height===faceHeight);
   const masks=new Map(guide.portraits.map(({name,pixels})=>[name,Buffer.from(pixels,'base64')]));
   assert.equal(masks.size,guide.portraits.length);
@@ -395,7 +396,7 @@ function build(original, output, preview) {
     const stem = path.basename(name, '.png');
     let filename = path.join('portraits/camo', stem + suffix);
     if (stem.startsWith('custom-')) filename = path.join('portraits/custom', customPortraitName(stem.slice(7)).replace(/\.png$/, '-camo.png'));
-    if (stem.startsWith('dg-')) filename = path.join('mercs', stem.slice(3), 'portrait-camo' + suffix);
+    if (/^(?:dg|merc)-/.test(stem)) filename = path.join('mercs', stem.slice(stem.indexOf('-') + 1), 'portrait-camo' + suffix);
     const rgb = paintSheet(clean, mask, name, totals);
     files.push({ filename: path.join(output, filename), png: rgbPng({ w: sheetWidth, h: sheetHeight, rgb }) });
     if (preview) previews.push(previewPortrait(stem, clean, rgb));
@@ -424,7 +425,7 @@ function build(original, output, preview) {
 module.exports = { readPng, originalSheet, mouthInterior };
 
 if (require.main === module) {
-  const [, , original, output = gameData, preview] = process.argv;
-  assert(original, 'Usage: node editor/tools/build-camo-portraits.cjs <original MAIN.DAT> [output data folder] [preview.html]');
-  build(original, output, preview);
+  const [, , original, output = gameData, preview, guideFile] = process.argv;
+  assert(original, 'Usage: node editor/tools/build-camo-portraits.cjs <original MAIN.DAT> [output data folder] [preview.html] [guide.json]');
+  build(original, output, preview, guideFile);
 }

@@ -235,7 +235,8 @@ static int add_recording(const char *name, int is_dir, void *context)
     char part = (char)(*at & ~0x20);
     part = (part == 'A' || part == 'B') && (at[1] == ' ' || at[1] == '.' || at[1] == '-' || at[1] == '_') ? part : 0;
     if (line >= REL_LINES || r->count >= MAX_ENTRIES) { fprintf(stderr, "Relation voices: %s\\rel\\%s left out, no such line\n", r->folder, name); return 0; }
-    if (!r->hd && HostIsCustomVoice(r->merc) && (r->recorded & (1u << line))) return 0;
+    if (!r->hd && (HostIsCustomVoice(r->merc) || r->merc >= MercPackVoiceFirst) &&
+        (r->recorded & (1u << line))) return 0;
     if (host_snprintf(path, sizeof path, "%s" HOST_SEP "%srel" HOST_SEP "%s",
                       r->folder, r->hd ? "hd" HOST_SEP : "", name) < 0) return 0;
     struct sound *s = &r->entries[r->count];
@@ -275,7 +276,8 @@ static void load_merc(const char *voices, unsigned int merc, unsigned char *text
     }
     unsigned int with_text = load_texts(folder, merc, texts);
     struct Recordings found = { folder, merc, 0, 0, entries, 0 };
-    if (HostIsCustomVoice(merc) && host_snprintf(rel, sizeof rel, "%s" HOST_SEP "hd" HOST_SEP "rel", folder) >= 0) {
+    if ((HostIsCustomVoice(merc) || merc >= MercPackVoiceFirst) &&
+        host_snprintf(rel, sizeof rel, "%s" HOST_SEP "hd" HOST_SEP "rel", folder) >= 0) {
         found.hd = 1;
         host_list_dir(rel, "*.wav", add_recording, &found);
         found.hd = 0;

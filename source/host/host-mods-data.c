@@ -1319,10 +1319,12 @@ static unsigned shipped_merc_slot(const char *key)
     return DATA_MERC_SLOTS;
 }
 
+enum { OriginalAimMercs = 60 };
 typedef struct MercPack {
     char key[PackKeyBytes];
     char folder[HOST_MAX_PATH], voice_folder[HOST_MAX_PATH];
     char relation_keys[COUNT(pack_relation_fields)][PackKeyBytes];
+    unsigned char liked_by[OriginalAimMercs];
     unsigned char profile[DATA_MERC_RECORD], bio[DATA_BIO_RECORD];
     unsigned char *portrait;
     unsigned char small[PackSmallBytes];
@@ -1337,6 +1339,8 @@ typedef struct MercBinding {
 extern unsigned char guest_likes[];
 static MercPack merc_packs[DATA_MERC_SLOTS];
 static MercBinding merc_bindings[DATA_MERC_SLOTS];
+/* Only fill vacant likes in the live table. Never edit the original profiles or saves. */
+static unsigned char pack_like_active[OriginalAimMercs];
 static unsigned merc_pack_count;
 static unsigned long pack_portrait_offsets[DATA_MERC_SLOTS];
 static unsigned char fallback_small[PackSmallBytes];
@@ -1512,6 +1516,15 @@ static int read_merc_pack(const char *name, int is_dir, void *context)
             if (relation && relation->type == J_STRING && pack_key_valid((const char *)relation->text))
                 host_strcpy(pack->relation_keys[i], PackKeyBytes, (const char *)relation->text);
         }
+        const Json *liked_by = json_member(entry, "likedBy");
+        if (liked_by && liked_by->type == J_ARRAY) {
+            for (const Json *who = liked_by->first; who; who = who->next) {
+                if (who->type == J_NUMBER && who->number >= 0 && who->number < OriginalAimMercs &&
+                    who->number == floor(who->number))
+                    pack->liked_by[(unsigned)who->number] = 1;
+                else fprintf(stderr, "Merc packs: invalid likedBy entry in %s\n", file_name);
+            }
+        }
         copy_pack_text((char *)pack->profile, 10, nick);
         copy_pack_text((char *)pack->profile + 10, 30, full);
         char bio[DATA_BIO_RECORD];
@@ -1573,12 +1586,6 @@ static const MercPack *find_shipped_merc(unsigned id)
     return NULL;
 }
 
-const char *HostMercPackShippedFolder(unsigned id)
-{
-    const MercPack *pack = find_shipped_merc(id);
-    return pack ? pack->folder : NULL;
-}
-
 const char *HostMercPackFolder(unsigned id)
 {
     return HostMercPackInstalled(id) ? merc_bindings[id].pack->folder : NULL;
@@ -1615,6 +1622,10 @@ int HostMercPackInstalled(unsigned id)
 
 void HostMercPacksClear(void)
 {
+    for (unsigned who = 0; who < OriginalAimMercs; ++who) {
+        if (pack_like_active[who]) guest_likes[who] = 99;
+        pack_like_active[who] = 0;
+    }
     for (unsigned id = DATA_FIRST_ADDED_MERC; id <= DATA_MERC_LAST; ++id) {
         MercBinding *bound = merc_bindings + id;
         if (bound->key[0] && merc_pack_slot(id))
@@ -1674,6 +1685,9 @@ static void mount_pack_profiles(int keep_team)
             }
         }
         guest_likes[id] = profile[79];
+        if (bound->pack && getenv("JA_QUIRK_LOG"))
+            fprintf(stderr, "QUIRKS profile: %s (%u) quirk %u likes %u\n",
+                    bound->key, id, (unsigned)profile[47], (unsigned)profile[79]);
         if (!bound->pack && !hired) profile[42] = 0;
         if (profile[42] && hired && profile[75] < 50) profile[75] = 100;
         const unsigned char *small = bound->pack ? bound->pack->small : bound->portrait ? bound->small : fallback_small;
@@ -1683,6 +1697,21 @@ static void mount_pack_profiles(int keep_team)
         for (int y = 0; y < FACE_HEIGHT; ++y)
             memcpy(cell + y * FACE_SHEET_WIDTH, small + y * FACE_WIDTH, FACE_WIDTH);
     }
+    /* Catalogue order is by permanent ID, independent of campaign slot assignment. */
+    for (unsigned i = 0; i < merc_pack_count; ++i) {
+        const MercPack *pack = merc_packs + i;
+        unsigned id = DATA_FIRST_ADDED_MERC;
+        while (id <= DATA_MERC_LAST && merc_bindings[id].pack != pack) ++id;
+        if (id > DATA_MERC_LAST) continue;
+        for (unsigned who = 0; who < OriginalAimMercs; ++who) {
+            if (!pack->liked_by[who] || guest_likes[who] != 99) continue;
+            guest_likes[who] = (unsigned char)id;
+            pack_like_active[who] = 1;
+            if (getenv("JA_QUIRK_LOG"))
+                fprintf(stderr, "QUIRKS pack: %u likes %s (%u)\n", who, pack->key, id);
+        }
+    }
+    HostModsMountRosterFaces();
 }
 
 void HostMercPacksReset(int keep_team)

@@ -10,7 +10,7 @@ void HostMercPacksSave(HookRegs *r);
 int HostMercPacksLoad(HookRegs *r, unsigned length);
 int HostMercPackBound(unsigned id);
 int HostMercPackInstalled(unsigned id);
-const char *HostMercPackShippedFolder(unsigned id);
+void HostModsMountRosterFaces(void);
 const char *HostMercPackFolder(unsigned id);
 int HostMercPackTeamMember(unsigned id);
 const char *HostMercPackVoiceFolder(unsigned bank);

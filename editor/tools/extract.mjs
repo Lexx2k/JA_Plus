@@ -319,8 +319,16 @@ if (profiles && bios) {
       : path.join(packsDir, p.folder, 'voices');
     const own = {};
     for (const kind of ['aim', 'day', 'pst', 'names', 'battle', 'rel']) {
-      const dir = path.join(voice, kind);
-      if (fs.existsSync(dir)) own[kind] = fs.readdirSync(dir).filter(n => n.toLowerCase().endsWith('.wav')).length;
+      const cues = new Set();
+      for (const dir of [path.join(voice, 'hd', kind), path.join(voice, kind)]) {
+        if (!fs.existsSync(dir)) continue;
+        for (const name of fs.readdirSync(dir)) {
+          if (!/\.wav$/i.test(name)) continue;
+          const cue = name.match(/^(\d+)([ab]?)(?=[ ._-])/i);
+          cues.add(cue ? Number(cue[1]) + cue[2].toLowerCase() : name.toLowerCase());
+        }
+      }
+      if (cues.size) own[kind] = cues.size;
     }
     if (fs.existsSync(path.join(packsDir, p.folder, 'portrait-talk.png'))) own.face = true;
     if (Object.keys(own).length) data.ownVoices[merc.id] = own;

@@ -20,7 +20,8 @@
  *   - an 8-bit indexed PNG (what the tool writes) keeps its colour numbers exactly;
  *   - any other PNG is converted to the nearest colour of FACES.PCX (installed DAT\MAIN.DAT; the
  *     small faces of the same screen), which is close to, but not exactly, what the screen shows.
- * At start this file packs the pictures into DAT\MFX.DAT in the write folder (JA_ASSET_CACHE),
+ * When campaign slots are assigned, pack the pictures into DAT\MFX.DAT and overflow archives
+ * in the write folder (JA_ASSET_CACHE),
  * where the game's own loader finds it; the file is only rewritten when its content changes and
  * is deleted when no merc has a -talk.png any more. A merc without one keeps the "speaks as"
  * frames, so custom mercs without own pictures work as before.
@@ -33,6 +34,7 @@
 #include <string.h>
 #include "host-custom-merc.h"
 #include "host-merc-packs.h"
+#include "host-mods-fields.h"
 #include "host-png.h"
 #include "host-sys.h"
 
@@ -195,7 +197,8 @@ static int write_archive(const char *path, const char *name, const struct strip 
     return good;
 }
 
-static void load_face_archive(const char *archive_name, const char *subdir, int custom)
+static void load_face_archive(const char *archive_name, const char *subdir, int custom,
+                              unsigned first, unsigned end)
 {
     const char *data = HostModsDataDir();
     const char *root = getenv("JA_ASSET_CACHE");
@@ -209,16 +212,16 @@ static void load_face_archive(const char *archive_name, const char *subdir, int 
     static unsigned char pixels[STRIP_PIXELS];
     unsigned char palette[768];
     unsigned int count = 0, converted = 0;
-    unsigned int slots = custom ? CustomPortraitCount : CustomMercId - FIRST_ADDED_MERC;
-    for (unsigned int slot = 0; slot < slots && count < ARCHIVE_PLACES - 1u; ++slot) {
-        unsigned int merc = custom ? HostCustomPortraitId(slot) : FIRST_ADDED_MERC + slot;
+    for (unsigned int slot = first; slot < end && count < ARCHIVE_PLACES - 1u; ++slot) {
+        unsigned int merc = custom ? HostCustomPortraitId(slot) : slot;
         char path[HOST_MAX_PATH + 64];
-        const char *pack = merc < CustomMercId ? HostMercPackShippedFolder(merc) : NULL;
+        const char *pack = custom ? NULL : HostMercPackFolder(merc);
         if (pack) {
             if (host_snprintf(path, sizeof path, "%s" HOST_SEP "portrait-talk.png", pack) < 0) continue;
         } else if (custom) {
             if (!HostCustomPortraitPath(path, sizeof path, merc, "-talk")) continue;
-        } else if (!have || host_snprintf(path, sizeof path, "%s" HOST_SEP "%u-talk.png", folder, merc) < 0) continue;
+        } else if (merc >= CustomMercId || HostMercPackBound(merc) || !have ||
+                   host_snprintf(path, sizeof path, "%s" HOST_SEP "%u-talk.png", folder, merc) < 0) continue;
         if (!host_path_exists(path)) continue;
         int read = read_indexed(path, pixels, palette);
         if (read == 0) { read = read_converted(path, pixels, palette); converted += read == 1; }
@@ -249,13 +252,33 @@ static void load_face_archive(const char *archive_name, const char *subdir, int 
                          count, converted, archive, folder);
 }
 
-void HostModsLoadFaces(void)
+/* Each native directory holds 43 entries. Keep MFX for the original added slots.
+ * A saved campaign can assign the same pack a different number from a new game. */
+static unsigned extended_group(unsigned id)
+{
+    return (id - DATA_MERC_FIRST_EXTENDED) / (ARCHIVE_PLACES - 1u);
+}
+
+void HostModsMountRosterFaces(void)
 {
     memset(guest_face_own, 0, sizeof guest_face_own);
+    load_face_archive(ARCHIVE_NAME, "", 0, FIRST_ADDED_MERC, CustomMercId);
+    for (unsigned first = DATA_MERC_FIRST_EXTENDED; first <= DATA_MERC_LAST; first += ARCHIVE_PLACES - 1u) {
+        unsigned end = first + ARCHIVE_PLACES - 1u;
+        if (end > DATA_MERC_LAST + 1u) end = DATA_MERC_LAST + 1u;
+        unsigned id = first;
+        while (id < end && !HostMercPackInstalled(id)) ++id;
+        if (id == end) continue;
+        char name[16];
+        host_snprintf(name, sizeof name, "MFP%u.DAT", extended_group(first));
+        load_face_archive(name, "", 0, first, end);
+    }
+}
+
+void HostModsLoadFaces(void)
+{
     memset(custom_face_own, 0, sizeof custom_face_own);
-    load_face_archive(ARCHIVE_NAME, "", 0);
-    /* Each native directory holds 43 entries. Keep every editable roster slot available. */
-    load_face_archive(CUSTOM_ARCHIVE, HOST_SEP "custom", 1);
+    load_face_archive(CUSTOM_ARCHIVE, HOST_SEP "custom", 1, 0, CustomPortraitCount);
 }
 
 /* ---- hooks of patch-faces.ps1 (one HOST_HOOK line each, host-hook.h) ----------------------------
@@ -274,8 +297,10 @@ static void select_face_archive(HookRegs *r, uint32_t *merc)
               id < sizeof guest_face_own && guest_face_own[id];
     /* A missing custom strip still needs a valid entry in the installed MORF archives. */
     *merc = !own && HostIsCustomPortrait(id) ? (!HostCustomPortraitMatches(id, 0) ? 8u : 0u) : id;
-    if (own) host_strcpy(guest_face_archive, sizeof guest_face_archive,
-                         HostIsCustomPortrait(id) ? "dat\\" CUSTOM_ARCHIVE : "dat\\" ARCHIVE_NAME);
+    if (own && !HostIsCustomPortrait(id) && id >= DATA_MERC_FIRST_EXTENDED)
+        host_snprintf(guest_face_archive, sizeof guest_face_archive, "dat\\MFP%u.DAT", extended_group(id));
+    else if (own) host_strcpy(guest_face_archive, sizeof guest_face_archive,
+                              HostIsCustomPortrait(id) ? "dat\\" CUSTOM_ARCHIVE : "dat\\" ARCHIVE_NAME);
     hook_set_flag(r, HOOK_ZF, own);
 }
 
