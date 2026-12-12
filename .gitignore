@@ -16,7 +16,8 @@
 /game/settings.json.tmp
 /game/settings.json.bad
 /game/bullet-dump/
-/source/resources/
+/source/resources/*
+!/source/resources/mercs/
 /art/
 /source/third_party/nasm/
 /source/third_party/SDL/
