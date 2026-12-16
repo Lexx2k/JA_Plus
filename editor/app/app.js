@@ -4,6 +4,8 @@
 (() => {
   const D = window.JA_DATA;
   const $ = (id) => document.getElementById(id);
+  // The desktop title bar already shows the editor name and icon.
+  if (!window.jaDesktop) document.querySelector('header h1').hidden = false;
   if (!D) { $('missing').hidden = false; document.querySelector('main').hidden = true; return; }
   const L = D.layout, STORE = 'ja-editor-edits', SAVED = 'ja-editor-saved';
   const NAMES = { prof: 'EDT/NEWPROF.EDT', bio: 'EDT/BIOQUOTE.EDT', inv: 'EDT/INVQUOTE.EDT', tables: 'ja-tables.json' };
@@ -65,10 +67,10 @@
     return `He speaks with his own voice: ${parts.join(', ')} in data\\voices\\${m.id}. A line he has no recording of is spoken by the merc chosen here; most such lines are ones the game never asks of him (for example the informer reports of PST 7-11).`;
   };
   const MERC_GROUPS = [
-    { title: 'Identity', cols: 4, fields: [
+    { title: 'Identity', render: 'identity', fields: [
       { key: 'nick', label: 'Short name', src: 'raw', off: 0, len: 10, type: 'str' },
       { key: 'name', label: 'Full name', src: 'raw', off: 10, len: 30, type: 'str' },
-      raw('fee', 'Fee $ / day', 40, 'u16'),
+      raw('fee', 'Daily fee ($)', 40, 'u16'),
       raw('level', 'Level', 68),
     ] },
     { title: 'Attributes and skills', cols: 4, fields: [stat('health', 'Health', 42), stat('agility', 'Agility', 44), stat('dexterity', 'Dexterity', 66), stat('wisdom', 'Wisdom', 46),
@@ -101,7 +103,7 @@
       raw('colour', 'Map colour', 72, 'u8', 'Colour of the figure on the map'),
     ] },
     { title: 'Biography', fields: [{ key: 'bio', label: 'Text', src: 'bio', len: 320, type: 'text' }] },
-    { title: 'Set by the game while playing', collapsed: true, cols: 4, hint: 'The game overwrites these during a campaign; the file holds their starting values.', fields: [
+    { title: 'Set by the game while playing', panel: 'campaign', cols: 4, hint: 'The game overwrites these during a campaign; the file holds their starting values.', fields: [
       raw('avail', 'Availability', 75, 'u8', '0 = free, 1-49 = days away, 50 = on the team'),
       { key: 'grudge1', label: 'Grudge', src: 'raw', off: 59, type: 'merc' },
       { key: 'grudge2', label: 'Grudge 2', src: 'raw', off: 76, type: 'merc' },
@@ -125,9 +127,9 @@
       { key: 'wclass', label: 'Class', src: 'weapon', off: 0, type: 'choice', choices: { 0: 'Not a weapon', 1: 'Pistol', 2: 'Shotgun', 3: 'Rifle', 4: 'Blade' } },
       { key: 'wammo', label: 'Ammunition', src: 'weapon', off: 1, type: 'item' },
       { key: 'wdamage', label: 'Damage', src: 'weapon', off: 5, type: 'u8' },
-      { key: 'wspeed', label: 'Speed (higher = fewer action points per attack)', src: 'weapon', off: 3, type: 'u8' },
+      { key: 'wspeed', label: 'Speed', tip: 'Higher speed means fewer action points per attack.', src: 'weapon', off: 3, type: 'u8' },
       { key: 'wraise', label: 'Action points to raise', src: 'weapon', off: 2, type: 'u8' },
-      { key: 'wmove', label: 'Tiles moved before aim suffers (-5 per extra tile)', src: 'weapon', off: 4, type: 'u8' },
+      { key: 'wmove', label: 'Tiles before aim penalty', tip: 'Aim drops by 5 for each extra tile moved.', src: 'weapon', off: 4, type: 'u8' },
     ] },
     { title: 'General', need: 'raw', fields: [
       ITEM_USE,
@@ -215,10 +217,10 @@
   const RECIPE_FIELDS = [
     { key: 'a', label: 'Use this item', src: 'raw', off: 0, type: 'item' },
     { key: 'b', label: 'On this item', src: 'raw', off: 1, type: 'item' },
-    { key: 'result', label: 'Result (— = it is attached, no new item)', src: 'raw', off: 2, type: 'item' },
-    { key: 'how', label: 'How', src: 'raw', off: 3, type: 'choice', choices: { 0: 'Always works', 1: 'Skill check; failure damages both parts', 2: 'Skill check', 3: 'Skill check (explosives)', 4: 'Merge two of a kind (adds their condition)' } },
+    { key: 'result', label: 'Result', tip: 'Choose — for an attachment. This creates no new item.', src: 'raw', off: 2, type: 'item' },
+    { key: 'how', label: 'Method', src: 'raw', off: 3, type: 'choice', choices: { 0: 'Always works', 1: 'Skill check; failure damages both parts', 2: 'Skill check', 3: 'Skill check (explosives)', 4: 'Merge two of a kind (adds their condition)' } },
   ];
-  const RECIPE_GROUPS = [{ title: 'Recipe', hint: 'The game came with 82 recipes; our build has room for 128. Fill a free place to add one, clear a recipe to remove it. Sniper Scope and Silencer fit a gun when a recipe names them with that gun.', fields: RECIPE_FIELDS }];
+  const RECIPE_GROUPS = [{ title: 'Recipe', cols: 2, hint: 'Choose a result to make an item. Leave it at — to attach the first item to the second. There are 128 recipe slots.', fields: RECIPE_FIELDS }];
   const recipeText = (r) => {
     const [a, b, res] = RECIPE_FIELDS.slice(0, 3).map(f => val('recipes', r, f));
     if (!a && !b) return '(free place)';
@@ -253,11 +255,11 @@
   // Micky the arms dealer: settings and the rows of his stock (micky.json); prices are item values.
   const MICKY_SET = [
     { key: 'on', label: 'Micky visits', src: 'set', off: 0, type: 'flag' },
-    { key: 'chance', label: 'Chance per day that he shows up (%)', src: 'set', off: 1, type: 'u8', max: 100 },
-    { key: 'firstday', label: 'First day he can show up', src: 'set', off: 2, type: 'u8' },
-    { key: 'delaymin', label: 'Appears after at least (seconds on the map)', src: 'set', off: 3, type: 'u8' },
-    { key: 'delaymax', label: 'Appears after at most (seconds on the map)', src: 'set', off: 4, type: 'u8' },
-    { key: 'ammo', label: 'Chance that a gun comes with its ammunition (%)', src: 'set', off: 5, type: 'u8', max: 100 },
+    { key: 'chance', label: 'Daily visit chance (%)', src: 'set', off: 1, type: 'u8', max: 100 },
+    { key: 'firstday', label: 'Earliest visit day', src: 'set', off: 2, type: 'u8' },
+    { key: 'delaymin', label: 'Minimum delay (s)', tip: 'Minimum time on the map before Micky appears.', src: 'set', off: 3, type: 'u8' },
+    { key: 'delaymax', label: 'Maximum delay (s)', tip: 'Maximum time on the map before Micky appears.', src: 'set', off: 4, type: 'u8' },
+    { key: 'ammo', label: 'Ammo included (%)', tip: 'Chance that a gun comes with its ammunition.', src: 'set', off: 5, type: 'u8', max: 100 },
   ];
   const MICKY_STOCK = [
     { key: 'item', label: 'Item', src: 'row', off: 0, type: 'item' },
@@ -266,7 +268,7 @@
     { key: 'weight', label: 'Chance against the rest of its group (%)', src: 'row', off: 3, type: 'u8', max: 100 },
   ];
   const MICKY_GROUPS = [
-    { title: 'Visits', need: 'set', cols: 1, hint: 'One roll per day when the map screen opens. Deadly Games rolls 85% before every mission after the first.', fields: MICKY_SET },
+    { title: 'Visits', need: 'set', cols: 3, hint: 'The game checks once a day when you open the map. Delays start when the map opens.', fields: MICKY_SET },
     { title: 'Stock row', need: 'row', hint: 'An offer has 2 to 5 lines. Each line picks one of the three groups with equal chance, then a row of that group. At 100% every row of a group comes up equally often, as in Deadly Games; 50% makes a row half as likely as the others, 0% keeps it in the list but never offers it (also not as the ammunition thrown in with a gun). The list shows the resulting chance per offer line. Items without a price are never offered.', fields: MICKY_STOCK },
   ];
   const mickyItem = (r) => (r.row ? val('micky', r, MICKY_STOCK[0]) : 0);
@@ -392,7 +394,23 @@
     persist();
   }
   const allFields = (kind) => [...KINDS[kind].groups.flatMap(g => g.fields), ...KINDS[kind].unknown];
-  const entryChanged = (kind, entry) => { if (KINDS[kind].readOnly) return false; const p = `${kind}.${entry.id}.`; return Object.keys(edits).some(k => k.startsWith(p)); };
+  function entryChanged(kind, entry) {
+    if (KINDS[kind].readOnly) return false;
+    if (kind === 'mercs' && (entry.id in picEdits || entry.pack?.changed)) return true;
+    const prefix = `${kind}.${entry.id}.`;
+    return Object.keys(edits).some(k => k.startsWith(prefix));
+  }
+
+  function revertMercDraft(merc) {
+    delete picEdits[merc.id];
+    const pack = merc.pack;
+    if (pack?.draft) delete merc.pack;
+    else if (pack?.changed) {
+      if (pack.originalVoice) pack.record.voiceSet = pack.originalVoice;
+      else delete pack.record.voiceSet;
+      pack.changed = false;
+    }
+  }
 
   // Where a field sits in the game's files, for the exported change list.
   function fileSpot(kind, entry, f) {
@@ -527,6 +545,7 @@
     }
     await writeFile(root, prefix + 'merc.json', JSON.stringify(profile, null, 2) + '\n');
     pack.record = profile;
+    delete pack.draft;
   }
   async function saveToGame() {
     const changes = changeList();
@@ -642,7 +661,10 @@
         for (const id of packSlots) base.set(active.subarray(id * width, (id + 1) * width), id * width);
         next.files[file] = toB64(base);
       }
-      for (const merc of D.mercs) if (merc.pack && !packSlots.has(merc.id)) delete merc.pack;
+      for (const merc of D.mercs) {
+        revertMercDraft(merc);
+        if (merc.pack && !packSlots.has(merc.id)) delete merc.pack;
+      }
       savedPics = Object.fromEntries(Object.entries(savedPics).filter(([id]) => packSlots.has(Number(id))));
       picEdits = {}; persistPics();
       itemPics = {}; itemPicsDirty = false; persistItemPics();
@@ -658,48 +680,107 @@
   const isWorkspaceTab = () => ['metavira', 'map', 'saves', 'scripts'].includes(state.kind);
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
   const itemName = (id) => { const it = D.items[id]; return it ? KINDS.items.listName(it) : `Item ${id}`; };
+  const { action, icon, rememberToggle } = window.JAUI;
+  const tabs = {
+    mercs: 'Mercs', items: 'Items', recipes: 'Recipes', micky: 'Micky',
+    metavira: 'Metavira', map: 'Map', scripts: 'Scripts', saves: 'Savegames',
+  };
+  for (const [kind, label] of Object.entries(tabs)) {
+    const tab = el('button', { type: 'button', id: 'tab-' + kind, onclick: () => {
+      state.kind = kind;
+      state.search = $('search').value = '';
+      renderAll();
+      $('list').querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+    } }, icon(kind), label);
+    if (KINDS[kind]) tab.append(el('span', { className: 'count' }));
+    $('tabs').append(tab);
+  }
+  $('actions').append(
+    Object.assign(action('save', 'Save to game', saveToGame, 'Write changes to game\\data for the next game start. The installed game stays untouched.'), { id: 'save' }),
+    Object.assign(action('discard', 'Discard changes', () => {
+      if (!confirm('Discard the changes that are not saved yet?')) return;
+      D.mercs.forEach(revertMercDraft);
+      picEdits = {};
+      persistPics();
+      itemPicsDirty = false;
+      persistItemPics();
+      edits = {};
+      persist();
+      status = '';
+      renderAll();
+    }, 'Discard unsaved changes across all data tabs.'), { id: 'revert' }),
+    Object.assign(action('restore', 'Restore originals', restoreOriginals, 'Remove the saved data files so the game uses its original data.'), { id: 'restore' }));
+  $('save').classList.add('primary');
+  $('query').prepend(icon('search'));
 
   function renderHeader() {
     const explore = isWorkspaceTab();
-    const tabs = ['mercs', 'items', 'recipes', 'micky'].map(kind => {
+    for (const [kind, label] of Object.entries(tabs)) {
+      const tab = $('tab-' + kind);
+      tab.classList.toggle('on', kind === state.kind);
+      tab.setAttribute('aria-pressed', String(kind === state.kind));
       const K = KINDS[kind];
+      if (!K) continue;
       const count = kind === 'mercs' ? K.list.filter(mercListed).length
         : kind === 'items' ? K.list.filter(itemExists).length
-        : kind === 'recipes' ? K.list.filter(r => r.raw[0] || r.raw[1]).length : K.list.filter(r => mickyItem(r)).length;
-      return [kind, K.label + ' (' + count + ')'];
-    });
-    tabs.push(['metavira', 'Metavira'], ['map', 'Map'], ['scripts', 'Scripts'], ['saves', 'Savegames']);
-    $('tabs').replaceChildren(...tabs.map(([kind, label]) => el('button', {
-      className: kind === state.kind ? 'on' : '',
-      textContent: label,
-      onclick: () => { state.kind = kind; state.search = ''; $('search').value = ''; renderAll(); },
-    })));
-    for (const id of ['changes', 'save', 'revert', 'restore', 'notes']) $(id).hidden = explore;
+        : kind === 'recipes' ? K.list.filter(r => val(kind, r, RECIPE_FIELDS[0]) || val(kind, r, RECIPE_FIELDS[1])).length
+        : K.list.filter(r => mickyItem(r)).length;
+      tab.querySelector('.count').textContent = ' ' + count;
+      tab.title = label + ' (' + count + ')';
+    }
+    for (const id of ['changes', 'actions', 'notes']) $(id).hidden = explore;
     const n = Object.keys(edits).length + Object.keys(picEdits).length + (itemPicsDirty && !Object.keys(edits).length ? 1 : 0) +
       D.mercs.filter(m => m.pack?.changed).length;
-    $('changes').textContent = [n ? `${n} unsaved change${n === 1 ? '' : 's'}` : '', status].filter(Boolean).join(' · ');
+    $('changes').textContent = n ? `${n} unsaved` : '';
     $('changes').className = n ? 'pending' : '';
+    $('message').hidden = explore || !status;
+    $('message').textContent = status;
     $('save').disabled = $('revert').disabled = !n;
     const saved = current.patches.length || current.added.items.length || Object.keys(savedPics).length || Object.keys(dgSaved).length || Object.keys(D.originalFiles).some(k => current.files[k] !== D.originalFiles[k]);
     $('restore').disabled = !saved;
   }
   function renderList() {
     const K = KINDS[state.kind], q = state.search.trim().toLowerCase();
-    $('filters').replaceChildren(...Object.keys(K.filters).map(name => el('button', { className: name === state.filter[state.kind] ? 'on' : '', textContent: name, onclick: () => { state.filter[state.kind] = name; renderList(); } })));
-    if (state.kind === 'items' && D.exeKnown) $('filters').append(el('button', { className: 'add', textContent: '+ New item', title: 'Creates a new item next to the existing ones', onclick: newItem }));
-    if (state.kind === 'mercs') $('filters').append(el('button', { className: 'add', textContent: '+ New merc', title: 'Creates a new merc next to the existing ones', onclick: newMerc }));
+    const label = state.kind === 'micky' ? 'stock' : K.label.toLowerCase();
+    $('search').placeholder = 'Search ' + label + ' or ID';
+    $('search').setAttribute('aria-label', $('search').placeholder);
+    $('search').title = $('search').placeholder + ' (Ctrl+F)';
+    $('create').replaceChildren();
+    if (state.kind === 'items' && D.exeKnown) $('create').append(action('add', 'New item', newItem, 'Create an item alongside the existing ones.'));
+    if (state.kind === 'mercs') $('create').append(action('add', 'New merc', newMerc, 'Create a merc alongside the existing ones.'));
+    $('filters').replaceChildren(...Object.keys(K.filters).map(name => {
+      const active = name === state.filter[state.kind];
+      return el('button', { className: active ? 'on' : '', ariaPressed: String(active), textContent: name, onclick: () => {
+        state.filter[state.kind] = name;
+        renderList();
+        $('list').scrollTop = 0;
+        $('filters').querySelector('.on').focus();
+      } });
+    }));
     const rows = K.list.filter(K.filters[state.filter[state.kind]]).filter(e => !q || `${K.listName(e)} ${K.title(e)} ${e.id}`.toLowerCase().includes(q));
+    $('list').setAttribute('aria-label', K.label);
+    $('no-results').hidden = rows.length > 0;
     $('list').replaceChildren(...rows.map(e => {
       const art = K.art(e);
-      const li = el('li', { className: (e.id === state.id[state.kind] ? 'on ' : '') + (entryChanged(state.kind, e) ? 'changed' : ''), onclick: () => select(state.kind, e.id) },
+      const selected = e.id === state.id[state.kind];
+      const li = el('li', { id: 'entry-' + e.id, role: 'option', ariaSelected: String(selected), title: K.title(e),
+        className: (selected ? 'on ' : '') + (entryChanged(state.kind, e) ? 'changed' : ''), onclick: () => select(state.kind, e.id) },
         el('span', { className: 'icon ' + K.artClass }, art ? el('img', { src: art, alt: '' }) : null),
         el('span', {}, el('div', { className: 'name', textContent: K.listName(e) }), K.sub(e) ? el('div', { className: 'sub', textContent: K.sub(e) }) : null),
         el('span', { className: 'id', textContent: e.id }));
       li.dataset.id = e.id;
       return li;
     }));
+    const active = $('list').querySelector('.on');
+    if (active) $('list').setAttribute('aria-activedescendant', active.id);
+    else $('list').removeAttribute('aria-activedescendant');
   }
   function select(kind, id) {
+    if (kind !== state.kind || !$('list').querySelector(`li[data-id="${id}"]`)) {
+      state.search = $('search').value = '';
+      const K = KINDS[kind], target = K.list.find(e => e.id === id);
+      if (target && !K.filters[state.filter[kind]](target)) state.filter[kind] = 'All';
+    }
     state.kind = kind; state.id[kind] = id;
     renderAll();
     const row = $('list').querySelector(`li[data-id="${id}"]`);
@@ -734,9 +815,17 @@
     }
     if (f.tip) row.title = f.tip;
     const label = f === ITEM_UNITS ? itemUnitsLabel(val(kind, entry, ITEM_USE)) : f.label;
-    row.append(el('label', { textContent: label }));
+    const control = 'field-' + editKey(kind, entry, f);
+    row.append(el('label', { textContent: label, htmlFor: control }));
     if (f.bar) { bar = el('i'); bar.style.width = Math.min(100, cur) + '%'; row.append(el('span', { className: 'bar' }, bar)); }
-    row.append(input);
+    if (f.type === 'item' && kind !== 'dgitems') {
+      const picker = window.JAMapItemPicker.create(input, label, id => sprite(D.items[id]));
+      picker.trigger.id = control;
+      row.append(picker.root);
+    } else {
+      input.id = control;
+      row.append(input);
+    }
     mark();
     return row;
   }
@@ -764,23 +853,27 @@
         grid.children[g.fields.indexOf(f)].querySelector('.map-item-picker-trigger').focus({ preventScroll: true });
       };
       return el('div', { className: 'slot' + (id ? '' : ' empty') + (locked ? ' locked' : '') + (editKey(kind, entry, f) in edits ? ' changed' : '') },
-        el('div', { className: 'slotname', textContent: f.label }),
+        el('div', { className: 'slotname' }, f.label,
+          id ? action('open', 'Open ' + itemName(id), () => select('items', id), 'View this item in the Items tab.') : null,
+          id ? action('close', 'Remove ' + itemName(id) + ' from ' + f.label, () => set(f, 0)) : null),
         el('div', { className: 'pic' }, pic ? el('img', { src: pic, alt: '' }) : null),
-        picker.root,
-        id ? el('button', { className: 'x', textContent: '×', title: 'Remove', onclick: () => set(f, 0) }) : null,
-        id ? el('a', { className: 'go', textContent: 'view', title: 'Open this item', onclick: () => select('items', id) }) : null);
+        picker.root);
     };
     const draw = () => {
       grid.replaceChildren(...g.fields.map(card));
       const n = Math.max(gives(chest), gives(vest));
-      note.textContent = n ? `The vest gives ${n} pockets; a merc starts with at most ${pockets.length} pocket items.` : 'No pocket vest: nothing can go into pockets.';
+      note.textContent = n ? `${n} pockets available · ${pockets.length} starting slots maximum` : 'Equip clothing with pockets to unlock the pocket slots.';
     };
     draw();
     return el('div', { className: 'group' }, el('h3', { textContent: g.title }), note, grid);
   }
   function refreshListRow(kind, entry) {
+    if (kind !== state.kind) return;
+    const reset = $('detail').querySelector('.entry-reset');
+    if (reset) reset.disabled = !entryChanged(kind, entry);
     const row = $('list').querySelector(`li[data-id="${entry.id}"]`);
-    if (!row || kind !== state.kind) return;
+    if (!row) return;
+    row.title = KINDS[kind].title(entry);
     row.classList.toggle('changed', entryChanged(kind, entry));
     row.querySelector('.name').textContent = KINDS[kind].listName(entry);
     const sub = row.querySelector('.sub'); if (sub) sub.textContent = KINDS[kind].sub(entry);
@@ -899,7 +992,7 @@
         id.reportValidity();
         return;
       }
-      target.pack = { folder: key, record: { id: key }, xml: '' };
+      target.pack = { folder: key, record: { id: key }, xml: '', draft: true };
       fillNewMerc(target, D.mercs[1], { nick: 'New', name: 'New Merc', bio: 'A new face at A.I.M.' });
       dialog.close();
       state.filter.mercs = 'Added'; select('mercs', target.id);
@@ -924,7 +1017,7 @@
     const target = shipped === null ? freeMercSlot() : D.mercs.find(merc => merc.id === shipped && !merc.pack && !mercExists(merc));
     if (!target) { if (!quiet) alert('No roster slot is available for this merc.'); return null; }
     const folder = D.mercs.some(merc => merc.pack?.folder === slug) ? key : slug;
-    target.pack = { folder, record: { id: key }, xml: '' };
+    target.pack = { folder, record: { id: key }, xml: '', draft: true };
     const voices = m.sex ? FEMALE_VOICES : MALE_VOICES;
     fillNewMerc(target, D.mercs[1], { nick: m.nick.slice(0, 9), name: m.name.slice(0, 29), bio: m.bio.slice(0, 319), voice: voices[m.id % voices.length] });
     copyMercStats(m, target);
@@ -965,7 +1058,7 @@
     const K = KINDS[kind], isMerc = kind === 'dgmercs', art = K.art(e);
     const targets = isMerc ? D.mercs.filter(m => !isCustomTemplate(m)).map(m => [m.id, `${KINDS.mercs.listName(m)}  (${m.id})`]) : D.items.filter(i => i.id).map(i => [i.id, `${itemName(i.id)}  (${i.id})`]);
     const pick = el('select', {}, el('option', { value: '', textContent: isMerc ? 'Replace which merc…' : 'Replace which item…' }), ...targets.map(([v, t]) => el('option', { value: v, textContent: t })));
-    const go = el('button', { textContent: 'Copy into this slot', disabled: true, onclick: () => (isMerc ? copyMerc : copyItem)(e, Number(pick.value)) });
+    const go = Object.assign(action('copy', 'Copy into this slot', () => (isMerc ? copyMerc : copyItem)(e, Number(pick.value))), { disabled: true });
     pick.onchange = () => { go.disabled = pick.value === ''; };
     const twin = !isMerc && e.twin !== undefined ? el('a', { textContent: `same as ${itemName(e.twin)} (${e.twin})`, onclick: () => select('items', e.twin) }) : null;
     const parts = [el('div', { className: 'head' },
@@ -990,7 +1083,7 @@
         return el('div', { className: 'slot readonly' + (id ? '' : ' empty') }, el('div', { className: 'slotname', textContent: label }),
           el('div', { className: 'pic' }, id && it && it.picture ? el('img', { src: it.picture, alt: '' }) : null),
           el('div', { className: 'slottext', textContent: id ? dgItemName(id) : '—' }),
-          id ? el('a', { className: 'go', textContent: 'view', onclick: () => select('dgitems', id) }) : null); })));
+          id ? Object.assign(action('open', 'Open item', () => select('dgitems', id)), { className: 'action go' }) : null); })));
       if (e.bio) group('Biography', el('p', { className: 'prose', textContent: e.bio }));
     } else {
       group('Description', el('p', { className: 'prose', textContent: e.description || '—' }));
@@ -1011,7 +1104,18 @@
     const kind = state.kind, K = KINDS[kind], entry = K.list.find(e => e.id === state.id[kind]) || K.list[0];
     if (!entry) { $('detail').replaceChildren(el('p', { textContent: 'Nothing to show.' })); return; }
     if (K.readOnly) { $('detail').replaceChildren(...dgDetail(kind, entry)); $('detail').scrollTop = 0; return; }
-    const reset = el('button', { textContent: 'Revert this entry', disabled: !entryChanged(kind, entry), onclick: () => { const p = `${kind}.${entry.id}.`; for (const k of Object.keys(edits)) if (k.startsWith(p)) delete edits[k]; persist(); renderAll(); } });
+    const reset = action('undo', 'Revert this entry', () => {
+      const p = `${kind}.${entry.id}.`;
+      for (const k of Object.keys(edits)) if (k.startsWith(p)) delete edits[k];
+      if (kind === 'mercs') {
+        revertMercDraft(entry);
+        persistPics();
+      }
+      persist();
+      renderAll();
+    }, 'Undo unsaved changes for this entry only.');
+    reset.classList.add('entry-reset');
+    reset.disabled = !entryChanged(kind, entry);
     if (kind === 'mercs' && isCustomTemplate(entry)) {
       $('detail').replaceChildren(
         el('div', { className: 'head' }, el('div', {}, el('h2', { textContent: K.title(entry) }),
@@ -1023,48 +1127,70 @@
     }
     const art = K.art(entry);
     const firstFree = () => D.recipes.find(r => !val('recipes', r, RECIPE_FIELDS[0]) && !val('recipes', r, RECIPE_FIELDS[1]));
-    const addNew = kind === 'recipes' ? el('button', { textContent: 'New recipe', disabled: !firstFree(), onclick: () => select('recipes', firstFree().id) }) : null;
-    const clear = kind === 'recipes' ? el('button', { textContent: 'Clear recipe', onclick: () => { for (const f of RECIPE_FIELDS) setVal(kind, entry, f, 0); renderAll(); } }) : null;
+    const addNew = kind === 'recipes' ? action('add', 'New recipe', () => select('recipes', firstFree().id)) : null;
+    if (addNew) addNew.disabled = !firstFree();
+    const clear = kind === 'recipes' ? action('remove', 'Clear recipe', () => { for (const f of RECIPE_FIELDS) setVal(kind, entry, f, 0); renderAll(); }) : null;
     const mickyFree = () => MICKY.slice(1).find(r => !mickyItem(r));
-    const mickyAdd = kind === 'micky' ? el('button', { textContent: 'Add an item to his stock', disabled: !mickyFree(), onclick: () => { state.filter.micky = 'Free'; select('micky', mickyFree().id); } }) : null;
-    const mickyRemove = kind === 'micky' && entry.row && mickyItem(entry) ? el('button', { textContent: 'Remove from his stock', onclick: () => { setVal('micky', entry, MICKY_STOCK[0], 0); state.filter.micky = 'All'; select('micky', 0); } }) : null;
+    const mickyAdd = kind === 'micky' ? action('add', 'Add an item to stock', () => { state.filter.micky = 'Free'; select('micky', mickyFree().id); }) : null;
+    if (mickyAdd) mickyAdd.disabled = !mickyFree();
+    const mickyRemove = kind === 'micky' && entry.row && mickyItem(entry) ? action('remove', 'Remove from stock', () => { setVal('micky', entry, MICKY_STOCK[0], 0); state.filter.micky = 'All'; select('micky', 0); }) : null;
     const added = kind === 'mercs' && entry.id >= D.firstAdded;
     const chooser = Object.assign(el('input', { type: 'file', accept: 'image/*', hidden: true }), { onchange: async () => { if (!chooser.files[0]) return; try { await importPicture(entry.id, chooser.files[0]); renderAll(); } catch (err) { alert(err.message); } } });
-    const picture = added ? el('button', { textContent: art ? 'Change picture…' : 'Choose picture…', title: 'Import an image or a 148×69 portrait sheet', onclick: () => chooser.click() }) : null;
+    const picture = added ? action('picture', art ? 'Change picture…' : 'Choose picture…', () => chooser.click(), 'Import an image or a 148×69 portrait sheet.') : null;
     const addedItem = kind === 'items' && entry.id >= FIRST_ITEM;
-    const remove = added ? el('button', { textContent: 'Remove merc', onclick: () => removeMerc(entry) }) : addedItem ? el('button', { textContent: 'Remove item', onclick: () => removeItem(entry) }) : null;
+    const remove = added ? action('remove', 'Remove merc', () => removeMerc(entry)) : addedItem ? action('remove', 'Remove item', () => removeItem(entry)) : null;
+    const meta = kind === 'micky' ? (entry.set ? 'Settings' : `Stock row ${entry.id}` + (mickyItem(entry) ? ` · ${mickyChance(entry).toFixed(1)}% chance per offer line` : ''))
+      : `${K.label.slice(0, -1)} ${entry.id}` + (added || addedItem ? ' · added' : '');
+    const heading = el('div', { className: 'heading' },
+      el('div', { className: 'headline' }, el('h2', { textContent: K.title(entry) }), el('span', { className: 'meta', textContent: meta }),
+        el('div', { className: 'tools' }, addNew, mickyAdd, picture, reset, clear, remove, mickyRemove, added ? chooser : null)));
     const head = el('div', { className: 'head' },
-      el('div', { className: `art ${K.artClass}` + (art ? '' : ' none') }, art ? el('img', { src: art, alt: '' }) : 'no picture'),
-      el('div', {}, el('h2', { textContent: K.title(entry) }), el('div', { className: 'meta', textContent: kind === 'micky' ? (entry.set ? 'Settings' : `Stock row ${entry.id}` + (mickyItem(entry) ? ` · ${mickyChance(entry).toFixed(1)}% chance per offer line` : '')) : `${K.label.slice(0, -1)} ${entry.id}` + (added ? ' · added merc' : addedItem ? ' · added item' : '') }), el('div', { className: 'tools' }, reset, clear, addNew, picture, remove, mickyAdd, mickyRemove, added ? chooser : null)));
+      art || added ? el('div', { className: `art ${K.artClass}` + (art ? '' : ' none') }, art ? el('img', { src: art, alt: '' }) : 'No portrait') : null, heading);
     if (kind === 'mercs' && art && window.JAFACES) {
       const sheet = portraitSheet(entry), voice = MERC_GROUPS.flatMap(g => g.fields || []).find(f => f.key === 'voice');
       if (sheet) window.JAFACES.attach(head.querySelector('.art'), sheet, [entry.id, ...(entry.id >= D.firstAdded && voice ? [val('mercs', entry, voice)] : [])]);
     }
     const parts = [head];
     if (kind === 'mercs' && entry.pack) {
-      const input = el('input', { type: 'text', value: entry.pack.record.voiceSet || '', placeholder: 'Use voices/ in this pack',
+      const pack = entry.pack;
+      const input = el('input', { type: 'text', value: pack.record.voiceSet || '', placeholder: 'Use voices/ in this pack',
         onchange: () => {
           const value = input.value.trim();
-          if (value && !J0.mercPackKey.test(value)) { alert('Enter the folder name of a shared voice set.'); return; }
-          if (value) entry.pack.record.voiceSet = value;
-          else delete entry.pack.record.voiceSet;
-          entry.pack.changed = true;
+          if (value && !J0.mercPackKey.test(value)) {
+            alert('Enter the folder name of a shared voice set.');
+            input.value = pack.record.voiceSet || '';
+            return;
+          }
+          if (!pack.changed) pack.originalVoice = pack.record.voiceSet || '';
+          if (value) pack.record.voiceSet = value;
+          else delete pack.record.voiceSet;
+          pack.changed = value !== pack.originalVoice;
+          input.classList.toggle('changed', pack.changed);
           renderHeader();
+          refreshListRow(kind, entry);
         } });
+      input.classList.toggle('changed', !!pack.changed);
       parts.push(el('div', { className: 'group' }, el('h3', { textContent: entry.pack.record.id }),
         el('label', {}, 'Shared voice set ', input)));
     }
     for (const g of K.groups) {
       if (g.need && !entry[g.need]) continue;
       if (g.only && !g.only(entry)) continue;
+      if (g.render === 'identity') {
+        heading.append(el('div', { className: 'identity', role: 'group', ariaLabel: g.title }, ...g.fields.map(f => fieldRow(kind, entry, f))));
+        continue;
+      }
       if (g.render === 'equipment') { parts.push(equipmentGroup(kind, entry, g)); continue; }
       const grid = el('div', { className: 'grid' + (g.cols ? ' cols' + g.cols : (g.fields.some(f => f.label.length > 22) ? ' roomy' : '')) }, ...g.fields.map(f => fieldRow(kind, entry, f)));
       const hint = g.hint ? el('p', { className: 'hint', textContent: typeof g.hint === 'function' ? g.hint(entry) : g.hint }) : null;
-      parts.push(g.collapsed ? el('details', { className: 'group' }, el('summary', { textContent: g.title }), hint, grid) : el('div', { className: 'group' }, el('h3', { textContent: g.title }), hint, grid));
+      const panel = kind === 'items' && g.need === 'weapon' && !val(kind, entry, WEAPON_CLASS) ? 'weapon' : g.panel;
+      parts.push(panel
+        ? rememberToggle(kind + '.' + panel, el('details', { className: 'group' }, el('summary', { textContent: g.title }), hint, grid))
+        : el('div', { className: 'group' }, el('h3', { textContent: g.title }), hint, grid));
     }
     if (kind === 'dgitems') {
       const pick = el('select', {}, el('option', { value: '', textContent: 'Replace which item…' }), ...D.items.filter(i => i.id).map(i => el('option', { value: i.id, textContent: `${itemName(i.id)}  (${i.id})` })));
-      const go = el('button', { textContent: 'Copy into this slot', disabled: true, onclick: () => copyItem(entry, Number(pick.value)) });
+      const go = Object.assign(action('copy', 'Copy into this slot', () => copyItem(entry, Number(pick.value))), { disabled: true });
       pick.onchange = () => { go.disabled = pick.value === ''; };
       head.querySelector('.tools').append(pick, go);
       head.querySelector('.meta').textContent = `Deadly Games item ${entry.id} · ${entry.isNew ? 'not in the game yet' : 'also in Jagged Alliance'}`;
@@ -1087,13 +1213,32 @@
           : el('span', { className: 'hint', textContent: 'All 128 recipe places are in use; clear one on the Recipes tab to add another.' })))));
     }
     const unknown = K.unknown.filter(f => entry[f.src]);
-    if (unknown.length) parts.push(el('details', { className: 'group' }, el('summary', { textContent: 'Not read by the game' }),
+    if (unknown.length) parts.push(rememberToggle(kind + '.unknown', el('details', { className: 'group' }, el('summary', { textContent: 'Not read by the game' }),
       el('p', { className: 'hint', textContent: 'No code in the game was found that reads these bytes. The label is the position inside the record.' }),
-      el('div', { className: 'grid narrow' }, ...unknown.map(f => fieldRow(kind, entry, f)))));
-    $('detail').replaceChildren(...parts);
-    $('detail').scrollTop = 0;
+      el('div', { className: 'grid narrow' }, ...unknown.map(f => fieldRow(kind, entry, f))))));
+
+    // Keep an expanded section in view even if the next profile has extra fields above it.
+    const detail = $('detail');
+    const bounds = detail.getBoundingClientRect();
+    const visible = detail.scrollTop && [...detail.querySelectorAll(':scope > details[open]')].find(section => {
+      const box = section.getBoundingClientRect();
+      return box.bottom > bounds.top && box.top < bounds.bottom;
+    });
+    const next = visible && parts.find(part => part.dataset.panel === visible.dataset.panel);
+    const top = next && visible.getBoundingClientRect().top;
+    detail.replaceChildren(...parts);
+    if (next) detail.scrollTop += next.getBoundingClientRect().top - top;
+    else detail.scrollTop = 0;
   }
   function renderAll() {
+    // Discarding a newly created record can leave its slot empty.
+    for (const kind of ['mercs', 'items']) {
+      const K = KINDS[kind], selected = K.list.find(e => e.id === state.id[kind]);
+      if (selected && !K.filters.All(selected)) {
+        const next = K.list.find(K.filters[state.filter[kind]]) || K.list.find(K.filters.All);
+        if (next) state.id[kind] = next.id;
+      }
+    }
     renderHeader();
     const explore = isWorkspaceTab();
     const workspace = document.querySelector('main');
@@ -1133,10 +1278,33 @@
   // Edits kept from an earlier session that now equal the saved data are no longer changes.
   for (const key of Object.keys(edits)) { const [kind, id, name] = key.split('.'); const K = KINDS[kind]; const entry = K && K.list.find(e => String(e.id) === id); const f = entry && allFields(kind).find(x => x.key === name); if (!f || !entry[f.src] && f.type !== 'str' && f.type !== 'text' || edits[key] === original(entry, f)) delete edits[key]; }
   persist();
-  $('search').oninput = (e) => { state.search = e.target.value; renderList(); };
-  $('save').onclick = saveToGame;
-  $('restore').onclick = restoreOriginals;
-  $('revert').onclick = () => { if (confirm('Discard the changes that are not saved yet?')) { picEdits = {}; persistPics(); edits = {}; persist(); renderAll(); } };
+  $('search').oninput = (e) => { state.search = e.target.value; renderList(); $('list').scrollTop = 0; };
+  document.addEventListener('keydown', event => {
+    if (isWorkspaceTab() || document.querySelector('dialog[open], :popover-open')) return;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'f') {
+      event.preventDefault();
+      $('search').focus();
+      $('search').select();
+    }
+  });
+  $('search').onkeydown = event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'Enter') return;
+    const first = $('list').firstElementChild;
+    if (!first) return;
+    event.preventDefault();
+    first.click();
+    $('list').focus();
+  };
+  $('list').onkeydown = event => {
+    const current = $('list').querySelector('.on');
+    const next = { ArrowDown: current?.nextElementSibling || (!current && $('list').firstElementChild),
+      ArrowUp: current?.previousElementSibling || (!current && $('list').lastElementChild),
+      Home: $('list').firstElementChild, End: $('list').lastElementChild };
+    if (Object.hasOwn(next, event.key)) {
+      event.preventDefault();
+      if (next[event.key]) next[event.key].click();
+    }
+  };
   try {
     if (DG && !localStorage.getItem('ja-dg-mercs-added') && !D.mercs.some(m => m.id >= D.firstAdded && mercExists(m))) {
       for (const m of DG.mercs) if (m.isNew && m.id < 70) addDgMerc(m, true);

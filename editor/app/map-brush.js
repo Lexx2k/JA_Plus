@@ -24,9 +24,15 @@
 
   const materials = [
     { id: 'grass', label: 'Grass', group: 'Ground', layer: 0, value: 1, variants: [1, 2, 3, 4] },
-    { id: 'bare-ground', label: 'Bare ground', group: 'Ground', layer: 0, value: 20, variants: [20, 21, 22, 23] },
+    { id: 'vegetation-ground', label: 'Grass mix 1', group: 'Ground', layer: 0, value: 36 },
+    { id: 'grass-2', label: 'Grass mix 2', group: 'Ground', layer: 0, value: 55 },
+    { id: 'grass-3', label: 'Grass mix 3', group: 'Ground', layer: 0, value: 74 },
+    { id: 'grass-4', label: 'Grass mix 4', group: 'Ground', layer: 0, value: 93 },
+    { id: 'bare-ground', label: 'Dirt road', badge: 'Road', group: 'Ground', layer: 0, value: 21 },
     { id: 'floor', label: 'Building floor', group: 'Ground', layer: 0, value: 24, variants: floor },
-    { id: 'vegetation-ground', label: 'Vegetated ground', group: 'Ground', layer: 0, value: 32, variants: [32, 33, 34, 35] },
+    { id: 'water-shallow', label: 'Shallow water', badge: 'S', group: 'Water', layer: 0, value: 128 },
+    { id: 'water-medium', label: 'Medium water', badge: 'M', group: 'Water', layer: 0, value: 151 },
+    { id: 'water-deep', label: 'Deep water', badge: 'D', group: 'Water', layer: 0, value: 154 },
     { id: 'bush', label: 'Bush', group: 'Vegetation', layer: 1, value: 39, variants: [39, 40, 41] },
     { id: 'tree', label: 'Tree', group: 'Vegetation', layer: 1, value: 42, variants: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51] },
     { id: 'sap-tree', label: 'Sap tree', group: 'Vegetation', layer: 1, value: 54, variants: [54] },
@@ -37,12 +43,6 @@
       id: 'wall-' + edge, label: edge[0].toUpperCase() + edge.slice(1) + ' wall',
       group: 'Wall', layer: 1, value: wall[edge],
     })),
-    { id: 'water-shallow', label: 'Shallow water', group: 'Water', layer: 0, value: 128 },
-    { id: 'water-deep', label: 'Deep water', group: 'Water', layer: 0, value: 153 },
-    { id: 'water-north', label: 'Water bank north', group: 'Water', layer: 0, value: 109 },
-    { id: 'water-east', label: 'Water bank east', group: 'Water', layer: 0, value: 113 },
-    { id: 'water-south', label: 'Water bank south', group: 'Water', layer: 0, value: 115 },
-    { id: 'water-west', label: 'Water bank west', group: 'Water', layer: 0, value: 111 },
   ];
 
   function waterTile(landMask, depth, variant = 0) {

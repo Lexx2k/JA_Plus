@@ -21,7 +21,7 @@ function readGame() {
   const run = spawnSync(process.execPath, [path.join(editorDir, 'tools', 'extract.mjs')], {
     cwd: editorDir, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, encoding: 'utf8', windowsHide: true,
   });
-  if (run.status !== 0) dialog.showErrorBox('Jagged Alliance editor', 'Reading the game files failed.\n\n' + (run.stderr || run.stdout || run.error || ''));
+  if (run.status !== 0) dialog.showErrorBox('JA+ Editor', 'Reading the game files failed.\n\n' + (run.stderr || run.stdout || run.error || ''));
   return run.status === 0;
 }
 
@@ -136,7 +136,8 @@ function openWindow() {
   const remembered = !process.env.JA_EDITOR_TEST_SCRIPT;
   const { maximized, ...options } = (remembered ? windowState.restoreOptions : (o) => o)({
     width: 1500, height: 950, minWidth: 900, minHeight: 600, backgroundColor: '#1a1a18',
-    title: 'Jagged Alliance editor', autoHideMenuBar: true,
+    title: 'JA+ Editor', autoHideMenuBar: true,
+    icon: path.join(editorDir, 'app', 'ja-plus-editor.ico'),
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false },
   });
   const win = new BrowserWindow(options);

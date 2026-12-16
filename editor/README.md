@@ -1,10 +1,18 @@
-# Jagged Alliance editor
+# JA+ Editor
 
 Folder layout: `Start Editor.cmd` and this file at the top; `app\` is the editor page (and `app\data\game-data.js`, generated at each start); `desktop\` is the Electron window and its `node_modules`; `tools\` holds the scripts that read the game, generate the host header, extract Deadly Games material and apply a downloaded save.
 
 Browse and edit the mercs and items of Jagged Alliance 1 (English GOG release, version 1.13), with Deadly Games as a second, read-only source.
 
-Run **Start Editor.cmd**. It reads the game files with Node.js, writes `app\data\game-data.js`, and opens `app\index.html` from disk in the default browser. There is no server. Run it again after the game files change.
+Run **Start Editor.cmd**. It reads the game files with Node.js, writes `app\data\game-data.js`, and opens the editor locally in Electron or the default browser. There is no server. Run it again after the game files change.
+
+## Finding and editing records
+
+- In Mercs, Items, Recipes and Micky, press **Ctrl+F** to search by name or ID. Press **Enter** to open the first match. Use **↑** and **↓** to browse the list or **Home** and **End** to jump to either end.
+- Expand **Set by the game while playing** once to keep it open across mercs. Each collapsible section remembers its own state in the editor, including after a restart. Closing a section keeps it closed until you open it again.
+- Hover over an icon to see its action. The **+** beside the search box creates a merc or item. Recipes and stock have their own **+** beside the entry title.
+- The curved arrow beside a record reverts only that entry. The disk and circled **×** at the top save or discard changes across the four data tabs. The clock arrow restores the original base data after confirmation.
+- Map, Scripts and Savegames each have their own save controls. In a saved merc’s inventory, select **Show raw bytes** to inspect or edit the 12 bytes for each slot.
 
 ## The data folder
 

@@ -68,6 +68,7 @@
           const value = shadow.masks[source];
           if (value === 23) {
             if (pixels[target] !== emptyPixel) pixels[target] = shadow.lookup[pixels[target]];
+            else if (model.brushPreview) pixels[target] = 1;
           } else if (value !== 0) {
             pixels[target] = value;
           }
@@ -172,27 +173,65 @@
     return { pixels, width: pixelWidth, height: pixelHeight };
   }
 
-  function render({ canvas, model, visible }) {
-    const scene = renderIndexed(model, visible);
-    if (canvas.width !== scene.width) canvas.width = scene.width;
-    if (canvas.height !== scene.height) canvas.height = scene.height;
-    const context = canvas.getContext('2d');
-    const image = context.createImageData(scene.width, scene.height);
-    const colors = model.atlas.colors;
-    for (let i = 0; i < scene.pixels.length; i++) {
-      const index = scene.pixels[i];
-      if (index === emptyPixel) continue;
-      const pixel = 4 * i;
-      const color = 3 * index;
+  // JA1 loc_1110C checks the 300 ms counter inside the 200 ms branch.
+  // The slow band therefore advances every other tick. Both rotate left.
+  const cycleMs = 200;
+  const cycling = index => index >= 0xa5 && index <= 0xb2;
+  function cycleColors(base, tick) {
+    const colors = Uint8Array.from(base);
+    for (let i = 0xa5; i <= 0xb2; i++) {
+      const fast = i >= 0xac, first = fast ? 0xac : 0xa5;
+      const source = first + (i - first + (fast ? tick : Math.floor(tick / 2))) % 7;
+      colors.set(base.subarray(3 * source, 3 * source + 3), 3 * i);
+    }
+    return colors;
+  }
+
+  // Retain the composited indices so a palette change never needs another
+  // pass over the map layers, shadows, or water labels.
+  function paintPixels(context, image, pixels, colors, cycleOnly = false) {
+    let animated = false;
+    for (let i = 0; i < pixels.length; i++) {
+      const index = pixels[i];
+      if (cycling(index)) animated = true;
+      else if (cycleOnly || index === emptyPixel) continue;
+      const pixel = 4 * i, color = 3 * index;
       image.data[pixel] = colors[color];
       image.data[pixel + 1] = colors[color + 1];
       image.data[pixel + 2] = colors[color + 2];
       image.data[pixel + 3] = 255;
     }
-    context.putImageData(image, 0, 0);
+    if (!cycleOnly || animated) context.putImageData(image, 0, 0);
+    return animated;
   }
 
-  const preview = { render, renderIndexed };
+  function render({ canvas, model, visible, colors = model.atlas.colors }) {
+    const scene = renderIndexed(model, visible);
+    if (canvas.width !== scene.width) canvas.width = scene.width;
+    if (canvas.height !== scene.height) canvas.height = scene.height;
+    const context = canvas.getContext('2d');
+    const image = context.createImageData(scene.width, scene.height);
+    if (paintPixels(context, image, scene.pixels, colors))
+      return next => paintPixels(context, image, scene.pixels, next, true);
+  }
+
+  // Render the brush once at native resolution. Leave room around its anchor
+  // for the original canopy, scenery offsets and shadow masks.
+  function renderBrush(canvas, model, layer, value, colors) {
+    const width = 3, height = 4, stride = model.stride;
+    const cells = new Int16Array(width * height * stride);
+    for (let at = 0; at < cells.length; at += stride) {
+      cells[at + groundLayer] = -1;
+      cells[at + shadeLayer] = 99;
+    }
+    cells[(2 * width + 1) * stride + layer.id] = value;
+    return render({ canvas, colors, visible: new Set([layer.id]), model: {
+      width, height, stride, cells, atlas: model.atlas, brushPreview: true,
+      editorDepthLabels: model.editorDepthLabels,
+    } });
+  }
+
+  const preview = { render, renderIndexed, renderBrush, cycleMs, cycleColors, cycling, paintPixels };
   if (typeof module === 'object') module.exports = preview;
   else window.JAMapPreview = preview;
 })();

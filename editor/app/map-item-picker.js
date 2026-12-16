@@ -16,6 +16,7 @@
     list.popover = 'auto';
     const search = document.createElement('input');
     search.type = 'search';
+    search.spellcheck = false;
     search.placeholder = 'Search items…';
     search.setAttribute('aria-label', 'Search ' + label.toLowerCase());
     search.className = 'map-item-picker-search';
@@ -55,7 +56,8 @@
       const selected = select.selectedOptions[0];
       content(trigger, selected);
       trigger.disabled = select.disabled;
-      trigger.title = select.title || selected?.title || selected?.label || '';
+      const hint = select.title || selected?.title;
+      trigger.title = [...new Set([selected?.label, hint].filter(Boolean))].join('\n');
       trigger.setAttribute('aria-label', selected ? label + ': ' + selected.label : label);
     }
     function focus(choice) {

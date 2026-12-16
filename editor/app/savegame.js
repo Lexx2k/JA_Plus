@@ -10,6 +10,7 @@
   const desktop = window.jaDesktop && window.jaDesktop.saves ? window.jaDesktop : null;
   const make = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
   const button = (textContent, onclick, title) => make('button', { type: 'button', textContent, onclick, title: title || '' });
+  const { action, rememberToggle } = window.JAUI;
 
   // ---- state -----------------------------------------------------------------------------------
   let folder = null;      // { kind: 'desktop' | 'handle', handle, files: [{ path, handle, dir, slot }], current }
@@ -267,7 +268,10 @@
       body.append(tr);
     }
     table.append(body);
-    return table;
+    const toggle = rememberToggle('saves.inventoryBytes', make('input', { type: 'checkbox' }));
+    return make('div', { className: 'save-inventory' },
+      make('label', { className: 'show-bytes' }, toggle, 'Show raw bytes'),
+      make('div', { className: 'save-scroll' }, table));
   }
 
   // ---- views -----------------------------------------------------------------------------------
@@ -293,10 +297,10 @@
     const dayField = field(st, STATE.day, { set: (v) => S.setDay(sv, v) });
     const T = (fn, text) => () => { fn(); status = text; render(); };
     const quick = [
-      button('Heal the team', T(() => { for (const s of team()) S.healSoldier(sv, s); }, 'Living team members healed'), 'Restore health and stop bleeding'),
-      button('Rest the team', T(() => { for (const s of team()) sv.bytes[S.soldierAt(sv, s) + 0x18a] = 100; }, 'Energy set to 100')),
-      button('Repair all gear', T(() => { for (const s of team()) for (let k = 0; k < S.SLOTS; k++) { const b = S.soldierAt(sv, s) + k * S.ITEM; if (sv.bytes[b] && D.items[sv.bytes[b]]?.raw?.[8]) sv.bytes[b + 2] = 100; } }, 'Condition of the team\'s items set to 100'), 'Items that have a condition value'),
-      button('Stats to 100', T(() => { for (const s of team()) for (const k of STAT_KEYS) S.set(sv, S.soldierAt(sv, s), SOLD[k], 100); }, 'The team\'s skills set to 100'), 'Agility, dexterity, wisdom and the skills of the team (not health)'),
+      action('heal', 'Heal the team', T(() => { for (const s of team()) S.healSoldier(sv, s); }, 'Living team members healed'), 'Restore health and stop bleeding'),
+      action('rest', 'Rest the team', T(() => { for (const s of team()) sv.bytes[S.soldierAt(sv, s) + 0x18a] = 100; }, 'Energy set to 100'), 'Set team energy to 100.'),
+      action('repair', 'Repair all gear', T(() => { for (const s of team()) for (let k = 0; k < S.SLOTS; k++) { const b = S.soldierAt(sv, s) + k * S.ITEM; if (sv.bytes[b] && D.items[sv.bytes[b]]?.raw?.[8]) sv.bytes[b + 2] = 100; } }, 'Condition of the team\'s items set to 100'), 'Items that have a condition value'),
+      action('stats', 'Stats to 100', T(() => { for (const s of team()) for (const k of STAT_KEYS) S.set(sv, S.soldierAt(sv, s), SOLD[k], 100); }, 'The team\'s skills set to 100'), 'Agility, dexterity, wisdom and the skills of the team (not health)'),
     ];
     const projected = field(st, { ...STATE.balance, label: 'Projected company balance ($)' });
     const cash = field(st, { ...STATE.cash, label: 'Company cash ($)', ...S.cashLimits(sv) }, {
@@ -330,7 +334,7 @@
     const parts = [make('div', { className: 'head' }, make('div', { className: 'art merc' + (art ? '' : ' none') }, art ? make('img', { src: art, alt: '' }) : 'no picture'),
       make('div', {}, make('h2', { textContent: soldierTitle(s) }), make('div', { className: 'meta', textContent: `${roleOf(s)} · soldier slot ${s} · record at file offset 0x${b.toString(16)}` })))];
     const life = S.get(sv, b, SOLD.life), savedProfile = S.profileAt(sv, id);
-    const heal = button('Heal', () => { S.healSoldier(sv, s); render(); }, 'Restore health and stop bleeding');
+    const heal = action('heal', 'Heal', () => { S.healSoldier(sv, s); render(); }, 'Restore health and stop bleeding.');
     heal.disabled = !life || !!sv.bytes[b + 0x188];
     const revive = !life && sv.kind === 'day' && s < 8 && sv.bytes[b + 0x182] ? button('Revive for deployment', () => {
       const max = savedProfile != null ? S.get(sv, savedProfile, PROFILE.health) : D.mercs[id]?.raw?.[42];
@@ -343,17 +347,17 @@
     if (s < 8) parts.push(group('Contract', null,
       grid('save-grid', field(b, SOLD.salary, { set: v => S.setContractSalary(sv, s, v) }))));
     parts.push(group('Attributes and skills', null, grid('save-grid', ...STAT_KEYS.map(k => field(b, SOLD[k])))));
-    parts.push(group('Inventory', 'Units: rounds in a gun, pieces in a stack, 99 for a single item. Changing the item fills in its units when new and condition 100. Pockets beyond what the vest gives are locked. The last column holds all 12 bytes.', make('div', { className: 'save-scroll' }, inventory(b))));
+    parts.push(group('Inventory', 'Units count rounds or pieces in a stack. A single item uses 99. Changing an item resets its units and condition. The vest determines which pockets are available.', inventory(b)));
     const position = S.canMoveSoldier(sv, s) ? moveMerc(s, b) : null;
     parts.push(group('Identity and position', null, grid('save-grid', ...['name', 'profile', 'body', 'slot', 'tile', 'sight'].map(k => field(b, SOLD[k]))), position));
-    if (savedProfile != null) parts.push(make('details', { className: 'group' }, make('summary', { textContent: 'Profile of ' + profileName(id) + ' (campaign copy: fee, base stats)' }),
+    if (savedProfile != null) parts.push(rememberToggle('saves.profile', make('details', { className: 'group' }, make('summary', { textContent: 'Profile of ' + profileName(id) + ' (campaign copy: fee, base stats)' }),
       make('p', { className: 'hint', textContent: 'The profile is the merc\'s record at A.I.M.; the soldier record above is what he has on the map. The fee is the daily salary.' }),
-      grid('save-grid', ...S.PROFILE_FIELDS.map(f => field(savedProfile, f, { originalBase: S.profileAt(open.originalSave, id) })))));
+      grid('save-grid', ...S.PROFILE_FIELDS.map(f => field(savedProfile, f, { originalBase: S.profileAt(open.originalSave, id) }))))));
     return parts;
   }
   function moveMerc(slot, base) {
     const tile = make('input', { type: 'number', min: 0, max: 3135, value: S.get(open.save, base, SOLD.tile), ariaLabel: 'Destination tile' });
-    const move = button('Move to tile', () => {
+    const move = action('locate', 'Move to tile', () => {
       try { S.moveSoldier(open.save, slot, tile.valueAsNumber); status = soldierTitle(slot) + ' moved to tile ' + tile.valueAsNumber; }
       catch (err) { status = err.message; header(); return; }
       renderDetail(); header();
@@ -381,11 +385,11 @@
       const units = make('input', { type: 'number', min: 0, max: 255, value: r[1] }), cond = make('input', { type: 'number', min: 0, max: 255, value: r[2] });
       const change = (k, v) => { const list = sv.stock.map(x => [...x]); list[i][k] = v; S.setStock(sv, list); renderDetail(); header(); };
       sel.onchange = () => change(0, Number(sel.value)); units.onchange = () => change(1, Number(units.value)); cond.onchange = () => change(2, Number(cond.value));
-      const del = button('Remove', () => { S.setStock(sv, sv.stock.filter((_, k) => k !== i)); renderDetail(); header(); });
+      const del = action('remove', 'Remove from stock', () => { S.setStock(sv, sv.stock.filter((_, k) => k !== i)); renderDetail(); header(); });
       return make('tr', {}, make('td', { className: 'save-item' }, picked(sel, 'Stock item')), make('td', {}, units), make('td', {}, cond), make('td', {}, del));
     });
     const addSel = make('select', {}, ...itemOptions().filter(([v]) => v > 0 && v < S.STOCK_KINDS).map(([v, t]) => make('option', { value: v, textContent: t })));
-    const add = button('Add', () => { const id = Number(addSel.value), it = D.items[id]; S.setStock(sv, [...sv.stock, [id, it && it.raw ? it.raw[3] : 99, 100]]); renderDetail(); header(); });
+    const add = action('add', 'Add to stock', () => { const id = Number(addSel.value), it = D.items[id]; S.setStock(sv, [...sv.stock, [id, it && it.raw ? it.raw[3] : 99, 100]]); renderDetail(); header(); });
     return [make('h2', { textContent: 'Base stock' }),
       make('p', { className: 'hint', textContent: 'Gear waiting at the base (what the office equipment screen offers). One line per piece: item, units, condition. Items 136 and up are kept in the Micky block of our build and are not shown here. Changing this part moves the rest of the file; the bytes after it are kept as they are.' }),
       make('div', { className: 'save-actions' }, make('span', { className: 'save-item' }, picked(addSel, 'Item to add')), add),
@@ -462,7 +466,7 @@
     }
     return [make('h2', { textContent: 'Raw bytes' }),
       make('p', { className: 'hint', textContent: 'Hex view of the file, 512 bytes at a time. docs\\savegame-format.md lists the blocks.' }),
-      make('div', { className: 'save-actions' }, jump, make('span', { textContent: 'Offset' }), at, button('◀', () => go(rawAt - 512)), button('▶', () => go(rawAt + 512))),
+      make('div', { className: 'save-actions' }, jump, make('span', { textContent: 'Offset' }), at, action('previous', 'Previous 512 bytes', () => go(rawAt - 512)), action('next', 'Next 512 bytes', () => go(rawAt + 512))),
       make('table', { className: 'save-hexview' }, make('tbody', {}, ...rows))];
   }
 
@@ -471,22 +475,30 @@
   function header() {
     if (!headEl) return;
     const n = changedBytes();
+    const download = open && !open.inFolder && !open.fileHandle;
+    const write = download ? action('download', 'Download save', save) :
+      action('save', 'Save changes', save, 'Write the selected file and keep a backup beside it.');
+    write.classList.add('primary');
+    const revert = action('discard', 'Discard changes', discard, 'Discard edits to the selected save.');
+    write.disabled = revert.disabled = !open || !n;
     headEl.replaceChildren(
-      button(desktop ? 'Read saves again' : 'Open saves folder…', chooseFolder, desktop ? 'Lists the saves in game\\saves again' : 'Choose the game\'s saves folder (game\\saves)'),
-      button('Open file…', openFile, 'Open a single save file from anywhere'),
+      action(desktop ? 'refresh' : 'folder', desktop ? 'Read saves again' : 'Open saves folder…', chooseFolder, desktop ? 'Refresh the list in game\\saves.' : 'Choose the game’s saves folder (game\\saves).'),
+      action('file', 'Open file…', openFile, 'Open a single save file from anywhere.'),
       make('span', { className: 'spacer' }),
-      make('span', { className: n ? 'pending' : '', textContent: [open ? (n ? `${n} byte${n === 1 ? '' : 's'} changed` : 'no changes') : '', status].filter(Boolean).join(' · ') }),
-      Object.assign(button(open && !open.inFolder && !open.fileHandle ? 'Download save' : 'Save changes', save, 'Writes the selected file. The editor keeps a backup beside it.'), { className: 'primary', disabled: !open || !n }),
-      Object.assign(button('Discard changes', discard), { disabled: !open || !n }));
+      make('span', { role: 'status', className: n ? 'pending' : '', textContent: [n ? `${n} byte${n === 1 ? '' : 's'} changed` : '', status].filter(Boolean).join(' · ') }),
+      write, revert);
   }
-  const row = (cls, name, sub, onclick, art) => make('li', { className: cls, onclick },
-    art !== undefined ? make('span', { className: 'icon merc' }, art ? make('img', { src: art, alt: '' }) : null) : null,
-    make('span', {}, make('div', { className: 'name', textContent: name }), sub ? make('div', { className: 'sub', textContent: sub }) : null));
+  function row(cls, name, sub, onclick, art) {
+    const label = make('span', {}, make('span', { className: 'name', textContent: name }),
+      sub ? make('span', { className: 'sub', textContent: sub }) : null);
+    return make('li', { className: cls }, onclick ? make('button', { type: 'button', className: 'save-entry', onclick },
+      art ? make('span', { className: 'icon merc' }, make('img', { src: art, alt: '' })) : null, label) : label);
+  }
   const ORDER = ['quick.sav', 'day.sav', 'office.sav'];
   const byKind = (a, b) => ((ORDER.indexOf(leafOf(a.path).toLowerCase()) + 9) % 9) - ((ORDER.indexOf(leafOf(b.path).toLowerCase()) + 9) % 9) || a.path.localeCompare(b.path);
-  const partsRow = (label, files) => make('li', { className: 'save-parts' },
-    make('details', {}, make('summary', { textContent: label }),
-      ...files.map(f => button(kindOf(f.path), () => openFromFolder(f), f.path))));
+  const partsRow = (key, label, files) => make('li', { className: 'save-parts' },
+    rememberToggle('saves.files.' + key, make('details', {}, make('summary', { textContent: label }),
+      ...files.map(f => button(kindOf(f.path), () => openFromFolder(f), f.path)))));
   function renderList() {
     const items = [];
     if (open && !browsing) {
@@ -521,12 +533,12 @@
           items.push(make('li', { className: 'save-slot' + (open?.inFolder && open.path === main.path ? ' on' : '') },
             make('button', { type: 'button', className: 'save-open', title: main.path, onclick: () => openFromFolder(main) },
               make('span', { className: 'name', textContent: name }), make('span', { className: 'sub', textContent: summary }))));
-          if (files.length > 1) items.push(partsRow('Supporting snapshots', files.slice(1)));
+          if (files.length > 1) items.push(partsRow(key, 'Supporting snapshots', files.slice(1)));
         }
       }
       if (!slots.size) items.push(row('save-hint', 'No slot saves yet', 'Save in the game with F11 to create one.'));
       const top = folder.files.filter(f => !slotOf(f.path)).sort(byKind);
-      if (top.length) items.push(partsRow('Game working files', top));
+      if (top.length) items.push(partsRow('working', 'Game working files', top));
     } else if (open) {
       items.push(make('li', { className: 'save-folder', textContent: open.path }));
       for (const e of entries()) items.push(row(e.id === view ? 'on' : '', e.label, e.sub, () => { view = e.id; render(); }, e.art || null));

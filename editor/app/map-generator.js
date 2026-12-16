@@ -1,36 +1,286 @@
 (() => {
   'use strict';
 
+  const openings = typeof module === 'object' && module.exports ? require('./map-openings.js') : window.JAMapOpenings;
+
   // The native tool treats the selection as floor. Its wall coordinates are on
   // the four corners of floor cells, one grid unit north and west from them.
   const N = 1, E = 2, S = 4, W = 8;
   const directions = [[0, -1, N, S], [1, 0, E, W], [0, 1, S, N], [-1, 0, W, E]];
+  const wallNeighbors = [
+    ['NW', -1, -1], ['N', 0, -1], ['NE', 1, -1], ['W', -1, 0],
+    ['E', 1, 0], ['SW', -1, 1], ['S', 0, 1], ['SE', 1, 1],
+  ];
   const empty = () => ({ ground: [], walls: [], objects: [], cover: [], shade: [] });
   const failure = error => ({ ...empty(), error });
 
   // Ordinary wall and corner IDs shared by the native JA1/DG cell layouts.
   const plainWall = { 3: 74, 5: 57, 6: 55, 9: 70, 10: 56, 12: 73 };
-  const highWall = { 3: 105, 5: 88, 6: 86, 9: 101, 10: 87, 12: 104 };
+  const roofFamilies = Object.freeze([18, 19, 20]);
   const plainVariants = new Set([55, 56, 57, 70, 71, 72, 73, 74, 75, 76, 78, 80, 82, 83,
     86, 87, 88, 101, 102, 103, 104, 105, 106, 107, 109, 110, 111, 113, 114]);
 
   // DG loc_7D908 and loc_7AA58 put wall caps on the row above the wall
   // and sample the matching east or south shade cells. The indices below
   // are shared with the stock JA1 building examples.
-  const cap = { 55: 64, 56: 65, 70: 0, 71: 64, 73: 66, 74: 67,
-    86: 73, 87: 74, 101: 0, 102: 73, 104: 75, 105: 76 };
+  const cap = { 55: 64, 56: 65, 58: 65, 59: 65, 60: 65, 61: 65, 62: 65, 71: 64, 73: 66, 74: 67, 80: 66,
+    86: 73, 87: 74, 89: 74, 90: 74, 91: 74, 92: 74, 93: 74, 102: 73, 104: 75, 105: 76, 111: 75,
+    117: 74, 118: 74, 119: 74, 120: 74, 121: 74, 127: 65, 129: 74 };
   const wallShades = {
+    55: [[1, 1, 71]],
     56: [[0, 1, 72]],
     57: [[1, 0, 70]],
     70: [[1, 0, 70], [0, 1, 72], [1, 1, 73]],
+    71: [[1, 1, 71]],
     72: [[1, 0, 70]],
     73: [[1, 0, 75]],
     74: [[0, 1, 74]],
+    78: [[1, 0, 70]],
+    80: [[1, 0, 75]],
   };
+
+  for (const id of [58, 59, 60, 61, 62, 127]) wallShades[id] = wallShades[56];
+  for (const id of [65, 66, 67, 68, 69, 115, 128]) wallShades[id] = wallShades[57];
+
+  // DG loc_7D908 uses the same floor-neighbor test for either input family.
+  // Bits are NW,N,NE,W,E,SW,S,SE. Both jump tables select the inside face
+  // for every mask with SE set and these additional masks below 128.
+  const insideMasks = new Set([12, 13, 17, 21, 29, 34, 35, 36, 37, 39, 44, 45, 48, 49, 50, 51, 52, 53, 55,
+    61, 65, 68, 69, 76, 77, 81, 85, 93, 97, 99, 101, 103, 109, 113, 115, 117, 119, 125]);
+  function wallFace(x, y, floor, outside) {
+    if (floor(x + 1, y + 1)) return outside + 31;
+    const mask = wallNeighbors.reduce((bits, [, dx, dy], i) => floor(x + dx, y + dy) ? bits | (1 << i) : bits, 0);
+    return insideMasks.has(mask) ? outside + 31 : outside;
+  }
+
+  // At a wall vertex the four adjacent floor cells determine which edges
+  // continue through it. The next vertex down also changes the upper trim.
+  function boundary(x, y, floor) {
+    const nw = floor(x, y), ne = floor(x + 1, y), sw = floor(x, y + 1), se = floor(x + 1, y + 1);
+    return (nw !== ne ? N : 0) | (ne !== se ? E : 0) | (sw !== se ? S : 0) | (nw !== sw ? W : 0);
+  }
+  function wallShape(mask, below, inside) {
+    // At a partition the south/east pieces supply the visible join.
+    if (mask === (N | S | W) && below === (N | E)) return 72;
+    if ((mask & (S | E)) === (S | E)) mask = S | E;
+    else if ((mask & (W | E)) === (W | E)) mask = W | E;
+    else if ((mask & (N | S)) === (N | S)) mask = N | S;
+    if (below === (N | W)) {
+      if (mask === (N | S)) return 72;
+      if (mask === (E | S) && !inside) return 71;
+    }
+    if (below === (N | E)) {
+      if (mask === (N | S)) return 78;
+      if (mask === (W | S)) return 80;
+    }
+    return plainWall[mask];
+  }
+
+  function tileVariants(width, variants, random) {
+    // One cache per drag keeps the texture on each cell stable as the boundary moves.
+    return function variant(kind, x, y) {
+      const key = kind + (y * width + x);
+      if (variants?.has(key)) return variants.get(key);
+      const choice = Math.min(3, Math.floor(random() * 4));
+      variants?.set(key, choice);
+      return choice;
+    };
+  }
+
+  function finishWalls(plan, changes, { width, height, structure, object, shade, hasFloor }) {
+    const within = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
+    const index = (x, y) => y * width + x;
+    // Remove only trim and shadows belonging to a replaced wall. Clear
+    // them before stamping the new shadows so adjacent corners can overlap.
+    const shadows = new Map();
+    const setShadow = (x, y, value) => shadows.set(index(x, y), { x, y, value });
+    for (const { x, y, value } of changes.values()) {
+      const former = structure(x, y);
+      plan.walls.push({ x, y, value });
+      // Vertical exterior windows sometimes carry the right-edge cap on
+      // either half. Clear that trim when the window moves indoors.
+      const trim = former === 115 || former === 128 ? 66 : cap[former];
+      if (cap[value] || (trim && object(x, y - 1) === trim)) {
+        plan.objects.push({ x, y: y - 1, value: cap[value] || 0 });
+      }
+      for (const [dx, dy, shadow] of wallShades[former] || []) {
+        if (shade(x + dx, y + dy) === shadow) setShadow(x + dx, y + dy, 99);
+      }
+    }
+    for (const { x, y } of plan.ground) {
+      const old = shade(x, y);
+      if (old >= 70 && old <= 75) setShadow(x, y, 99);
+    }
+    // A changed corner can uncover the shadow of a neighboring wall that
+    // did not itself change. Resolve the three possible sources in order.
+    const updatedWall = (x, y) => within(x, y) ? changes.get(index(x, y))?.value ?? structure(x, y) : 0;
+    for (const { x, y, value } of changes.values()) {
+      if (value === 74 || structure(x, y) === 74) {
+        if (shade(x, y) === 73 || value === 74) setShadow(x, y, 99);
+      }
+      for (const [dx, dy] of wallShades[value] || []) {
+        if (within(x + dx, y + dy) && !hasFloor(x + dx, y + dy)) setShadow(x + dx, y + dy, 99);
+      }
+      if ([56, 74].includes(value) || [56, 74].includes(structure(x, y))) {
+        if (updatedWall(x + 1, y + 1) === 74) setShadow(x + 1, y + 1, 99);
+      }
+    }
+    for (const cell of shadows.values()) {
+      const { x, y } = cell;
+      if (hasFloor(x, y)) continue;
+      for (const [dx, dy] of [[1, 0], [0, 1], [1, 1]]) {
+        const source = updatedWall(x - dx, y - dy);
+        const mask = wallShades[source]?.find(([sx, sy]) => sx === dx && sy === dy);
+        if (mask) cell.value = mask[2];
+      }
+      if (updatedWall(x, y) === 74 && [56, 74].includes(updatedWall(x - 1, y - 1))) cell.value = 73;
+    }
+    for (const [id, cell] of shadows) {
+      if (cell.value === shade(cell.x, cell.y)) shadows.delete(id);
+    }
+    plan.shade = [...shadows.values()];
+  }
+
+  function affectedRoofs(ground, width, height) {
+    const roof = new Set();
+    for (const { x, y } of ground) {
+      for (const [dx, dy] of [[-2, -1], [-1, -1], [0, -1], [-1, -2], [0, -2]]) {
+        const px = x + dx, py = y + dy;
+        if (px >= 0 && py >= 0 && px < width && py < height) roof.add(py * width + px);
+      }
+    }
+    return roof;
+  }
+
+  // A floor projects one tile northwest, plus a strip above its north edge.
+  function roofTile(x, y, hasFloor, previous, offset, variant) {
+    const left = !hasFloor(x - 1, y);
+    if (!hasFloor(x, y)) {
+      if (!hasFloor(x, y + 1)) return 0;
+      return offset + (hasFloor(x - 1, y + 1) ? 83 : 82);
+    }
+    if (!hasFloor(x, y + 1)) return offset + (left ? 85 : 84);
+    if (left) return offset + 86;
+    if (!hasFloor(x + 1, y)) return offset + 92;
+    const tiles = [87, 88, 89, 92];
+    if (tiles.includes(previous - offset)) return previous;
+    return offset + tiles[variant('roof', x - 1, y - 1)];
+  }
+
+  function planRoomRemoval({ width, height, x0, y0, x1, y1,
+    floor = () => false, wall = () => false, blocked = () => false, occupied = () => false,
+    structure = () => 0, object = () => 0, shade = () => 99, cover = () => 0,
+    variants, random = Math.random }) {
+    const plan = empty();
+    const within = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
+    const index = (x, y) => y * width + x;
+    const oldFloor = (x, y) => within(x, y) && floor(x, y);
+    const removed = new Set(), affected = new Set();
+    const variant = tileVariants(width, variants, random);
+    for (let y = Math.max(0, Math.min(y0, y1)); y <= Math.min(height - 1, Math.max(y0, y1)); y++) {
+      for (let x = Math.max(0, Math.min(x0, x1)); x <= Math.min(width - 1, Math.max(x0, x1)); x++) {
+        if (!oldFloor(x, y)) continue;
+        removed.add(index(x, y));
+        plan.ground.push({ x, y, value: 1 + variant('ground', x, y) });
+        for (let dy = -2; dy <= 0; dy++) {
+          for (let dx = -1; dx <= 0; dx++) {
+            if (within(x + dx, y + dy)) affected.add(index(x + dx, y + dy));
+          }
+        }
+      }
+    }
+    if (!removed.size) return failure('Drag over the floor of the room to remove.');
+    const remains = (x, y) => oldFloor(x, y) && !removed.has(index(x, y));
+    const supported = (x, y) => remains(x, y) || remains(x + 1, y) || remains(x, y + 1) || remains(x + 1, y + 1);
+    const changes = new Map(), handled = new Set(), splitWindows = new Set();
+    plan.removedDoors = [];
+    function exposedSide(x, y) {
+      const mask = boundary(x, y, remains);
+      if (mask === (W | E)) return remains(x, y) ? 'south' : 'north';
+      if (mask === (N | S)) return remains(x, y) ? 'east' : 'west';
+    }
+    for (const id of affected) {
+      const x = id % width, y = Math.floor(id / width);
+      if (handled.has(id) || !wall(x, y) || plainVariants.has(structure(x, y))) continue;
+      if (supported(x, y) && boundary(x, y, oldFloor) === boundary(x, y, remains)) continue;
+      const feature = openings.findFeature(x, y, structure, width, height);
+      if (!feature) continue;
+      const horizontal = feature.side === 'north' || feature.side === 'south';
+      const gone = feature.cells.every(c => !supported(c.x, c.y));
+      const side = exposedSide(x, y);
+      if (!gone && (!side || horizontal !== (side === 'north' || side === 'south') ||
+          !feature.cells.every(c => exposedSide(c.x, c.y) === side))) {
+        if (feature.kind === 'door') return failure('Adjust the rectangle to keep or remove the entire doorway.');
+        // A window split by a new corner gives way to the backing wall.
+        for (const c of feature.cells) {
+          splitWindows.add(index(c.x, c.y));
+          affected.add(index(c.x, c.y));
+        }
+        continue;
+      }
+      const cells = gone ? feature.cells : openings.faceFeature(feature, side, structure, width, height);
+      if (gone && feature.kind === 'door') plan.removedDoors.push(index(feature.x, feature.y));
+      for (const cell of cells) {
+        const { x, y } = cell;
+        const spot = index(x, y);
+        handled.add(spot);
+        changes.set(spot, { x, y, value: gone ? 0 : cell.structure });
+        if (cell.object) {
+          const trim = object(x, y);
+          if (trim && trim !== feature.cells[0].object && trim !== cell.object) {
+            return failure('The upper door frame contains another object.');
+          }
+          plan.objects.push({ x, y, value: gone ? 0 : cell.object });
+        }
+      }
+    }
+
+    for (const id of affected) {
+      if (handled.has(id)) continue;
+      const x = id % width, y = Math.floor(id / width);
+      const old = boundary(x, y, oldFloor), next = boundary(x, y, remains);
+      const former = structure(x, y);
+      if (!next) {
+        if (wall(x, y) && !supported(x, y) && (old || oldFloor(x, y))) {
+          changes.set(id, { x, y, value: 0 });
+        } else if (splitWindows.has(id)) {
+          // The other half of a vertical window can still lie inside a partition.
+          changes.set(id, { x, y, value: 88 });
+        }
+        continue;
+      }
+      const below = boundary(x, y + 1, remains);
+      if (!splitWindows.has(id) && old === next) {
+        // A new turn below can reshape plain trim, never half of an opening.
+        if (!(next & S) || !plainVariants.has(former) || below === boundary(x, y + 1, oldFloor)) continue;
+      }
+      if (next === (N | E | S | W)) return failure('Leave a connected corner between the remaining rooms.');
+      if (!wall(x, y) && (former || blocked(x, y) || occupied(x, y))) return failure('An object blocks the new outside wall.');
+      let mask = next;
+      // Preserve a partition that continues into the surviving room.
+      for (const [dx, dy, bit] of directions) {
+        const nx = x + dx, ny = y + dy;
+        if (within(nx, ny) && wall(nx, ny) && remains(nx, ny) && !boundary(nx, ny, remains)) mask |= bit;
+      }
+      const shape = wallShape(mask, below, remains(x + 1, y + 1));
+      const value = wallFace(x, y, remains, shape);
+      if (value !== former) changes.set(id, { x, y, value });
+    }
+    finishWalls(plan, changes, { width, height, structure, object, shade, hasFloor: remains });
+    for (const id of affectedRoofs(plan.ground, width, height)) {
+      const x = id % width, y = Math.floor(id / width), previous = cover(x, y);
+      if (previous < 82 || previous > 114) continue;
+      const offset = Math.floor((previous - 82) / 11) * 11;
+      const value = roofTile(x + 1, y + 1, remains, previous, offset, variant);
+      if (value !== previous) plan.cover.push({ x, y, value });
+    }
+    return plan;
+  }
 
   function planBuilding({ width, height, x0, y0, x1, y1,
     floor = () => false, wall = () => false, blocked = () => false,
-    structure = () => 0, cover = () => 0, occupied = () => false, roofStyle, random = Math.random }) {
+    structure = () => 0, object = () => 0, shade = () => 99, cover = () => 0, occupied = () => false,
+    roofStyle, variants, random = Math.random }) {
     const left = Math.min(x0, x1), right = Math.max(x0, x1);
     const top = Math.min(y0, y1), bottom = Math.max(y0, y1);
     if (left === right || top === bottom) return failure('Drag a floor at least two cells wide and two cells high.');
@@ -39,6 +289,7 @@
     }
     const within = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
     const index = (x, y) => y * width + x;
+    const variant = tileVariants(width, variants, random);
     const selected = (x, y) => x >= left && x <= right && y >= top && y <= bottom;
     const component = new Set();
     const cells = [];
@@ -48,7 +299,7 @@
         if (blocked(x, y) || occupied(x, y)) return failure('A blocked cell is inside the building floor.');
         cells.push([x, y]);
         component.add(index(x, y));
-        if (!floor(x, y)) plan.ground.push({ x, y, value: 24 + Math.min(3, Math.floor(random() * 4)) });
+        if (!floor(x, y)) plan.ground.push({ x, y, value: 24 + variant('floor', x, y) });
       }
     }
     // Follow attached floor cells. A separate floor inside the one-cell margin
@@ -64,31 +315,90 @@
     }
     const hasFloor = (x, y) => within(x, y) && component.has(index(x, y));
     const attached = cells.some(([x, y]) => !selected(x, y) || floor(x, y));
-    const contour = new Map();
-    function endpoint(x, y, connection, high) {
-      if (!within(x, y)) return;
-      const id = index(x, y);
-      const point = contour.get(id) || { x, y, mask: 0, high: 0 };
-      point.mask |= connection;
-      if (high) point.high |= connection;
-      contour.set(id, point);
-    }
-    function edge(x0, y0, x1, y1, high) {
-      if (y0 === y1) {
-        endpoint(x0, y0, E, high);
-        endpoint(x1, y1, W, high);
-      } else {
-        endpoint(x0, y0, S, high);
-        endpoint(x1, y1, N, high);
+    // Only vertices incident to a new floor, and the trim one row above,
+    // can change. Redrawing the whole connected perimeter erases hand-built
+    // junctions, openings and caps far away from the stroke.
+    const oldFloor = (x, y) => hasFloor(x, y) && floor(x, y);
+    const affected = new Set();
+    for (const { x, y } of plan.ground) {
+      for (let dy = -2; dy <= 0; dy++) {
+        affected.add(index(x - 1, y + dy));
+        affected.add(index(x, y + dy));
       }
     }
-    for (const [x, y] of cells) {
-      if (!hasFloor(x, y - 1)) edge(x - 1, y - 1, x, y - 1, true);
-      if (!hasFloor(x - 1, y)) edge(x - 1, y - 1, x - 1, y, true);
-      if (!hasFloor(x, y + 1)) edge(x - 1, y, x, y, false);
-      if (!hasFloor(x + 1, y)) edge(x, y - 1, x, y, false);
+    const changes = new Map();
+    const filledWindows = new Map();
+    // Resolve openings as a unit before choosing corners. The new floor can
+    // touch just the frame while the other half lies outside the stroke.
+    for (const id of affected) {
+      const x = id % width, y = Math.floor(id / width);
+      if (!wall(x, y) || plainVariants.has(structure(x, y)) || changes.has(id) || filledWindows.has(id)) continue;
+      const old = boundary(x, y, oldFloor);
+      if (!old || old === boundary(x, y, hasFloor)) continue;
+      const feature = openings.findFeature(x, y, structure, width, height);
+      if (!feature) continue;
+      const partition = feature.cells.every(c => !selected(c.x, c.y) && !boundary(c.x, c.y, hasFloor));
+      if (!partition) {
+        if (feature.kind === 'door') return failure('Leave the whole doorway in the shared wall or move it before building.');
+        // A window cannot occupy a turn. Restore the backing wall on both
+        // cells, then let the contour supply the new corner and upper trim.
+        const horizontal = feature.side === 'north' || feature.side === 'south';
+        for (const cell of feature.cells) {
+          const spot = index(cell.x, cell.y);
+          filledWindows.set(spot, horizontal ? 56 : 57);
+          affected.add(spot);
+        }
+        continue;
+      }
+      const facing = feature.side === 'south' || feature.side === 'north' ? 'north' : 'west';
+      const cells = openings.faceFeature(feature, facing, structure, width, height);
+      for (const cell of cells) {
+        const { x, y, structure: value } = cell;
+        if (structure(x, y) !== value) changes.set(index(x, y), { x, y, value });
+        if (cell.object) {
+          const trim = object(x, y);
+          if (trim && trim !== feature.cells[0].object && trim !== cell.object) {
+            return failure('The upper door frame contains another object.');
+          }
+          plan.objects.push({ x, y, value: cell.object });
+        }
+      }
     }
-    for (const { x, y } of contour.values()) {
+    function joinedBoundary(x, y, next) {
+      if (!wall(x, y) || selected(x, y)) return next;
+      const old = boundary(x, y, oldFloor);
+      for (const [dx, dy, bit] of directions) {
+        if ((old & bit) && !selected(x + dx, y + dy) && wall(x + dx, y + dy)) next |= bit;
+      }
+      return next;
+    }
+    for (const id of affected) {
+      if (changes.has(id)) continue;
+      const x = id % width, y = Math.floor(id / width);
+      const old = boundary(x, y, oldFloor), next = boundary(x, y, hasFloor);
+      const below = boundary(x, y + 1, hasFloor);
+      const lower = joinedBoundary(x, y + 1, below);
+      if (old === next && !filledWindows.has(id)) {
+        if (!(next & S)) continue;
+        const wasBelow = boundary(x, y + 1, oldFloor);
+        if (below === wasBelow) continue;
+        // A retained horizontal partition still meets the old vertical trim.
+        if ((lower & E) && ((wasBelow & E) || (lower & W))) continue;
+      }
+      const former = filledWindows.get(id) ?? structure(x, y);
+      if (!next) {
+        // DG stamps floor over the wall cell itself. A shared wall outside
+        // the stroke remains a partition, even when both sides now have floor.
+        if (selected(x, y) && (plainVariants.has(former) || (former >= 117 && former <= 126))) {
+          changes.set(id, { x, y, value: 0 });
+        } else if (plainVariants.has(former)) {
+          // Keep the join, but face the newly enclosed partition inward.
+          const shape = former >= 86 ? former - 31 : former;
+          const value = wallFace(x, y, hasFloor, shape === 72 || shape === 78 ? 57 : shape);
+          if (value !== structure(x, y)) changes.set(id, { x, y, value });
+        }
+        continue;
+      }
       if (blocked(x, y) || occupied(x, y)) return failure('A blocked cell is on the building boundary.');
       if (wall(x, y) && !attached) return failure('Attach the floor to that building or leave at least one clear tile.');
       for (const [dx, dy] of directions) {
@@ -96,59 +406,30 @@
           return failure('Attach the floor to that building or leave at least one clear tile.');
         }
       }
+      if (wall(x, y) && !plainVariants.has(former)) continue;
+      if (next === (N | E | S | W)) return failure('That floor connection creates a wall junction the native layout cannot classify.');
+      const shape = wallShape(joinedBoundary(x, y, next), lower, hasFloor(x + 1, y + 1));
+      const value = wallFace(x, y, hasFloor, shape);
+      if (structure(x, y) !== value) changes.set(id, { x, y, value });
     }
 
-    // A new floor can cover a former outside edge. Ordinary outside walls on
-    // that edge may be removed, while unrelated interior partitions and
-    // doors/windows survive a connected extension.
-    if (attached) {
-      const formerEdges = new Map();
-      const remember = (x, y) => { if (within(x, y)) formerEdges.set(index(x, y), [x, y]); };
-      for (const [x, y] of cells) {
-        if (!floor(x, y)) continue;
-        if (!floor(x, y - 1)) { remember(x - 1, y - 1); remember(x, y - 1); }
-        if (!floor(x - 1, y)) { remember(x - 1, y - 1); remember(x - 1, y); }
-        if (!floor(x, y + 1)) { remember(x - 1, y); remember(x, y); }
-        if (!floor(x + 1, y)) { remember(x, y - 1); remember(x, y); }
-      }
-      for (const [id, [x, y]] of formerEdges) {
-        if (contour.has(id) || !plainVariants.has(structure(x, y))) continue;
-        plan.walls.push({ x, y, value: 0 });
-      }
-    }
     // The original floor stroke clears class-6 vegetation in the painted cell
     // and its eight neighbors before it selects the floor art.
     for (let y = top - 1; y <= bottom + 1; y++) {
       for (let x = left - 1; x <= right + 1; x++) {
         const old = structure(x, y);
-        if (old >= 39 && old <= 54 && !contour.has(index(x, y))) {
+        if (old >= 39 && old <= 54 && !changes.has(index(x, y))) {
           plan.walls.push({ x, y, value: 0 });
         }
       }
     }
 
-    for (const { x, y, mask, high } of contour.values()) {
-      const former = structure(x, y);
-      if (wall(x, y) && former && !plainVariants.has(former)) continue;
-      let value = high === mask ? highWall[mask] : plainWall[mask];
-      const interiorX = high === mask ? x + 1 : x;
-      if (mask === (N | S) && hasFloor(interiorX, y + 1) && !hasFloor(interiorX, y + 2)) {
-        value = high === mask ? 109 : 72;
-      }
-      if (!value) return failure('That floor connection creates a wall junction the native layout cannot classify.');
-      plan.walls.push({ x, y, value });
-      if (cap[value] && within(x, y - 1)) plan.objects.push({ x, y: y - 1, value: cap[value] });
-      for (const [dx, dy, shade] of wallShades[value] || []) {
-        if (within(x + dx, y + dy) && !hasFloor(x + dx, y + dy)) {
-          plan.shade.push({ x: x + dx, y: y + dy, value: shade });
-        }
-      }
-    }
+    finishWalls(plan, changes, { width, height, structure, object, shade, hasFloor });
 
     // Roofs project northwest of the floor. A roof family contains eleven
     // consecutive IDs, as confirmed by both games' accessory class tables.
-    const roofFamilies = [18, 19, 20];
-    if (!roofFamilies.includes(roofStyle) && attached) {
+    const localRoof = !roofFamilies.includes(roofStyle) && attached;
+    if (localRoof) {
       const frequencies = [0, 0, 0];
       for (const [x, y] of cells) {
         if (!floor(x, y)) continue;
@@ -161,18 +442,10 @@
     const offset = 11 * (style - 18);
     const roof = new Map();
     for (const [x, y] of cells) {
-      const leftEdge = !hasFloor(x - 1, y), rightEdge = !hasFloor(x + 1, y);
-      const bottomEdge = !hasFloor(x, y + 1);
       const px = x - 1, py = y - 1;
       if (within(px, py)) {
-        const previous = cover(px, py);
-        let artwork;
-        if (bottomEdge) artwork = leftEdge ? 85 : 84;
-        else if (leftEdge) artwork = 86;
-        else if (rightEdge) artwork = 92;
-        else if ([87, 88, 89, 92].includes(previous - offset)) artwork = previous - offset;
-        else artwork = [87, 88, 89, 92][Math.min(3, Math.floor(random() * 4))];
-        roof.set(index(px, py), { x: px, y: py, value: artwork + offset });
+        const value = roofTile(x, y, hasFloor, cover(px, py), offset, variant);
+        roof.set(index(px, py), { x: px, y: py, value });
       }
     }
     for (const [x, y] of cells) {
@@ -180,17 +453,17 @@
       if (!within(px, py) || hasFloor(x, y - 1)) continue;
       const id = index(px, py);
       if (!roof.has(id)) {
-        roof.set(id, { x: px, y: py, value: (!hasFloor(x - 1, y) ? 82 : 83) + offset });
+        roof.set(id, { x: px, y: py, value: roofTile(x, y - 1, hasFloor, cover(px, py), offset, variant) });
       }
     }
-    plan.cover = [...roof.values()];
+    if (localRoof) {
+      const changed = affectedRoofs(plan.ground, width, height);
+      for (const id of changed) {
+        if (roof.has(id)) plan.cover.push(roof.get(id));
+      }
+    } else plan.cover = [...roof.values()];
     return plan;
   }
-
-  const wallNeighbors = [
-    ['NW', -1, -1], ['N', 0, -1], ['NE', 1, -1], ['W', -1, 0],
-    ['E', 1, 0], ['SW', -1, 1], ['S', 0, 1], ['SE', 1, 1],
-  ];
 
   function traceWallStamp({ x, y, width, height, structure, blocked, object, shade, floor, cover, occupied }) {
     if (x < 3 || y < 3 || x + 3 >= width || y + 3 >= height || structure(x, y)) return null;
@@ -272,9 +545,8 @@
       }
       if (!exists(x, y) || (previous && !plainVariants.has(previous))) continue;
       const mask = directions.reduce((value,[dx,dy,bit]) => exists(x+dx,y+dy) ? value | bit : value, 0);
-      const variants = previous > 85 && previous < 127 ? highWall : plainWall;
-      if (mask && !variants[mask] && ![N,E,S,W].includes(mask)) continue;
-      const value = variants[mask] || variants[(mask === N || mask === S || (!mask && !horizontal)) ? N|S : E|W];
+      const shape = wallShape(mask, 0, false) || plainWall[(mask === N || mask === S || (!mask && !horizontal)) ? N|S : E|W];
+      const value = wallFace(x, y, floor, shape);
       if (value === previous) continue;
       plan.walls.push({ x, y, value });
       if (within(x, y - 1) && cap[value] !== cap[previous] &&
@@ -499,7 +771,7 @@
     ],
   };
 
-  const api = Object.freeze({ planBuilding, planWall });
+  const api = Object.freeze({ planBuilding, planRoomRemoval, planWall, roofFamilies });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else window.JAMapGenerator = api;
 })();

@@ -2,32 +2,53 @@
 
 Open the desktop editor with `editor/Start Editor.cmd`. **Metavira** displays the original 320 × 146 campaign map with all 60 hit regions aligned to its painted grid. Hover to see the sector and map number. Click to edit that sector. In **Map**, the sector selector jumps directly to another campaign map. The **File** menu opens and exports individual JA1 terrain maps and opens the selected sector from a complete JA1 `TERRAIN.DAT` archive.
 
-The one-line toolbar includes the current tool, undo, redo, zoom, tileset, and grid. The mouse wheel zooms around the pointer. F7 alternates overview and close-up. F8 and F9 change tilesets. Toggle ground, structures, objects, roofs and shadows independently. The **Tile IDs** section is collapsed by default and holds the original terrain values for precise editing.
+Choose a tool on the left. Hover over an icon for its name and a short instruction. The active tool is highlighted and named below the map. With the toolbar focused, use **↑** and **↓** to move between tools and **Enter** or **Space** to select one.
+
+The map opens centered between the toolbar and the side panel. Use the mouse wheel to zoom around the pointer or the zoom menu to zoom around the center of the view. Middle-drag to pan with any tool. F7 alternates overview and close-up. F8 and F9 change tilesets.
+
+The top toolbar includes undo, redo, zoom, tileset and grid controls. Toggle ground, structures, objects, roofs and shadows independently.
 
 The editor remembers the last campaign sector, zoom, grid, visible terrain layers, brush, water settings and deployment filters in its local profile. These preferences apply when you reopen **Map** and carry over when you change sectors.
 
-The active tool button and selected material swatch are highlighted. Dragging across the interface leaves labels in place. Editable fields still support text selection.
+The right sidebar follows the active tool. **Paint**, **Area** and **Fill** show the materials, tile palette and precise **Tile IDs** controls. **Pick** and **Erase** keep the layer selector. **Building**, **Door**, **Water** and **Water depth** show their own settings.
 
 ## Painting
 
+Choose a material or tile, enter a tile number, or sample the map with **Pick** or **Pick tile**. Each selects **Paint**. Hover to preview the tile at the outlined cell.
+
+**Smart paint** is on by default for ground. Choose **Road** for a dirt track, a grass swatch for ground cover, or **S**, **M** or **D** for shallow, medium or deep water. Drag to connect tiles and adjust the edges as you go. Paint grass across part of a road or pond to close the ends or redraw the banks. Undo reverses the entire stroke, including changes to neighboring cells.
+
+Alt-drag or choose **Area** to paint a rectangle. **Fill** follows a connected material across its different edge and interior tiles. Turn off **Smart paint** beside **Materials** to stamp an exact tile ID or fill only identical tiles. The editor remembers this setting. Floor tiles and other layers always use exact IDs.
+
+With **Building** active, **Wall faces** shows the inside and outside of the current tileset's walls. The editor picks the face and trim from the surrounding floor. When extending a room, drag across the old wall to open it or stop beside it to keep a partition. Check the join in the live preview with roofs hidden.
+
+Keep the whole doorway in the shared wall. The generator switches the door and frame to the inside face and retains the hinge, lock and open or closed state. A drag that cuts through a doorway is blocked. A window that fits the partition also turns inward. If a new corner needs a window tile, the preview replaces the complete window with a solid join.
+
+**Roof style** defaults to **Auto**, which matches the existing roof when you extend a room. Choosing a specific roof changes the connected building. Tilesets 0 and 8 have only one roof. Switching back to a tileset with more roofs restores your choice.
+
+Water animates in the map, material swatches, tile palette and brush preview. The editor cycles the original palette colors without changing any tile values.
+
 | Brush | Control |
 | --- | --- |
-| Ground and materials | Pick a swatch from the **Materials** preview grid above the tile palette, then click or drag. Right-click and choose **Fill connected terrain** to fill matching ground with the selected brush. |
+| Ground and materials | Pick a swatch from **Materials**, then click or drag. Right-click and choose **Fill connected terrain** to fill matching ground with the selected brush. |
 | Wall | Drag a run. The generator fits stock wall pieces and updates neighboring plain walls, caps, and shadows. Use **Erase wall** to drag across a run, or right-click and choose **Erase wall here**. |
-| Building | Drag the floor rectangle. The generator traces the floor boundary and creates walls, caps, roof and shade. The north and west walls sit outside the selected floor as in Deadly Games. |
-| Door and Window | Click a suitable wall segment. The editor selects the JA1 frame and companion tiles together. The Door tool can keep or change its lock and key. |
+| Building | Drag the floor to preview the walls, caps, roof and shade on the visible layers. The north and west walls sit outside the floor as in Deadly Games. A red outline indicates an invalid placement. The status bar explains why. Release to place the preview as one edit or press Esc to cancel. |
+| Remove room | Drag over the floor you want to remove, or hold Alt and drag with **Building**. Check the preview, then release to apply or press Esc to cancel. Exposed walls, doors and windows switch back to their outside faces. Removing a whole doorway also removes its lock. |
+| Door and Window | Click a straight wall to place an opening. With the matching brush selected, right-click either half to restore the wall. Removing a door also clears its lock. Undo restores both. |
 | Water | Choose plain banks or lapping waves in **Water settings**. Drag to paint, Alt-drag for a rectangle, or right-click and choose **Fill connected water area**. |
 | Water depth | Paint **Shallow**, **Medium**, or **Deep** over existing full water tiles. As in Deadly Games, **M** marks medium water and **D** marks deep water. Shallow water and banks are unmarked. |
 | Sap tree | Paint a healthy native sap tree with its matching shade tile. Start a new campaign to see the updated strategic tree total and worker capacity. |
-| Tile palette | Choose specific native tile IDs when exact tile placement is needed. |
+| Tile palette | With **Smart paint** on, a terrain tile selects its material. Switch it off for exact placement of individual corners, edges and textures. |
+
+**Remove room** replaces floor with ordinary ground and adjusts the roof, trim and shadows. It leaves furnishings in place. If a new wall would cut through a doorway or a piece of furniture, adjust the rectangle. To bring back the original terrain and trees, undo the construction itself.
 
 ## Items and deployment
 
-Enemy starts appear as red-shirt soldiers and the player entry anchor appears as a white-shirt soldier. Open **Items and deployment** to toggle these markers or choose the enemy roster and start variant. Original tactical item sprites appear on the ground and over occupied crates and containers, including under roofs. The editor uses inventory art if a custom item lacks a tactical icon.
+Enemy starts appear as red-shirt soldiers and the player entry anchor appears as a white-shirt soldier. Open **Map markers** to toggle these markers. Choose the roster and start variant under **Enemy roster**. Original tactical item sprites appear on the ground and over occupied crates and containers, including under roofs. The editor uses inventory art if a custom item lacks a tactical icon.
 
 Right-click an empty tile and choose **Place item** to add loose loot. Right-click a crate, container or loose item to choose its contents, units and condition. Select **No item** to empty that slot. Empty crates and bare tiles can take an item while the sector has a free native item slot. Sector 60 has eleven starting supply slots. A full table requires freeing a slot first. The editor distinguishes sector items from conditional mission items when both have a placement at the same tile. Campaign events, ownership and visits can alter live contents.
 
-Right-click a closed crate to edit **Opening difficulty**. Use 0 for unlocked or a value from 1 to 70. Right-click either half of a closed door to set its lock type and key number. **Place matching key** puts a regular key or padlock key with that number on the tile you choose.
+Right-click a closed crate to edit **Opening difficulty**. Use 0 for unlocked or a value from 1 to 70. With **Door** selected, **Shift + right-click** either half of a closed door to set its lock type and key number. With any other brush, simply right-click the door. **Place matching key** puts a regular key or padlock key with that number on the tile you choose.
 
 Regular sector items also offer **Visibility** with **Hidden**, **Revealed on sight**, and **Visible**. A Flagged Mine has a **Detection** field for the minimum native detection score. The editor still shows the chosen item so it can be edited. Sector 60 supplies and scripted mission items use separate placement rules.
 
@@ -41,13 +62,13 @@ To author hazards, add or open a sector item and choose its **Trap role**. An or
 
 Use **Place linked step trigger** for a link that fires when a merc steps on it. Use **Place radio trigger** and **Place radio-linked charge** for JA1's native sector-wide circuit. Both native presets start hidden, as in Sector 48.
 
-To add an enemy, choose **Deployment** from the top toolbar, right-click a clear tile, and choose **Add enemy**. This sets all three start variants in both rosters for the next slot and sets the starting garrison size for a new campaign. The editor shows fainter sprites for reserve slots. With no override, it previews six active slots, or four in sectors 49, 50 and 59. Stock campaigns choose a garrison using their difficulty and sector rules. The game supports up to eight native enemy slots per sector. Sector 60 has no stock enemy roster.
+To add an enemy, choose **Deployment** at the bottom of the left toolbar, right-click a clear tile, and choose **Add enemy**. This sets all three start variants in both rosters for the next slot and sets the starting garrison size for a new campaign. The editor shows fainter sprites for reserve slots. With no override, it previews six active slots, or four in sectors 49, 50 and 59. Stock campaigns choose a garrison using their difficulty and sector rules. The game supports up to eight native enemy slots per sector. Sector 60 has no stock enemy roster.
 
 Right-click the white-shirt sprite and choose **Move player entry**, then click the new anchor. The game deploys the team around it. Crossing in from an adjacent sector still uses the native edge entry calculation.
 
 Right-click an enemy to find **Starting equipment**. Set **Main Hand** and **Secondary Hand** separately. **Game default** keeps the game's equipment routine and **Empty hand** clears that hand on deployment. The selected items apply to that numbered garrison enemy in either roster when the encounter is initialized.
 
-Use **Enemies** in the Map toolbar to see all eight enemy slots for the chosen roster, including reserves. The two item icons preview each slot's main and secondary hand. Select a row to open the same inventory and profile controls available from the map. Use **Enemies** again to return to the brush controls.
+**Enemy roster** shares the right sidebar with the tool settings. It starts collapsed for tile painting and expanded for other tools. The editor remembers those two preferences separately. The roster lists all eight slots, including reserves. The two item icons preview each slot's main and secondary hand. Select a row to open the same inventory and profile controls available from the map.
 
 Facing, orders, combat attitude, health, skills, experience, and armour are always visible beside the inventory. Set initial facing with one of the eight arrows. The centre sprite previews the angle and restores the roster default when clicked. Left blank, a stat uses its game default. JA1 calculates protection from the helmet, body armour, and vest.
 

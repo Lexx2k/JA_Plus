@@ -8,77 +8,62 @@
   const option = (value, textContent) => make('option', { value, textContent });
   const api = window.jaDesktop;
   const zoomLevels = [.25, .375, .5, .75, 1, 1.5, 2, 3, 4];
-  const tools = ['Paint', 'Area', 'Fill', 'Wall', 'Building', 'Door', 'Window', 'Water', 'Water depth', 'Pick', 'Erase', 'Erase wall', 'Pan', 'Deployment'];
-  const toolGlyphs = ['✎', '▧', '▣', '▤', '⌂', '▯', '⊞', '≈', '≋', '⌖', '×', '⊠', '✥', '⚑'];
-  const layerGlyphs = { ground: '▱', structure: '▤', object: '▣', cover: '⌂', flags: '◐' };
+  const tools = {
+    Paint: { glyph: 'paint', hint: 'Drag to paint tiles. Alt-drag for a rectangle.' },
+    Area: { glyph: 'area', hint: 'Drag to fill a rectangle with the selected tile.' },
+    Fill: { glyph: 'fill', hint: 'Click to replace connected matching tiles.' },
+    Wall: { glyph: 'structure', hint: 'Drag to draw a straight wall.', divider: true },
+    Building: { glyph: 'cover', hint: 'Drag to build a room. Alt-drag to remove floor. Esc cancels the preview.' },
+    Door: { glyph: 'door', hint: 'Click to place a door. Right-click to remove it. Shift + right-click to edit its lock.' },
+    Window: { glyph: 'window', hint: 'Click to place a window. Right-click to remove it. Shift + right-click for the menu.' },
+    Water: { glyph: 'water', hint: 'Drag to paint water. Alt-drag for a rectangle.', divider: true },
+    'Water depth': { glyph: 'depth', hint: 'Drag over water to set its depth. Alt-drag for a rectangle.' },
+    Pick: { glyph: 'pick', hint: 'Click to sample a tile from the current layer.', divider: true },
+    Erase: { glyph: 'erase', hint: 'Drag to clear tiles on the current layer.' },
+    'Erase wall': { glyph: 'eraseWall', hint: 'Drag along a wall to remove it.' },
+    'Remove room': { glyph: 'removeRoom', hint: 'Drag over the floor to remove. Exposed walls and openings turn outward. Esc cancels.' },
+    Pan: { glyph: 'pan', hint: 'Drag to move the view. Middle-drag works with any tool.', divider: true },
+    Deployment: { glyph: 'flag', hint: 'Right-click an empty tile to add an enemy, or a soldier to edit it.' },
+  };
+  const { action, icon, rememberToggle } = window.JAUI;
+  const paintsTiles = name => ['Paint', 'Area', 'Fill'].includes(name);
+  const paintsStroke = name => ['Paint', 'Erase', 'Water', 'Water depth'].includes(name);
+  const paintsArea = name => ['Area', 'Water area', 'Depth area'].includes(name);
+  const editsRoom = name => name === 'Building' || name === 'Remove room';
   const DoorKey = 87, PadlockKey = 88, KeyLimit = 100;
   const NativeRadio = 44, NativeCharge = 63;
 
-  function toolbarIcon(sprite, glyph) {
-    const icon = sprite ? make('img', { src: sprite, alt: '', draggable: false }) : make('span', { textContent: glyph });
-    icon.className = 'map-toolbar-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    return icon;
-  }
-
-  function toolPicker(sprites, choose) {
-    const trigger = button('', null, 'Tool');
-    trigger.className = 'map-tool-trigger';
-    trigger.setAttribute('aria-haspopup', 'listbox');
-    trigger.setAttribute('aria-expanded', 'false');
-    const list = make('div', { id: 'map-tool-options', className: 'map-tool-options', popover: 'auto', role: 'listbox', ariaLabel: 'Tool' });
-    trigger.setAttribute('aria-controls', list.id);
-    trigger.popoverTargetElement = list;
-    const content = name => [toolbarIcon(sprites?.[name], toolGlyphs[tools.indexOf(name)]), document.createTextNode(name)];
-    const options = tools.map(name => {
-      const control = button('', () => {
-        choose(name);
-        list.hidePopover();
-        trigger.focus();
-      }, '');
-      control.role = 'option';
-      control.append(...content(name));
+  function mapToolbar(sprites, choose) {
+    const element = make('div', { className: 'map-tools', role: 'toolbar', ariaLabel: 'Map tools', ariaOrientation: 'vertical' });
+    const buttons = Object.entries(tools).map(([name, { glyph, hint, divider }]) => {
+      const control = action(glyph, name, () => choose(name), hint);
+      control.value = name;
+      if (sprites?.[name]) control.replaceChildren(make('img', { src: sprites[name], alt: '', draggable: false }));
+      if (divider) element.append(make('hr'));
+      element.append(control);
       return control;
     });
-    list.append(...options);
-    let selectedTool = 0;
     function sync(name) {
-      selectedTool = tools.indexOf(name);
-      trigger.replaceChildren(...content(name));
-      trigger.setAttribute('aria-label', 'Tool: ' + name);
-      options.forEach((control, index) => control.setAttribute('aria-selected', String(index === selectedTool)));
+      for (const control of buttons) {
+        const selected = control.value === name;
+        control.setAttribute('aria-pressed', String(selected));
+        control.tabIndex = selected ? 0 : -1;
+      }
     }
-    list.addEventListener('beforetoggle', event => {
-      if (event.newState !== 'open') return;
-      const { left, bottom } = trigger.getBoundingClientRect();
-      list.style.left = Math.min(left, Math.max(0, innerWidth - 170)) + 'px';
-      list.style.top = bottom + 3 + 'px';
-      list.style.maxHeight = Math.max(40, innerHeight - bottom - 8) + 'px';
-    });
-    list.addEventListener('toggle', event => {
-      const open = event.newState === 'open';
-      trigger.setAttribute('aria-expanded', String(open));
-      if (open) options[selectedTool].focus();
-    });
-    trigger.onkeydown = event => {
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-      event.preventDefault();
-      if (!list.matches(':popover-open')) trigger.click();
-      else options[selectedTool].focus();
-    };
-    list.onkeydown = event => {
-      const index = options.indexOf(document.activeElement);
+    element.onkeydown = event => {
+      const index = buttons.indexOf(event.target);
       let next;
-      if (event.key === 'ArrowDown') next = (index + 1) % options.length;
-      else if (event.key === 'ArrowUp') next = (index - 1 + options.length) % options.length;
+      if (event.key === 'ArrowDown') next = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowUp') next = (index - 1 + buttons.length) % buttons.length;
       else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = options.length - 1;
+      else if (event.key === 'End') next = buttons.length - 1;
       else return;
       event.preventDefault();
-      options[next].focus();
+      buttons[next].focus();
     };
-    return { element: make('div', { className: 'map-tool-picker' }, trigger, list), sync };
+    return { element, sync };
   }
+
   const settingsKey = 'ja-map-editor-settings';
   let settings = {};
   try {
@@ -93,7 +78,9 @@
   const setting = (key, choices, fallback) => choices.includes(settings[key]) ? settings[key] : fallback;
   const waterSizes = [1, 3, 5, 7];
   const paletteCanvas = document.createElement('canvas');
-  let active, loadRequest = 0, tool = setting('tool', tools, 'Paint'), zoom = setting('zoom', zoomLevels, 1);
+  let paletteImage, paletteColors;
+  const animatedTiles = new Set();
+  let active, loadRequest = 0, tool = setting('tool', Object.keys(tools), 'Paint'), zoom = setting('zoom', zoomLevels, 1);
   let sapTreeCount = 0;
   let selected = 0, layer = null, brush = 0, visible = new Set(), undo = [], redo = [];
   let input, redraw = 0;
@@ -337,7 +324,6 @@
     active.baseMapItems = snapshotMapItems();
     active.savedTrapState = trapState();
     active.dirty = false;
-    loadAtlas(active.atlas);
     const hidden = Array.isArray(settings.hiddenLayers) ? settings.hiddenLayers : [];
     visible = new Set(active.layers.filter(l => !hidden.includes(l.key)).map(l => l.id));
     layer = active.layers.find(l => l.key === settings.brushLayer) || active.layers.find(l => l.offset != null) || active.layers[0];
@@ -352,8 +338,15 @@
   function loadAtlas(atlas) {
     paletteCanvas.width = atlas.width;
     paletteCanvas.height = atlas.height;
-    paletteCanvas.getContext('2d').putImageData(
-      new ImageData(new Uint8ClampedArray(atlas.rgba), atlas.width, atlas.height), 0, 0);
+    paletteColors = atlas.colors;
+    paletteImage = new ImageData(new Uint8ClampedArray(atlas.rgba), atlas.width, atlas.height);
+    paletteCanvas.getContext('2d').putImageData(paletteImage, 0, 0);
+    animatedTiles.clear();
+    for (let i = 0; i < atlas.indices.length; i++) {
+      if (!window.JAMapPreview.cycling(atlas.indices[i])) continue;
+      const row = Math.floor(i / (atlas.width * atlas.tileHeight));
+      animatedTiles.add(row * atlas.columns + Math.floor(i % atlas.width / atlas.tileWidth));
+    }
   }
 
   const placementState = () => JSON.stringify(active.placements?.map(group => group.rows) ?? []);
@@ -420,7 +413,7 @@
   }
 
   const cellIndex =(x, y) => y * active.width + x;
-  const get = (i, field) => active.cells[i * active.stride + field.id];
+  const get = (i, field, cells = active.cells) => cells[i * active.stride + field.id];
   const acceptsValue = (field, value) => Number.isInteger(value) && (field.values
     ? field.values.includes(value) : value === field.empty || (value >= field.min && value <= field.max));
   const cellValue =  (i, field) => field.key === 'flags' ? get(i, field) & 127 : get(i, field);
@@ -436,8 +429,81 @@
     drawAtlas(ctx, field.offset + value, dx, dy);
   }
 
+  function drawSwatch(canvas, field, value) {
+    const { tileWidth: w, tileHeight: h } = active.atlas;
+    const plant = field.key === 'structure' && isPlant(value);
+    canvas.width = plant ? 2 * w : w;
+    canvas.height = plant ? 2 * h : h;
+    const ctx = canvas.getContext('2d');
+    drawTile(ctx, field, value, plant ? w : 0, plant ? h : 0);
+    if (plant) {
+      const canopy = 429 + 3 * (value - 39);
+      drawAtlas(ctx, canopy, 0, 0);
+      drawAtlas(ctx, canopy + 1, w, 0);
+      drawAtlas(ctx, canopy + 2, 0, h);
+    }
+  }
+
+  function buildingStyles() {
+    const { roofFamilies } = window.JAMapGenerator;
+    const structure = active.layers.find(field => field.key === 'structure').offset;
+    const object = active.layers.find(field => field.key === 'object').offset;
+    const element = make('section', { className: 'map-building-styles' });
+    const wall = make('div', { className: 'map-style-options map-wall-faces',
+      title: 'The tileset supplies both wall faces. The surrounding floor determines which face is visible.' });
+    const roof = make('div', { className: 'map-style-options', role: 'group', ariaLabel: 'Roof style' });
+    element.append(make('h3', { textContent: 'Wall faces' }), wall, make('h3', { textContent: 'Roof style' }), roof);
+    const selection = {};
+    function sample(tiles) {
+      const { tileWidth: w, tileHeight: h } = active.atlas;
+      const canvas = make('canvas', { width: 2 * w, height: 2 * h });
+      const ctx = canvas.getContext('2d');
+      tiles.forEach((id, i) => drawAtlas(ctx, id, i % 2 * w, Math.floor(i / 2) * h));
+      return canvas;
+    }
+    function refresh() {
+      function face(label, trim, tile) {
+        return make('span', { className: 'map-fixed-style' },
+          sample([object + trim, object + trim + 1, structure + tile, structure + tile + 1]), label);
+      }
+      wall.replaceChildren(face('Inside', 73, 86), face('Outside', 64, 55));
+      // The other two families are placeholder crosses in tileset 0 and blank in 8.
+      const families = [0, 8].includes(active.environment) ? [18] : roofFamilies;
+      function roofSample(family) {
+        const base = object + (family - 18) * 11;
+        return sample([base + 82, base + 83, base + 86, base + 87]);
+      }
+      if (families.length === 1) {
+        selection.roofStyle = families[0];
+        roof.replaceChildren(make('span', { className: 'map-fixed-style' }, roofSample(families[0]), 'Only roof in tileset ' + active.environment));
+        return;
+      }
+      selection.roofStyle = setting('roofStyle', families, 0);
+      function sync() {
+        for (const control of roof.children)
+          control.setAttribute('aria-pressed', String(Number(control.value) === selection.roofStyle));
+      }
+      roof.replaceChildren(...[0, ...families].map((family, index) => {
+        const label = roof.ariaLabel + (family ? ' ' + index : ' · Auto');
+        const control = button(family ? '' : 'Auto', () => {
+          selection.roofStyle = family;
+          remember('roofStyle', family);
+          sync();
+        }, family ? label : 'Match the existing roof on extensions. Use the first style for new buildings.');
+        control.value = family;
+        control.setAttribute('aria-label', label);
+        if (family) control.append(roofSample(family));
+        return control;
+      }));
+      sync();
+    }
+    refresh();
+    return { element, selection, refresh };
+  }
+
   function drawAll() {
-    window.JAMapPreview.render({ canvas: input.context.canvas, model: active, visible });
+    const model = input.buildingPreview ?? active;
+    input.recolorMap = window.JAMapPreview.render({ canvas: input.context.canvas, model, visible, colors: paletteColors });
   }
   function requestDraw() {
     if (redraw) return;
@@ -447,10 +513,14 @@
     });
   }
 
-  function updateDetails() {
+  function updateCursor() {
     const x = selected % active.width, y = Math.floor(selected / active.width);
     input.cursor.textContent = 'X ' + x + ' · Y ' + y;
     Object.assign(input.marker.style, { left: x / active.width * 100 + '%', top: y / active.height * 100 + '%' });
+  }
+
+  function updateDetails() {
+    updateCursor();
     for (const [field, value] of input.values) value.value = cellValue(selected, field);
     const sap = active.gameplay?.sapTrees;
     if (sap) {
@@ -484,22 +554,24 @@
     active.cells[at] = value;
   }
 
-  function write(i, field, value, transaction) {
-    const at = i * active.stride + field.id, old = active.cells[at];
+  function write(i, field, value, transaction, cells = active.cells) {
+    const at = i * active.stride + field.id, old = cells[at];
     if (!acceptsValue(field, value)) return;
     if (field.key === 'structure' && value === active.gameplay?.sapTrees?.sick && value !== old) return;
     if (field.key === 'flags') value |= old & 128;
     if (value === old) return;
     if (!transaction.has(at)) transaction.set(at, old);
-    setCell(at, value);
+    if (cells === active.cells) {
+      setCell(at, value);
+      requestDraw();
+    } else cells[at] = value;
     if (field.key === 'structure' && i + active.width < active.width * active.height) {
       const flags = active.layers.find(candidate => candidate.key === 'flags');
       const south = i + active.width;
-      const shade = cellValue(south, flags);
-      if (isPlant(value)) write(south, flags, 3 + 4 * (value - 39), transaction);
-      else if (isPlant(old) && shade === 3 + 4 * (old - 39)) write(south, flags, 99, transaction);
+      const shade = get(south, flags, cells) & 127;
+      if (isPlant(value)) write(south, flags, 3 + 4 * (value - 39), transaction, cells);
+      else if (isPlant(old) && shade === 3 + 4 * (old - 39)) write(south, flags, 99, transaction, cells);
     }
-    requestDraw();
   }
 
   function commit(transaction) {
@@ -560,9 +632,10 @@
     to.push(change);
     updateDirty();
     updateDetails();
+    input.updatePreview();
   }
 
-  function fill(start, tx) {
+  function fillExact(start, tx) {
     const previous = cellValue(start, layer);
     if (previous === brush || (layer.key === 'structure' && brush === active.gameplay?.sapTrees?.sick)) return;
     const pending = [start];
@@ -579,16 +652,20 @@
   }
 
   function showPalette() {
-    const fragment = document.createDocumentFragment(), { tileWidth: w, tileHeight: h } = active.atlas;
+    const fragment = document.createDocumentFragment();
+    input.animatedSwatches = [];
     for (const id of layer.values ?? Array.from({ length: layer.max - layer.min + 1 }, (_, i) => layer.min + i)) {
       if ((id === layer.empty && layer.offset != null) || (layer.key === 'structure' && id === active.gameplay?.sapTrees?.sick)) continue;
-      const tile = make('canvas', { width: w, height: h });
-      drawTile(tile.getContext('2d'), layer, id, 0, 0);
-      const swatch = button('', () => pick(id), layer.label + ' ' + id);
+      const swatch = button('', () => input.selectTile(id), layer.label + ' ' + id);
       swatch.className = 'map-swatch' + (id === brush ? ' on' : '');
       swatch.dataset.value = id;
       swatch.setAttribute('aria-label', swatch.title);
-      if (layer.offset != null) swatch.append(tile);
+      if (layer.offset != null) {
+        const tile = make('canvas');
+        drawSwatch(tile, layer, id);
+        if (animatedTiles.has(layer.offset + id)) input.animatedSwatches.push({ tile, id });
+        swatch.append(tile);
+      }
       swatch.append(make('span', { textContent: id }));
       fragment.append(swatch);
     }
@@ -599,8 +676,19 @@
     remember('brushLayer', layer.key);
     remember('brush', value);
     input.brush.value = value;
-    for (const swatch of input.palette.children) swatch.classList.toggle('on', Number(swatch.dataset.value) === value);
+    input.previewValue = value;
+    input.recolorBrush = window.JAMapPreview.renderBrush(input.preview, active, layer, value, paletteColors);
+    const palette = input.palette;
+    palette.querySelector('.on')?.classList.remove('on');
+    const swatch = palette.querySelector(`[data-value="${value}"]`);
+    if (swatch) {
+      swatch.classList.add('on');
+      // Scroll only the tile grid, leaving the map and the rest of the sidebar in place.
+      if (swatch.offsetTop < palette.scrollTop || swatch.offsetTop + swatch.offsetHeight > palette.scrollTop + palette.clientHeight)
+        palette.scrollTop = swatch.offsetTop + (swatch.offsetHeight - palette.clientHeight) / 2;
+    }
     input.updateMaterialSelection();
+    input.updatePreview();
   }
 
   function payload(sector = active.sector) {
@@ -643,8 +731,8 @@
       ...groups.map((group, i) => option(i, group.kind === 'item' ? 'Mission items' : 'Mission crates')));
     const slotList = make('select', { title: 'Placement slot' });
     const controls = make('div', { className: 'map-placement-controls' });
-    const element = make('details', { className: 'map-placements' },
-      make('summary', { textContent: 'Mission placements' }), selector, slotList, controls);
+    const element = rememberToggle('map.placements', make('details', { className: 'map-placements' },
+      make('summary', { textContent: 'Mission placements' }), selector, slotList, controls));
     function refresh() {
       const group = groups[Number(selector.value)] || groups[0];
       const chosen = Number(slotList.value) || 0;
@@ -1014,21 +1102,29 @@
       updateDirty();
       updateDetails();
     }
-    const options = make('div', { className: 'map-entity-options', hidden: !rows.length }, enemyVariant, enemyChoice);
-    const panel = make('details', { className: 'map-entities', open: settings.deploymentPanel === true },
-      make('summary', { textContent: 'Items and deployment' }),
-      make('label', {}, enemiesEnabled, ' Enemy starts'), options,
-      make('label', {}, startsEnabled, ' Player entry anchor'));
+    const panel = make('details', { className: 'map-entities', open: settings.deploymentPanel === true,
+      hidden: !rows.length && startsEnabled.disabled },
+      make('summary', { textContent: 'Map markers' }),
+      make('label', { hidden: !rows.length }, enemiesEnabled, ' Enemy starts'),
+      make('label', { hidden: startsEnabled.disabled }, startsEnabled, ' Player entry anchor'));
     panel.ontoggle = () => remember('deploymentPanel', panel.open);
-    const rosterVariant = make('select', { ariaLabel: 'Enemy roster variant' }, option(1, 'Roster A'), option(2, 'Roster B'));
-    rosterVariant.onchange = () => {
-      enemyVariant.value = rosterVariant.value;
-      enemyVariant.onchange();
-    };
+    enemyVariant.setAttribute('aria-label', 'Enemy roster variant');
     const rosterButtons = equipment.map((_, slot) => button('', () => openRosterEnemy(slot), 'Edit enemy inventory'));
-    const roster = make('section', { className: 'map-enemy-roster map-sidepanel', hidden: true, ariaLabel: 'Enemy roster' },
-      make('div', { className: 'map-roster-heading' }, make('h3', { textContent: 'Enemy roster' }), rosterVariant),
+    const rosterCount = make('span', { className: 'map-roster-count' });
+    const roster = make('details', { className: 'map-enemy-roster', hidden: !rows.length },
+      make('summary', {}, 'Enemy roster', rosterCount),
+      make('div', { className: 'map-entity-options' }, enemyVariant, enemyChoice),
       make('div', { className: 'map-roster-list' }, ...rosterButtons));
+    let rosterKey;
+    function setRosterMode(painting) {
+      if (roster.hidden) return;
+      rosterKey = painting ? 'paintRosterOpen' : 'rosterOpen';
+      roster.open = settings[rosterKey] ?? !painting;
+    }
+    roster.ontoggle = () => {
+      remember(rosterKey, roster.open);
+      if (roster.open) refreshRoster();
+    };
     stage.append(layer, menu);
     const maxCells = active.width * active.height;
     const isCell = id => Number.isInteger(id) && id >= 0 && id < maxCells;
@@ -1117,7 +1213,7 @@
           down.setAttribute('aria-label', 'Move waypoint ' + (i + 1) + ' later');
           return make('div', { className: 'map-patrol-row' },
             button((i + 1) + ' · ' + locText(index), () => place(i)), up, down,
-            button('Remove', () => changePatrol(slot, points.filter((_, position) => position !== i))));
+            action('remove', 'Remove waypoint ' + (i + 1), () => changePatrol(slot, points.filter((_, position) => position !== i))));
         }));
     }
     function patrolOverlay() {
@@ -1479,7 +1575,6 @@
       handControls[0]?.picker.root.querySelector('button')?.focus();
     }
     function refreshRoster() {
-      rosterVariant.value = enemyVariant.value;
       const variant = Number(enemyVariant.value) - 1;
       rosterButtons.forEach((entry, slot) => {
         const facing = profiles[slot]?.values.facing;
@@ -1607,7 +1702,10 @@
       if (menu.contains(patrolControls)) refreshPatrolControls();
       if (menu.contains(equipmentControls)) refreshEquipment();
       if (menu.contains(dropControls)) refreshDrops();
-      if (!roster.hidden) refreshRoster();
+      if (!roster.hidden) {
+        rosterCount.textContent = count() + ' active';
+        if (roster.open) refreshRoster();
+      }
     }
     function refreshEquipment() {
       const variant = Number(enemyVariant.value) - 1;
@@ -1650,23 +1748,23 @@
       if (menu.matches(':popover-open')) menu.hidePopover();
       refresh();
     };
-    function showRoster(show) {
-      if (menu.matches(':popover-open')) menu.hidePopover();
-      roster.hidden = !show;
-      if (show) refreshRoster();
-    }
-    return { element: panel, roster, hasRoster: rosterButtons.length > 0, showRoster,
+    return { element: panel, roster, setRosterMode, get moving() { return !!move; },
       refresh, contextAt, finishMove, cancelMove, selectPatrol };
   }
 
   function render(container) {
+    loadAtlas(active.atlas);
     const { tileWidth: w, tileHeight: h } = active.atlas;
     const canvas = make('canvas', { width: active.width * w, height: active.height * h, tabIndex: 0 });
     canvas.setAttribute('aria-label', 'Tactical map canvas');
     const marker = make('div', { className: 'map-cell-marker' });
     Object.assign(marker.style, { width: 100 / active.width + '%', height: 100 / active.height + '%' });
     const outline = make('div', { className: 'map-drag-outline', hidden: true });
-    const stage = make('div', { className: 'map-stage' }, canvas, marker, outline);
+    const preview = make('canvas');
+    const target = make('div', { className: 'map-brush-target' }, preview);
+    const ghost = make('div', { className: 'map-brush-preview', hidden: true, ariaHidden: 'true' }, target);
+    const stage = make('div', { className: 'map-stage' }, canvas, marker, outline, ghost);
+    let drag, previous, hover, previewVariant = Math.random();
     const placement = placementEditor(stage);
     const viewport = make('div', { className: 'map-viewport' }, stage);
     const size = () => { stage.style.width = (canvas.width * zoom) + 'px'; };
@@ -1693,6 +1791,7 @@
         if (active.tacticalItemSprites) active.tacticalItemSprites = atlas.tacticalItemSprites;
         active.environment = atlas.number;
         loadAtlas(atlas);
+        building.refresh();
         updateDirty();
         drawAll();
         drawMaterialPreviews();
@@ -1704,7 +1803,7 @@
         throw error;
       }
     });
-    const save = button(active.sector == null ? 'Apply to sector' : 'Save to game', run(async () => {
+    const save = action('save', active.sector == null ? 'Apply to sector' : 'Save to game', run(async () => {
       const model = active;
       const sector = model.sector ?? Number(sectorList.value);
       if (model.sector == null && !confirm('Replace Metavira sector ' + sector + ' with this map?')) return;
@@ -1743,7 +1842,7 @@
       status.textContent = 'Sector ' + sector + ' override saved. Start a new campaign to see all changes.';
       updateDetails();
     }));
-    save.className = 'primary';
+    save.classList.add('primary');
     const inspector = make('div', { className: 'map-values' });
     const cursor = make('span', { className: 'map-position' });
     const dirty = make('span', { className: 'map-dirty' });
@@ -1761,12 +1860,27 @@
     });
     const layers = make('select', { title: 'Editing layer' }, ...active.layers.map(field => option(field.id, field.label)));
     layers.value = layer.id;
+    function selectTile(value) {
+      setTool('Paint');
+      pick(value);
+    }
     const brushInput = make('input', { type: 'number', title: 'Tile or field value', step: 1 });
     brushInput.onchange = () => {
       const value = Number(brushInput.value);
-      pick(acceptsValue(layer, value) ? value : brush);
+      if (acceptsValue(layer, value)) selectTile(value);
+      else brushInput.value = brush;
     };
     const palette = make('div', { className: 'map-palette' });
+    const smartPaint = make('input', { type: 'checkbox', checked: settings.smartPaint !== false });
+    const smartLabel = make('label', {
+      title: 'Join roads, grass and shorelines automatically. Turn off to place exact ground tiles.',
+    }, smartPaint, 'Smart paint');
+    const smartGround = () => smartPaint.checked && layer.key === 'ground' && active.atlas.classes.ground[brush] !== 3;
+    smartPaint.onchange = () => {
+      remember('smartPaint', smartPaint.checked);
+      updateMaterialSelection();
+      updatePreview();
+    };
     const materialEntries = window.JAMapBrush.presets.map(material => {
       const preview = make('canvas');
       const control = button('', () => {
@@ -1774,35 +1888,35 @@
           layers.value = material.layer;
           layers.onchange();
         }
-        pick(material.value);
-        setTool('Paint');
+        selectTile(material.value);
       }, material.label);
       control.setAttribute('aria-label', material.label);
+      if (material.badge) control.dataset.badge = material.badge;
       control.append(preview);
       return { ...material, preview, control };
     });
     const materials = make('div', { className: 'map-material-grid' }, ...materialEntries.map(entry => entry.control));
-    function drawMaterialPreviews() {
+    function drawMaterialPreviews(cycleOnly = false) {
       for (const { layer: id, value, preview } of materialEntries) {
         const field = active.layers.find(field => field.id === id);
-        const plant = field.key === 'structure' && isPlant(value);
-        preview.width = w * (plant ? 2 : 1);
-        preview.height = h * (plant ? 2 : 1);
-        const ctx = preview.getContext('2d');
-        drawTile(ctx, field, value, plant ? w : 0, plant ? h : 0);
-        if (plant) {
-          const canopy = 429 + 3 * (value - 39);
-          drawAtlas(ctx, canopy, 0, 0);
-          drawAtlas(ctx, canopy + 1, w, 0);
-          drawAtlas(ctx, canopy + 2, 0, h);
-        }
+        if (cycleOnly && !animatedTiles.has(field.offset + value)) continue;
+        drawSwatch(preview, field, value);
       }
     }
     function updateMaterialSelection() {
+      smartLabel.hidden = layer.key !== 'ground';
+      const smart = paintsTiles(tool) && smartGround();
+      const family = value => value >= 128 && value <= 130 ? 'shallow' : window.JAMapWater.editorGroundType(value);
       for (const entry of materialEntries) {
-        const on = tool === 'Paint' && layer.id === entry.layer && brush === entry.value;
+        const on = paintsTiles(tool) && layer.id === entry.layer &&
+          (smart ? family(brush) === family(entry.value) : brush === entry.value);
         entry.control.setAttribute('aria-pressed', String(on));
       }
+      status.dataset.hint = smart ? {
+        Paint: 'Drag to join terrain. Alt-drag for a rectangle. Turn off Smart paint for exact tiles.',
+        Area: 'Drag a rectangle to join terrain along its edges.',
+        Fill: 'Click to replace connected terrain, including edge tiles and variants.',
+      }[tool] : tools[tool].hint;
     }
     layers.onchange = () => {
       layer = active.layers.find(field => String(field.id) === layers.value);
@@ -1810,11 +1924,11 @@
       showPalette();
       pick(brush);
     };
-    const historyUndo = button('Undo', () => step(undo, redo, 1)), historyRedo = button('Redo', () => step(redo, undo, 2));
-    const toolMenu = toolPicker(active.deadlyGamesEditorSprites?.tools, name => {
-      setTool(name);
-      if (name.startsWith('Water')) waterSettings.open = true;
-    });
+    const historyUndo = action('undo', 'Undo', () => step(undo, redo, 1), 'Ctrl+Z on the map');
+    const historyRedo = action('redo', 'Redo', () => step(redo, undo, 2), 'Ctrl+Y on the map');
+    const toolName = make('span', { className: 'map-tool-name' });
+    const toolbar = mapToolbar(active.deadlyGamesEditorSprites?.tools, setTool);
+    const building = buildingStyles();
     const doorState = make('select', { title: 'Door state' }, option('closed', 'Closed door'), option('open', 'Open door'));
     const doorLock = make('select', { title: 'Door lock' }, option('keep', 'Keep current lock'),
       option('none', 'Unlocked'), option('key', 'Door key'), option('padlock', 'Padlock key'));
@@ -1822,59 +1936,80 @@
     keyNumber.hidden = true;
     doorLock.disabled = active.sector == null;
     doorLock.onchange = () => { keyNumber.hidden = doorLock.value !== 'key' && doorLock.value !== 'padlock'; };
-    const openingInputs = make('div', { className: 'map-opening-controls' }, doorState, doorLock, keyNumber);
+    const openingInputs = make('section', { className: 'map-opening-controls' },
+      make('h3', { textContent: 'Door settings' }), doorState, doorLock, keyNumber);
     function setTool(name) {
+      if (editsRoom(drag?.tool)) cancelBuilding();
       if (name !== tool) entities.cancelMove();
+      const painting = paintsTiles(name);
+      materialSection.hidden = !painting;
+      tileSection.hidden = !painting && name !== 'Pick' && name !== 'Erase';
+      tileHeading.textContent = painting ? 'Tile palette' : 'Editing layer';
+      brushInput.hidden = palette.hidden = !painting;
+      tileInspector.hidden = gameplay.hidden = !painting;
+      building.element.hidden = name !== 'Building';
       openingInputs.hidden = name !== 'Door';
+      waterSettings.hidden = name !== 'Water' && name !== 'Water depth';
+      bankRow.hidden = smoothRow.hidden = name !== 'Water';
+      depthRow.hidden = name !== 'Water depth';
+      entities.setRosterMode(painting);
+      if (name !== tool) sidebar.scrollTop = 0;
       tool = name;
       remember('tool', name);
-      toolMenu.sync(name);
+      toolbar.sync(name);
+      toolName.textContent = name;
       viewport.classList.toggle('map-pan', tool === 'Pan');
+      updatePreview();
       updateMaterialSelection();
-      if (name === 'Deployment') status.textContent = 'Right-click an empty tile to add an enemy, or a soldier to edit it.';
     }
-    setTool(tool);
     const banks = make('select', { title: 'Water banks' }, option('plain', 'Plain banks'), option('waves', 'Lapping waves'));
     banks.value = bankStyle;
-    banks.onchange = () => { bankStyle = banks.value; remember('bankStyle', bankStyle); setTool('Water'); };
+    banks.onchange = () => { bankStyle = banks.value; remember('bankStyle', bankStyle); };
     const depth = make('select', { title: 'Water depth' }, option('shallow', 'Shallow'), option('medium', 'Medium (M)'), option('deep', 'Deep (D)'));
     depth.value = waterDepth;
-    depth.onchange = () => { waterDepth = depth.value; remember('waterDepth', waterDepth); setTool('Water depth'); };
+    depth.onchange = () => { waterDepth = depth.value; remember('waterDepth', waterDepth); };
     const diameter = make('select', { title: 'Water brush size' }, ...waterSizes.map(n => option(n, n + ' × ' + n)));
     diameter.value = waterSize;
     diameter.onchange = () => { waterSize = Number(diameter.value); remember('waterSize', waterSize); };
     const shoreline = make('input', { type: 'checkbox', checked: shore });
     shoreline.onchange = () => { shore = shoreline.checked; remember('smoothBanks', shore); };
-    const waterSettings = make('details', { className: 'map-water-settings', open: settings.waterPanel === true },
+    const bankRow = make('label', {}, 'Banks', banks);
+    const depthRow = make('label', {}, 'Paint depth', depth);
+    const smoothRow = make('label', {}, 'Smooth banks', shoreline);
+    const waterSettings = make('details', { className: 'map-water-settings', open: settings.waterPanel !== false },
       make('summary', { textContent: 'Water settings' }),
-      make('label', {}, 'Banks', banks), make('label', {}, 'Paint depth', depth),
-      make('label', {}, 'Brush size', diameter), make('label', {}, 'Smooth banks', shoreline));
+      bankRow, depthRow, make('label', {}, 'Brush size', diameter), smoothRow);
     waterSettings.ontoggle = () => remember('waterPanel', waterSettings.open);
-    const materialsPanel = make('div', { className: 'map-materials' }, openingInputs, waterSettings);
     stage.style.setProperty('--columns', active.width);
     stage.style.setProperty('--rows', active.height);
     const scale = make('select', { title: 'Zoom' }, ...zoomLevels.map(n => option(n, Math.round(n * 100) + '%')));
     scale.value = zoom;
-    function setZoom(next, x, y) {
+    function setZoom(next, pointer) {
       if (zoom === next) return;
-      const ratio = next / zoom;
-      const left = (viewport.scrollLeft + x) * ratio - x;
-      const top = (viewport.scrollTop + y) * ratio - y;
+      // Measure against the canvas, since the centered map can have a gutter on either axis.
+      const frame = viewport.getBoundingClientRect(), map = canvas.getBoundingClientRect();
+      const left = frame.left + viewport.clientLeft, top = frame.top + viewport.clientTop;
+      const x = pointer && pointer.clientX >= map.left && pointer.clientX <= map.right ? pointer.clientX - left : null;
+      const y = pointer && pointer.clientY >= map.top && pointer.clientY <= map.bottom ? pointer.clientY - top : null;
+      const u = (left + (x ?? viewport.clientWidth / 2) - map.left) / map.width;
+      const v = (top + (y ?? viewport.clientHeight / 2) - map.top) / map.height;
       zoom = next;
       remember('zoom', zoom);
       scale.value = zoom;
       size();
-      viewport.scrollLeft = left;
-      viewport.scrollTop = top;
+      viewport.scrollLeft = u * stage.clientWidth - (x ?? viewport.clientWidth / 2);
+      viewport.scrollTop = v * stage.clientHeight - (y ?? viewport.clientHeight / 2);
+      measureView();
+      trackCenter();
+      updatePreview();
     }
-    scale.onchange = () => setZoom(Number(scale.value), viewport.clientWidth / 2, viewport.clientHeight / 2);
+    scale.onchange = () => setZoom(Number(scale.value));
     viewport.addEventListener('wheel', event => {
       if (!event.deltaY || event.target.closest('.map-entity-menu')) return;
       event.preventDefault();
       const index = zoomLevels.indexOf(zoom) - Math.sign(event.deltaY);
       const next = zoomLevels[Math.max(0, Math.min(zoomLevels.length - 1, index))];
-      const box = viewport.getBoundingClientRect();
-      setZoom(next, event.clientX - box.left - viewport.clientLeft, event.clientY - box.top - viewport.clientTop);
+      setZoom(next, event);
     }, { passive: false });
     function displayToggle(label, glyph, pressed, change) {
       const toggle = button('', () => {
@@ -1884,17 +2019,17 @@
       }, label);
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('aria-pressed', String(pressed));
-      toggle.append(toolbarIcon(null, glyph));
+      toggle.append(icon(glyph));
       return toggle;
     }
     const showGrid = settings.grid === true;
     stage.classList.toggle('map-grid', showGrid);
-    const grid = displayToggle('Grid', '▦', showGrid, shown => {
+    const grid = displayToggle('Grid', 'map', showGrid, shown => {
       stage.classList.toggle('map-grid', shown);
       remember('grid', shown);
     });
     const displayToggles = make('div', { className: 'map-display-toggles', role: 'group', ariaLabel: 'Map display' }, grid,
-      ...active.layers.map(field => displayToggle(field.label, layerGlyphs[field.key], visible.has(field.id), shown => {
+      ...active.layers.map(field => displayToggle(field.label, field.key, visible.has(field.id), shown => {
         if (shown) visible.add(field.id);
         else visible.delete(field.id);
         remember('hiddenLayers', active.layers.filter(l => !visible.has(l.id)).map(l => l.key));
@@ -1931,29 +2066,23 @@
       if (action === 'export') await exportMap();
       if (action === 'restore') await restoreOriginal();
     });
-    const brushesPanel = make('section', { className: 'map-sidepanel' },
-      materialsPanel,
-      make('h3', { textContent: 'Materials' }), materials,
-      make('h3', { textContent: 'Tile palette' }), make('div', { className: 'map-brush' }, layers, brushInput), palette,
-      make('h3', { textContent: 'Selected cell' }), cursor, gameplay, entities.element, placement.element,
-      make('details', { className: 'map-tile-inspector' }, make('summary', { textContent: 'Tile IDs' }), inspector));
-    const rosterToggle = button('Enemies', () => {
-      const show = entities.roster.hidden;
-      remember('enemyRosterPanel', show);
-      showEnemyRoster(show);
-    }, 'Open the sector enemy roster');
-    rosterToggle.disabled = !entities.hasRoster;
-    function showEnemyRoster(show) {
-      brushesPanel.hidden = show;
-      rosterToggle.setAttribute('aria-pressed', String(show));
-      entities.showRoster(show);
-    }
-    showEnemyRoster(entities.hasRoster && settings.enemyRosterPanel === true);
+    const materialSection = make('section', {}, make('div', { className: 'map-material-heading' },
+      make('h3', { textContent: 'Materials' }), smartLabel), materials);
+    const tileHeading = make('h3');
+    const tileSection = make('section', {}, tileHeading, make('div', { className: 'map-brush' }, layers, brushInput), palette);
+    const tileInspector = rememberToggle('map.tileIds', make('details', { className: 'map-tile-inspector' },
+      make('summary', { textContent: 'Tile IDs' }), inspector));
+    const sidebar = make('section', { className: 'map-sidepanel', ariaLabel: 'Map controls' },
+      materialSection, tileSection, building.element, openingInputs, waterSettings,
+      entities.roster, entities.element, placement.element,
+      make('section', { className: 'map-selection' }, make('h3', { textContent: 'Selected cell' }), cursor, gameplay),
+      tileInspector);
+    setTool(tool);
     contents.append(make('div', { className: 'map-topbar' },
-      make('h2', { textContent: active.title, title: active.title }), sectorList, fileMenu, save,
-      toolMenu.element, rosterToggle, historyUndo, historyRedo, scale, tilesets, displayToggles),
-      make('div', { className: 'map-layout' }, viewport, brushesPanel, entities.roster),
-      make('div', { className: 'map-bottom' }, status, dirty));
+      make('h2', { textContent: active.title, title: active.title, hidden: active.title === sectorList.selectedOptions[0]?.textContent }),
+      sectorList, fileMenu, save, historyUndo, historyRedo, scale, tilesets, displayToggles),
+      make('div', { className: 'map-layout' }, toolbar.element, viewport, sidebar),
+      make('div', { className: 'map-bottom' }, toolName, status, dirty));
     container.replaceChildren(contents);
     active.savedCells ??= active.cells.slice();
     active.savedEnvironment ??= active.environment;
@@ -1965,27 +2094,116 @@
     active.savedEquipmentState ??= equipmentState();
     active.savedProfileState ??= profileState();
     input = { context: canvas.getContext('2d'), cursor, marker, values: fields, gameplay, dirty, save, undo: historyUndo,
-      redo: historyRedo, palette, brush: brushInput, status, placement, entities, updateMaterialSelection };
+      redo: historyRedo, palette, brush: brushInput, preview, status, placement, entities, updateMaterialSelection, updatePreview, selectTile };
     drawAll();
     drawMaterialPreviews();
     showPalette();
     pick(brush);
     updateDetails();
 
-    let drag, previous;
+    let tick = 0;
+    const timer = setInterval(() => {
+      if (!canvas.isConnected) { clearInterval(timer); return; }
+      if (document.hidden) return;
+      const atlas = active.atlas;
+      paletteColors = window.JAMapPreview.cycleColors(atlas.colors, ++tick);
+      input.recolorMap?.(paletteColors);
+      input.recolorBrush?.(paletteColors);
+      if (animatedTiles.size) {
+        window.JAMapPreview.paintPixels(paletteCanvas.getContext('2d'), paletteImage, atlas.indices, paletteColors, true);
+        drawMaterialPreviews(true);
+        for (const { tile, id } of input.animatedSwatches) drawSwatch(tile, layer, id);
+      }
+    }, window.JAMapPreview.cycleMs);
+
+    // Keep the same point in view as the window changes size, including when
+    // a centered map starts needing scrollbars. Ignore subpixel scroll rounding.
+    let centerX = stage.clientWidth / 2, centerY = stage.clientHeight / 2, viewWidth, viewHeight;
+    function measureView() {
+      viewWidth = Math.min(stage.clientWidth, viewport.clientWidth);
+      viewHeight = Math.min(stage.clientHeight, viewport.clientHeight);
+    }
+    function trackCenter() {
+      // Scroll events can arrive before the resize notification, so use the last measured size.
+      const x = viewport.scrollLeft + viewWidth / 2;
+      const y = viewport.scrollTop + viewHeight / 2;
+      if (Math.abs(x - centerX) > .5) centerX = x;
+      if (Math.abs(y - centerY) > .5) centerY = y;
+    }
+    function centerView() {
+      measureView();
+      viewport.scrollLeft = centerX - viewWidth / 2;
+      viewport.scrollTop = centerY - viewHeight / 2;
+      updatePreview();
+    }
+    centerView();
+    viewport.addEventListener('scroll', trackCenter);
+    viewport.addEventListener('scroll', updatePreview);
+    new ResizeObserver(centerView).observe(viewport);
+
     function at(event) {
       const box = canvas.getBoundingClientRect();
       const x = Math.max(0, Math.min(active.width - 1, Math.floor((event.clientX - box.left) / box.width * active.width)));
       const y = Math.max(0, Math.min(active.height - 1, Math.floor((event.clientY - box.top) / box.height * active.height)));
       return cellIndex(x, y);
     }
-    function stroke(a, b, value, tx) {
-      const ax = a % active.width, ay = Math.floor(a / active.width);
-      const dx = b % active.width - ax, dy = Math.floor(b / active.width) - ay;
-      const length = Math.max(Math.abs(dx), Math.abs(dy), 1);
-      for (let t = 0; t <= length; t++) {
-        write(cellIndex(ax + Math.round(dx * t / length), ay + Math.round(dy * t / length)), layer, value, tx);
+    // Only the overlay moves. Hovering never writes to the map or the undo stack.
+    function updatePreview() {
+      if (!hover || drag || tool !== 'Paint' || entities.moving ||
+          document.elementFromPoint(hover.clientX, hover.clientY) !== canvas) {
+        ghost.hidden = true;
+        return;
       }
+      const index = at(hover);
+      let value = brush;
+      if (smartGround()) {
+        const [x, y] = point(index);
+        value = readGround(x, y);
+        window.JAMapWater.paintTerrain({
+          width: active.width, height: active.height, tile: brush, points: [{ x, y }],
+          read: readGround, random: () => previewVariant,
+          write: (px, py, tile) => { if (px === x && py === y) value = tile; },
+        });
+      }
+      if (value !== input.previewValue) {
+        input.previewValue = value;
+        input.recolorBrush = window.JAMapPreview.renderBrush(preview, active, layer, value, paletteColors);
+      }
+      target.style.left = index % active.width / active.width * 100 + '%';
+      target.style.top = Math.floor(index / active.width) / active.height * 100 + '%';
+      ghost.hidden = false;
+    }
+    function trackPointer(event) {
+      hover = { clientX: event.clientX, clientY: event.clientY };
+      updatePreview();
+    }
+    canvas.onpointerenter = trackPointer;
+    canvas.onpointerleave = () => { hover = null; ghost.hidden = true; };
+    function stroke(a, b) {
+      const [ax, ay] = point(a), [bx, by] = point(b);
+      const dx = bx - ax, dy = by - ay, length = Math.max(Math.abs(dx), Math.abs(dy));
+      const water = drag.tool === 'Water', depth = drag.tool === 'Water depth';
+      const radius = water || depth ? (waterSize - 1) / 2 : 0;
+      const connect = (water && shore) || (drag.tool === 'Paint' && smartGround());
+      const points = [];
+      function add(x, y) {
+        const index = cellIndex(x, y);
+        if (!within(x, y) || drag.painted.has(index)) return;
+        drag.painted.add(index);
+        points.push({ x, y });
+      }
+      let lastX = ax, lastY = ay;
+      for (let t = 0; t <= length; t++) {
+        const x = ax + Math.round(dx * t / (length || 1)), y = ay + Math.round(dy * t / (length || 1));
+        // A diagonal by itself shares no edge in DG's terrain table.
+        if (connect && !radius && x !== lastX && y !== lastY) add(x, lastY);
+        for (let sy = y - radius; sy <= y + radius; sy++) {
+          for (let sx = x - radius; sx <= x + radius; sx++) add(sx, sy);
+        }
+        lastX = x;
+        lastY = y;
+      }
+      if (points.length) paintPoints(points);
     }
     const ground = active.layers.find(field => field.key === 'ground');
     const structure = active.layers.find(field => field.key === 'structure');
@@ -2010,35 +2228,37 @@
     function waterAt(x, y) {
       return within(x, y) && get(cellIndex(x, y), ground) >= 108;
     }
-    function waterCell(x, y) {
-      if (within(x, y)) drag.water.add(cellIndex(x, y));
+    const readGround = (x, y) => get(cellIndex(x, y), ground);
+    function terrainInput(tx) {
+      return {
+        width: active.width, height: active.height, tile: brush, read: readGround,
+        write: (x, y, value) => write(cellIndex(x, y), ground, value, tx),
+      };
     }
-    function waterStroke(a, b) {
-      const [x, y] = point(a), [endX, endY] = point(b), r = (waterSize - 1) / 2;
-      const length = Math.max(Math.abs(endX - x), Math.abs(endY - y), 1);
-      for (let t = 0; t <= length; t++) {
-        const cx = x + Math.round((endX - x) * t / length), cy = y + Math.round((endY - y) * t / length);
-        for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) waterCell(cx + dx, cy + dy);
+    function paintPoints(points) {
+      const action = drag.tool, terrain = window.JAMapWater;
+      if (action === 'Water' || action === 'Water area') {
+        terrain.paintWater({ ...terrainInput(drag.tx), points, shore: bankStyle, smooth: shore });
+      } else if (action === 'Water depth' || action === 'Depth area') {
+        terrain.paintDepth({ ...terrainInput(drag.tx), points, depth: waterDepth });
+      } else if (action !== 'Erase' && smartGround()) {
+        // Use the same texture as the cursor for the initial stamp.
+        terrain.paintTerrain({ ...terrainInput(drag.tx), points, random: drag.firstStamp ? () => previewVariant : Math.random });
+        drag.firstStamp = false;
+      } else {
+        const value = action === 'Erase' ? layer.empty ?? layer.min : brush;
+        for (const { x, y } of points) write(cellIndex(x, y), layer, value, drag.tx);
       }
     }
-    function finishWater() {
-      const depthBrush = drag.tool === 'Water depth' || drag.tool === 'Depth area';
-      const paint = depthBrush ? window.JAMapWater.paintDepth : window.JAMapWater.paintWater;
-      if (!paint) return;
-      const points = [...drag.water].map(i => { const [x, y] = point(i); return { x, y }; });
-      paint({ width: active.width, height: active.height, points,
-        depth: waterDepth, shore: bankStyle,
-        read: (x, y) => get(cellIndex(x, y), ground),
-        write: (x, y, value) => write(cellIndex(x, y), ground, value, drag.tx),
-        smooth: shore,
-      });
-    }
-    function fillWater(start, tx) {
+    function fill(start, tx) {
       const [x, y] = point(start);
+      if (tool !== 'Water') {
+        if (smartGround()) window.JAMapWater.floodTerrain({ ...terrainInput(tx), x, y });
+        else fillExact(start, tx);
+        return;
+      }
       window.JAMapWater.floodWater({
-        width: active.width, height: active.height, x, y, shore: bankStyle, smooth: shore,
-        read: (x, y) => get(cellIndex(x, y), ground),
-        write: (x, y, value) => write(cellIndex(x, y), ground, value, tx),
+        ...terrainInput(tx), x, y, shore: bankStyle, smooth: shore,
         hasStructure: (x, y) => get(cellIndex(x, y), structure) !== 0,
         clearFloorRoof: (x, y) => {
           const i = cellIndex(x, y), id = get(i, cover);
@@ -2066,14 +2286,14 @@
       occupied: (x, y) => (read(flags)(x, y) & 128) !== 0,
       structure: read(structure), object: read(object), cover: read(cover), shade: (x, y) => read(flags)(x, y) & 127,
     };
-    function applyPlan(plan, tx = drag.tx) {
+    function applyPlan(plan, tx = drag.tx, cells = active.cells) {
       if (plan.error) {
         status.textContent = plan.error;
         return;
       }
       for (const [name, field] of [['ground', ground], ['walls', structure], ['objects', object], ['cover', cover], ['shade', flags]]) {
         for (const { x, y, value } of plan[name] ?? []) {
-          if (within(x, y)) write(cellIndex(x, y), field, value, tx);
+          if (within(x, y)) write(cellIndex(x, y), field, value, tx, cells);
         }
       }
       status.textContent = '';
@@ -2082,10 +2302,10 @@
       applyPlan(window.JAMapGenerator.planWall({ ...shapeInput, x0, y0, x1, y1, erase }));
     }
 
-    function makeOpening(kind, i, transaction) {
+    function editOpening(kind, i, transaction, remove = false) {
       if (!window.JAMapOpenings) return;
       const [x, y] = point(i);
-      const plan = window.JAMapOpenings.plan({ x, y, width: active.width, height: active.height, kind,
+      const plan = window.JAMapOpenings.plan({ x, y, width: active.width, height: active.height, kind, remove,
         open: doorState.value === 'open',
         read: (x, y) => ({ structure: get(cellIndex(x, y), structure), object: get(cellIndex(x, y), object) }),
       });
@@ -2093,7 +2313,11 @@
         status.textContent = plan.error;
         return;
       }
-      if (kind === 'door' && plan.hinge && active.doorLocks && doorLock.value !== 'keep') {
+      if (!plan.cells.length) return false;
+      if (remove && plan.hinge) {
+        const index = cellIndex(plan.hinge.x, plan.hinge.y);
+        if (active.doorLocks?.[index]) writeDoorLock(index, 0, transaction);
+      } else if (plan.hinge && active.doorLocks && doorLock.value !== 'keep') {
         const key = Number(keyNumber.value), type = doorLock.value;
         if (type !== 'none' && (!Number.isInteger(key) || key < 1 || key > 100)) {
           status.textContent = 'Choose a key number from 1 to 100.';
@@ -2109,21 +2333,67 @@
         if (cell.object != null) write(target, object, cell.object, transaction);
       }
       status.textContent = '';
+      return true;
     }
 
-    function buildRoom(x0, y0, x1, y1) {
-      applyPlan(window.JAMapGenerator.planBuilding({ ...shapeInput, x0, y0, x1, y1 }));
+    function previewBuilding() {
+      updateCursor();
+      const [x0, y0, x1, y1] = bounds(drag.start, selected);
+      const removing = drag.tool === 'Remove room';
+      const generate = removing ? window.JAMapGenerator.planRoomRemoval : window.JAMapGenerator.planBuilding;
+      const plan = generate({
+        ...shapeInput, ...building.selection, x0, y0, x1, y1, variants: drag.variants,
+      });
+      // Always start from the real map, including when shrinking an attached room.
+      drag.tx.clear();
+      if (removing) {
+        drag.removedDoors = plan.removedDoors ?? [];
+        for (const marker of stage.querySelectorAll('.map-lock-marker')) {
+          marker.hidden = drag.removedDoors.includes(Number(marker.dataset.cell));
+        }
+      }
+      outline.classList.toggle('invalid', !!plan.error);
+      if (plan.error) {
+        outlineRegion(x0, y0, x1, y1);
+        status.textContent = plan.error;
+        if (input.buildingPreview) requestDraw();
+        input.buildingPreview = null;
+        return;
+      }
+      outline.hidden = true;
+      const cells = active.cells.slice();
+      applyPlan(plan, drag.tx, cells);
+      input.buildingPreview = { ...active, cells };
+      status.textContent = removing
+        ? 'Release to remove ' + plan.ground.length + (plan.ground.length === 1 ? ' floor tile' : ' floor tiles') + ' · Esc to cancel'
+        : (x1 - x0 + 1) + ' × ' + (y1 - y0 + 1) + ' floor · Release to build · Esc to cancel';
+      requestDraw();
+    }
+
+    function cancelBuilding() {
+      if (!editsRoom(drag?.tool)) return;
+      const { pointerId, originalSelection } = drag;
+      drag = null;
+      if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
+      if (!canvas.isConnected) return;
+      input.buildingPreview = null;
+      for (const marker of stage.querySelectorAll('.map-lock-marker')) marker.hidden = false;
+      selected = originalSelection;
+      outline.hidden = true;
+      outline.classList.remove('invalid');
+      status.textContent = '';
+      requestDraw();
+      updateCursor();
     }
     function terrainActions(index) {
-      const actions = [['Pick tile', () => pick(cellValue(index, layer))]];
-      const terrainFill = layer.key === 'ground' && ['Paint', 'Area', 'Fill'].includes(tool);
+      const actions = [['Pick tile', () => selectTile(cellValue(index, layer))]];
+      const terrainFill = layer.key === 'ground' && paintsTiles(tool);
       if (tool === 'Water' || terrainFill) {
         const water = tool === 'Water';
         actions.push([water ? 'Fill connected water area' : 'Fill connected terrain', () => {
           if (!confirm(water ? 'Fill this connected area with water?' : 'Replace this connected ground area with the selected tile?')) return;
           const tx = new Map();
-          if (water) fillWater(index, tx);
-          else fill(index, tx);
+          fill(index, tx);
           commit(tx);
         }]);
       }
@@ -2138,7 +2408,9 @@
       return actions;
     }
     stage.onpointerdown = (event) => {
+      if (editsRoom(drag?.tool)) return;
       if (event.target !== canvas && !event.target.matches('.map-patrol-point')) return;
+      ghost.hidden = true;
       if (event.button !== 0 && event.button !== 1) return;
       event.preventDefault();
       if (event.button === 0 && entities.finishMove(at(event))) return;
@@ -2150,63 +2422,115 @@
         return;
       }
       const action = event.button === 1 ? 'Pan' : event.altKey && tool === 'Water' ? 'Water area' : event.altKey && tool === 'Water depth' ? 'Depth area' :
-        event.altKey && tool === 'Paint' ? 'Area' : tool;
+        event.altKey && tool === 'Paint' ? 'Area' : event.altKey && tool === 'Building' ? 'Remove room' : tool;
       canvas.focus({ preventScroll: true });
       canvas.setPointerCapture(event.pointerId);
+      const originalSelection = selected;
       selected = previous = at(event);
-      drag = { start: selected, tx: new Map(), tool: action, water: new Set(),
+      drag = { start: selected, tx: new Map(), tool: action, painted: new Set(), firstStamp: action === 'Paint', pointerId: event.pointerId,
         x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
-      if (action === 'Pick') pick(cellValue(selected, layer));
+      if (editsRoom(action)) {
+        drag.originalSelection = originalSelection;
+        drag.variants = new Map();
+        return previewBuilding();
+      }
+      if (action === 'Pick') selectTile(cellValue(selected, layer));
       if (action === 'Fill') fill(selected, drag.tx);
-      if (action === 'Water' || action === 'Water depth') waterStroke(selected, selected);
-      if (action === 'Paint' || action === 'Erase') stroke(selected, selected, action === 'Erase' ? layer.empty ?? layer.min : brush, drag.tx);
-      if (['Area', 'Building', 'Wall', 'Erase wall', 'Water area', 'Depth area'].includes(action)) outlineRegion(...bounds(selected, selected));
+      if (paintsStroke(action)) stroke(selected, selected);
+      if (['Area', 'Wall', 'Erase wall', 'Water area', 'Depth area'].includes(action)) outlineRegion(...bounds(selected, selected));
       updateDetails();
     };
     canvas.onpointermove = (event) => {
-      if (!drag) return;
+      if (!drag) { trackPointer(event); return; }
+      if (event.pointerId !== drag.pointerId) return;
       if (drag.tool === 'Pan') {
         viewport.scrollLeft = drag.left - event.clientX + drag.x;
         viewport.scrollTop = drag.top - event.clientY + drag.y;
         return;
       }
       selected = at(event);
-      if (drag.tool === 'Water' || drag.tool === 'Water depth') waterStroke(previous, selected);
-      if (drag.tool === 'Paint' || drag.tool === 'Erase') stroke(previous, selected, drag.tool === 'Erase' ? layer.empty ?? layer.min : brush, drag.tx);
-      if (['Area', 'Building', 'Wall', 'Erase wall', 'Water area', 'Depth area'].includes(drag.tool)) {
+      if (editsRoom(drag.tool)) {
+        if (selected === previous) return;
+        previous = selected;
+        return previewBuilding();
+      }
+      if (paintsStroke(drag.tool) && selected !== previous) stroke(previous, selected);
+      if (['Area', 'Wall', 'Erase wall', 'Water area', 'Depth area'].includes(drag.tool)) {
         outlineRegion(...bounds(drag.start, selected, drag.tool === 'Wall' || drag.tool === 'Erase wall'));
       }
       previous = selected;
       updateDetails();
     };
-    const finish = () => {
-      if (!drag) return;
+    const finish = event => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
       const action = drag.tool;
-      const [x0, y0, x1, y1] = bounds(drag.start, selected, action === 'Wall' || action === 'Erase wall');
-      if (action === 'Building') buildRoom(x0, y0, x1, y1);
-      if (action === 'Door' || action === 'Window') makeOpening(action.toLowerCase(), drag.start, drag.tx);
-      if (action === 'Wall' || action === 'Erase wall') finishWall(x0, y0, x1, y1, action === 'Erase wall');
-      if (action === 'Area' || action === 'Water area' || action === 'Depth area') {
-        for (let y = y0; y <= y1; y++) {
-          for (let x = x0; x <= x1; x++) {
-            if (action === 'Water area' || action === 'Depth area') waterCell(x, y);
-            else write(cellIndex(x, y), layer, brush, drag.tx);
+      if (editsRoom(action)) {
+        if (event.type === 'pointercancel') return cancelBuilding();
+        selected = at(event);
+        if (selected !== previous) previewBuilding();
+        outline.classList.remove('invalid');
+        if (input.buildingPreview) {
+          // Commit the exact preview, including its randomized tiles and derived shadows.
+          for (const index of drag.tx.keys()) setCell(index, input.buildingPreview.cells[index]);
+          for (const index of drag.removedDoors ?? []) {
+            if (active.doorLocks?.[index]) writeDoorLock(index, 0, drag.tx);
           }
+          input.buildingPreview = null;
+          status.textContent = '';
         }
       }
-      if (drag.water.size) finishWater();
+      if (event.type === 'pointerup' && (paintsStroke(action) || paintsArea(action))) {
+        selected = at(event);
+        if (selected !== previous && paintsStroke(action)) stroke(previous, selected);
+      }
+      const [x0, y0, x1, y1] = bounds(drag.start, selected, action === 'Wall' || action === 'Erase wall');
+      if (action === 'Door' || action === 'Window') editOpening(action.toLowerCase(), drag.start, drag.tx);
+      if (action === 'Wall' || action === 'Erase wall') finishWall(x0, y0, x1, y1, action === 'Erase wall');
+      if (paintsArea(action)) {
+        const points = [];
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) points.push({ x, y });
+        }
+        paintPoints(points);
+      }
       outline.hidden = true;
       commit(drag.tx);
       drag = null;
+      previewVariant = Math.random();
+      if (event.type === 'pointerup') trackPointer(event);
     };
     canvas.onpointerup = canvas.onpointercancel = finish;
+    canvas.onlostpointercapture = event => {
+      if (event.pointerId === drag?.pointerId) cancelBuilding();
+    };
+    canvas.onblur = cancelBuilding;
     stage.oncontextmenu = event => {
       if (event.target !== canvas && !event.target.matches('.map-patrol-point')) return;
+      ghost.hidden = true;
       event.preventDefault();
+      if (editsRoom(drag?.tool)) return cancelBuilding();
       const index = event.button === 2 ? at(event) : selected;
+      // Keep the entity menu (including door keys) available with any brush.
+      if (event.button === 2 && !event.shiftKey && event.target === canvas && !drag && !entities.moving &&
+          (tool === 'Door' || tool === 'Window')) {
+        const tx = new Map();
+        if (editOpening(tool.toLowerCase(), index, tx, true)) {
+          selected = index;
+          canvas.focus({ preventScroll: true });
+          commit(tx);
+          return;
+        }
+      }
       entities.contextAt(event, index, terrainActions(index));
     };
     canvas.onkeydown = event => {
+      if (editsRoom(drag?.tool)) {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          cancelBuilding();
+        }
+        return;
+      }
       if (event.key === 'Escape') entities.cancelMove();
       if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
         event.preventDefault();

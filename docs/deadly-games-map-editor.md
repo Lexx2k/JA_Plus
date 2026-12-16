@@ -18,6 +18,22 @@ These behaviors are described in the manual. The executable independently contai
 
 In the detailed preview, `loc_1B9C8` draws the **D** string at `loc_1182E5` for full deep-water IDs starting at 154. The next branch draws the **M** string at `loc_1182FF` for medium-water IDs 151–153. The shallow-water tiles get no letter. The preview then draws the small world-item sprite from the item picture table at `loc_1BB68`, including items that are hidden during play. JA1 uses the corresponding 16 × 14 compiled icon programs from `DAT\SINV.DAT`, which the Metavira editor now decodes with the active tile palette.
 
+### Terrain painting
+
+The DG ground brush passes through `loc_6B088` and `loc_72F80` to `loc_70F70`. It chooses by ground class. Class 1 rolls one of the four ordinary grass tiles. Class 3 goes through the building floor code. The remaining classes share an edge selector. The eight-neighbor test at `loc_720B4` indexes `loc_10A7EC`, whose 256 values depend only on north, east, south and west. Adding the offset from `loc_10A9E3` yields the tile for a dirt track, ground cover or bank.
+
+The four matching-material routines at `loc_7116C` through `loc_71430` and the four different-material routines at `loc_71504` through `loc_7166C` adjust east, west, north and south in order. The second group closes exposed edges when replacing an existing material. Water uses normalized shapes at `loc_71868` and resolves temporary interior tiles at `loc_71FB4`. The connected fill at `loc_71C68` applies the same brush within each span.
+
+JA+ uses those tables in `editor/app/map-water.js` for Smart paint and the Water tool. JA+ bridges diagonal drags with an extra adjoining cell to keep single-tile tracks connected. The three water swatches also select interior depth. Floor painting stays separate from room generation. The dedicated Water tool retains its own brush size and Smooth banks setting.
+
+The local reference checks compared the 157 ground classes in JA1 and DG, 1,536 land center selections, 3,744 land neighbor changes and 1,248 water neighbor changes against the relocated tables. These are table comparisons. The desktop checks used a simulated save. Run `node editor/tools/test-map-terrain.mjs` for portable regression tests.
+
+### Removing doors and windows
+
+In the close-up map view DG tests the right mouse button at `loc_6ED83`. A short right-click reaches `loc_6EFD2` and calls `loc_7D2B0` after checking for other entities. Its jump table at `loc_7D18C` restores plain wall IDs 56, 57, 87 or 88, including the companion cell on paired openings. The eraser also reaches this routine via `loc_70874` and `loc_70700`. Left-clicking with an opening brush runs the placement code at `loc_7C65C` again.
+
+JA+ limits right-click removal to the matching Door or Window brush. Shift + right-click always opens the context menu so a door's lock and key remain accessible.
+
 ### Locked door markers
 
 The DG editor loader at `loc_B383C` decodes `icon%d.pcc` from `DAT\EDIT.DAT` into a sheet with a 320-byte row pitch. The map renderer at `loc_1C950` checks the door's lock state and draws a 14 × 15 sprite. It uses sheet offset `0x21AA` or `0x0EEA` according to the sign of the lock value, with palette index zero transparent. All four icon sheets contain the same two sprites.
@@ -30,9 +46,29 @@ The desktop check used both lock variants on stock Sector 2. It verified the ori
 
 The selection describes the floor. Deadly Games rejects a width or height of one at `loc_6D2F6` and provides wall space one cell to the north and west. The floor stamp at `loc_82AC8` selects a variant only for cells that are not already floor, clears class-6 vegetation from the new floor and its immediate neighbors through `loc_6DAE0`, and projects the roof northwest. The release path reaches `loc_7EE50`, validates the boundary with `loc_83288`, and walks the eight-neighbor floor contour at `loc_7EF5C`. The writer at `loc_7D908` selects wall caps and calls the shading routine at `loc_7AA58`.
 
-The standalone check under `temp/dg-building-analysis/` compared the translated Building boundary and wall writer with `editor/app/map-generator.js`. All 81 isolated rectangles with widths and heights from two to ten matched the reference wall, accessory and shade writes. The projected roof also matched the 48 roof cells of the checked stock JA1 sector 60 structure when the existing roof variants and its class-19 family were used. Attached buildings and general roof reclassification remain outside this verified set.
+DG uses wall classes 7 and 8 for outside and inside faces of a single wall set. At `loc_7D908` the writer queries the eight surrounding floor tiles through `loc_720B4`. Both jump tables (`loc_7D508` and `loc_7D708`) pick the same facing for a given floor pattern. The writer shifts the ordinary wall ID by 31 when the face changes and picks the cap from the corresponding table at `loc_10AA9C` or `loc_10AABB`. A turn can also change the vertical tile just above it.
+
+The floor pass clears a wall on the painted cell at `loc_7A404` and adjusts neighbors through `loc_7AF88` and `loc_7B9F8`. During the contour walk, `loc_7DFBC` first tries to reuse the existing wall via `loc_7E038`. JA+ limits recalculation to vertices touching new floor and the trim above them. This preserves existing T-junctions, doors and windows elsewhere in the house.
+
+The standalone check under `temp/dg-building-analysis/` compared the translated Building boundary and wall writer with `editor/app/map-generator.js`. All 81 isolated rectangles with widths and heights from two to ten matched the reference wall, accessory and shade writes. The projected roof also matched the 48 roof cells of the checked stock JA1 sector 60 structure when the existing roof variants and its class-19 family were used. General roof reclassification remains outside this verified set.
+
+The extension check in `temp/editor-layout-qa/compare-extension.cjs` ran 864 rectangles around a 7 × 7 room against the isolated DG floor-neighbor and wall routines. It used simulated map reads and writes, including the shade destination, and omitted the roof pass. Wall, cap and shade bytes agreed in 734 cases. In 129 cases JA+ turned a retained partition inward and cleared the exterior shadow on its new floor. In one two-column extension across a corner the reference added a second corner at (9,10) below the join. JA+ keeps the existing straight wall there. This comparison covers rectangular extensions only.
+
+The Sector 17 desktop check extended the west wing, added a second room below it and compared the original house with the edited cells. The window, locked door, light fixtures on unaffected walls and interior junctions survived.
+
+DG temporarily converts openings to backing walls at `loc_7AF24` and `loc_7D2B0` and attempts to restore matching features at `loc_7C65C`. In the Sector 17 east extension from (24,20) to (29,25) the isolated routines replace the window at (23,19) and (23,20) where the new wall turns. JA+ draws a continuous T-junction into the retained partition. Starting one row higher leaves space for the whole window and its inside face.
+
+On the south extension from (33,36) to (49,41) the isolated DG writer left exterior door art. JA+ uses the inside frame and door IDs 91 and 93 with cap 74, keeping the hinge at (40,35). The desktop test verified preview, undo, redo and all seven lock markers in the simulated save. JA+ rejects a stroke that would split or remove an existing doorway. Run `node editor/tools/test-map-styles.mjs` for the self-contained geometry, trim, opening, palette and preview regression tests.
 
 The separate Wall brush uses the eight-neighbor dispatcher at `loc_744E4`. The editor applies the traced wall, cap and shade changes for a single click on clear ground surrounded by zero, one or two uncapped ordinary wall tiles. A click on empty ground stamps two capped endpoints. Supported nearby structures can trigger diagonal joins, change adjoining wall variants or leave the cell untouched. The isolated check matched all 23,781 cases over the 29 supported ordinary IDs, using the original dispatcher, wall and shade writers. More complex surroundings, doors, roofs, erasing and drag strokes currently use the regular Metavira brush behavior.
+
+### Removing rooms
+
+The DG rectangle command at `loc_6F1DB` calls `loc_84108`, checks for floor through `loc_84258` and asks for confirmation. The loop at `loc_8419B` clears the selected building cells. The ground pass at `loc_83550` goes through `loc_834AC` and `loc_70F70` to replace class-3 floor with ordinary ground IDs 1–4. The roof is offset northwest. Cleanup at `loc_731F4` reaches `loc_83E68`, which traces the surviving floor with `loc_7EF5C` and the same wall writer used for construction.
+
+In isolated DG wall tests, an exposed horizontal window changed from 129 to 127. Some paired doors and vertical windows became plain walls. These tests omit the full editor cleanup and roof pass. JA+ preserves an opening when both halves fit the surviving wall. It turns the frame, trim and opening together, retains the hinge and lock, and clears the lock only when the entire doorway goes away. A new corner can replace a window but cannot split a doorway. JA+ keeps furnishings and uses the live preview, Esc and Undo in place of DG's confirmation prompt.
+
+The add-and-remove check restored the original walls, trim, roofs and shades in 288 rectangular extensions across all four sides. The Sector 17 desktop check exposed the east window at (23,20) and the locked south door at (40,35) again. It also checked cancellation, undo, redo and removal of the doorway and its own lock. The test used an in-memory save.
 
 ## File formats
 

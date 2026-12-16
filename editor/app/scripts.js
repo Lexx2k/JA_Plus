@@ -82,13 +82,15 @@
       const status = node('span', 'script-status');
       status.setAttribute('role', 'status');
       const heading = node('strong', 'script-heading');
-      const save = node('button', '', 'Save script');
-      const create = node('button', '', 'New script');
-      const remove = node('button', '', 'Delete script');
-      const restore = node('button', '', 'Restore defaults');
-      const reload = node('button', '', 'Reload script');
-      const refresh = node('button', '', 'Refresh list');
-      const choose = node('button', '', 'Open data folder…');
+      const { action } = window.JAUI;
+      const save = action('save', 'Save script', null, 'Ctrl+S');
+      save.classList.add('primary');
+      const create = action('add', 'New script');
+      const remove = action('remove', 'Delete script');
+      const restore = action('restore', 'Restore defaults', null, 'Restore the bundled scripts.');
+      const reload = action('discard', 'Reload script', null, 'Discard edits to this script and read it from disk.');
+      const refresh = action('refresh', 'Refresh list', null, 'Check the scripts folder for changes.');
+      const choose = action('folder', 'Open data folder…');
       const list = node('div', 'script-files');
       list.setAttribute('aria-label', 'Lua scripts');
       const text = node('textarea', 'script-source');
@@ -116,7 +118,7 @@
       newScript.append(form);
       const body = node('div', 'script-body');
       body.append(list, text);
-      toolbar.append(heading, choose, create, refresh, reload, save, remove, restore, status);
+      toolbar.append(choose, create, refresh, heading, status, node('div', 'spacer'), save, reload, remove, restore);
       page.append(toolbar, body, newScript);
       region.replaceChildren(page);
 

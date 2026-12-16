@@ -69,7 +69,18 @@
     return null;
   }
 
-  function plan({ x, y, width = 56, height = 56, kind, open = false, read }) {
+  // Keep the hinge at its original cell. The lock table is keyed by that
+  // position, and the two closed variants have distinct matching faces.
+  function faceFeature(feature, facing, readStructure, width, height) {
+    const { kind, side, x, y, state } = feature;
+    const cells = featureCells(kind, facing, x, y, state, width, height);
+    if (kind === 'door' && state === 'closed' && readStructure(x, y) === doors[side].alternate) {
+      cells.at(-1).structure = doors[facing].alternate;
+    }
+    return cells;
+  }
+
+  function plan({ x, y, width = 56, height = 56, kind, open = false, remove = false, read }) {
     const failure = error => ({ cells: [], error });
     if (!Number.isInteger(width) || !Number.isInteger(height) || !inside(x, y, width, height) ||
         typeof read !== 'function' || (kind !== 'door' && kind !== 'window')) {
@@ -81,6 +92,17 @@
       return typeof value === 'number' ? value : value?.structure;
     };
     const previous = findFeature(x, y, readStructure, width, height);
+    if (remove) {
+      if (previous?.kind !== kind) return { cells: [] };
+      // DG loc_7D2B0 restores the straight wall of the opening's own face.
+      // The JA1 open vertical door also has trim on the upper frame.
+      const cells = previous.cells.map(({ x, y, object }) => {
+        const cell = { x, y, structure: straight[previous.side] };
+        if (object && read(x, y)?.object === object) cell.object = 0;
+        return cell;
+      });
+      return kind === 'door' ? { cells, hinge: { x: previous.x, y: previous.y } } : { cells };
+    }
     const side = previous?.side || sides.find(direction => straight[direction] === readStructure(x, y));
     if (!side) return failure('Select a straight wall or an existing door or window.');
 
@@ -147,7 +169,7 @@
     });
   }
 
-  const openings = { plan, doors, windows, featureCells, findFeature, lockedDoors };
+  const openings = { plan, doors, windows, featureCells, findFeature, faceFeature, lockedDoors };
   if (typeof module === 'object') module.exports = openings;
   else window.JAMapOpenings = openings;
 })();

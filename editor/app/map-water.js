@@ -2,9 +2,9 @@
   'use strict';
 
   const north = 1, east = 2, south = 4, west = 8;
-  // Loc_720B4 builds eight neighbor bits. Loc_10A7EC uses the four cardinal
-  // bits for water; the separate second pass repairs the neighboring banks.
-  const bank = [112, 109, 113, 110, 115, 123, 116, 117, 111, 108, 122, 121, 114, 120, 119, 118];
+  // Loc_720B4 builds eight neighbor bits. Only the four cardinal bits
+  // affect loc_10A7EC. Here a set bit means the adjoining material differs.
+  const edgeTile = [9, 6, 10, 7, 12, 20, 13, 14, 8, 5, 19, 18, 11, 17, 16, 15];
   const edgeDirections = [
     {
       dx: 1, dy: 0, mask: east, flat: 8, matchingStart: 5, otherStart: 6,
@@ -49,7 +49,7 @@
   }
 
   function waterTile(landMask, depth, variant = 0) {
-    const tile = bank[landMask & 15];
+    const tile = waterBase + edgeTile[landMask & 15];
     if (tile === 112) {
       const choice = Number.isInteger(variant) ? ((variant % 3) + 3) % 3 : 0;
       return (depth === 'deep' ? 154 : 151) + choice;
@@ -57,103 +57,88 @@
     return tile + (depth === 'deep' ? 23 : 0);
   }
 
-  function paintWater({ width, height, points, shore, depth, read, write, random = Math.random, smooth = true }) {
-    const count = width * height;
-    const raw = new Uint8Array(count);
-    const working = new Uint8Array(count);
-    const offsets = new Uint8Array(count);
-    const changed = new Set();
-    const waves = shore === undefined ? depth === 'deep' : shore === 'waves';
+  // DG loc_70F70 uses the same edge table for tracks, ground cover and
+  // both water sets. Plain grass has four variants and no edge pieces.
+  function paintTerrain({ width, height, points, tile, read, write, random = Math.random, smooth = true }) {
+    const family = editorGroundType(tile);
+    if (!family || family === 3) return;
+    const waves = family === 9;
+    const type = waves ? 8 : family;
+    const base = typeBase[type];
+    const shallow = tile >= 128 && tile <= 130;
+    const changes = new Map();
+    const within = (x, y) => x >= 0 && y >= 0 && x < width && y < height;
+    const current = (x, y) => changes.get(y * width + x) ?? read(x, y);
     const rand = n => Math.floor(random() * n);
+    const set = (x, y, value) => changes.set(y * width + x, value);
+    const brushPoints = typeof points === 'function' ? points(current) : points;
 
-    function normalize(index) {
-      const tile = raw[index];
-      const offset = variantOf(tile);
-      working[index] = tile - offset;
-      offsets[index] = offset;
-    }
-
-    for (let i = 0; i < count; i++) {
-      raw[i] = read(i % width, Math.floor(i / width));
-      normalize(i);
-    }
-
-    function set(index, tile, darken) {
-      raw[index] = darken && tile < 124 ? tile + 23 : tile;
-      normalize(index);
-      changed.add(index);
-    }
-
-    function neighbors(x, y) {
-      return edgeDirections.map(direction => {
-        const nx = x + direction.dx, ny = y + direction.dy;
-        return nx < 0 || ny < 0 || nx >= width || ny >= height ? -1 : ny * width + nx;
-      });
-    }
-
-    const brushPoints = typeof points === 'function' ? points((x, y) => raw[y * width + x]) : points;
     for (const { x, y } of brushPoints) {
-      if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= width || y >= height) continue;
-      const index = y * width + x;
+      if (!Number.isInteger(x) || !Number.isInteger(y) || !within(x, y)) continue;
       if (!smooth) {
-        set(index, (waves ? 154 : 128) + rand(3), false);
+        set(x, y, type === 8 ? (waves ? 154 : 128) + rand(3) : tile);
         continue;
       }
 
-      const sides = neighbors(x, y);
-      let landMask = 0;
-      for (let side = 0; side < sides.length; side++) {
-        const adjacent = sides[side];
-        if (adjacent >= 0 && editorGroundType(working[adjacent]) !== 8) landMask |= edgeDirections[side].mask;
+      let mask = 0;
+      const neighbors = [];
+      for (const direction of edgeDirections) {
+        const nx = x + direction.dx, ny = y + direction.dy;
+        if (!within(nx, ny)) continue;
+        const raw = current(nx, ny);
+        const normalized = raw - variantOf(raw);
+        const adjacent = editorGroundType(normalized);
+        if (adjacent !== type) mask |= direction.mask;
+        neighbors.push({ nx, ny, raw, normalized, adjacent, direction });
       }
-      set(index, bank[landMask], waves);
+      const center = type === 1 ? 1 + rand(4) : base + edgeTile[mask];
+      set(x, y, waves ? center + 23 : center);
 
-      // Loc_7116C–loc_7166C rewrite E, W, N, S in that order. When two
-      // compatible banks meet, a full-water placeholder is installed first.
-      for (let side = 0; side < sides.length; side++) {
-        const adjacent = sides[side];
-        if (adjacent < 0) continue;
-        const direction = edgeDirections[side];
-        const neighborClass = editorGroundType(working[adjacent]);
-        const neighborBase = typeBase[neighborClass];
-        const matching = neighborClass === 8 || neighborBase === -1;
-        if (matching) {
-          const relative = working[adjacent] - waterBase;
-          if (relative === direction.flat) {
-            rand(4); // DG consumes one draw before replacing the temporary variant with 112.
-            set(adjacent, 112, waves);
-          } else {
-            const correction = direction.matching[relative - direction.matchingStart];
-            if (correction) set(adjacent, waterBase + correction, waves);
-          }
+      // Loc_7116C–loc_7166C repair E, W, N, S. A neighbor of a different
+      // material takes its own edge back, including its original shore style.
+      for (const { nx, ny, raw, normalized, adjacent, direction } of neighbors) {
+        const neighborBase = typeBase[adjacent];
+        if (neighborBase < 0) continue;
+        const relative = normalized - neighborBase;
+        const same = adjacent === type;
+        let correction;
+        if (same && relative === direction.flat) {
+          // DG draws a variant even when water then uses a temporary center.
+          correction = [21, 22, 23, 9][rand(4)];
+          if (type === 8) correction = 9;
         } else {
-          const relative = working[adjacent] - neighborBase;
-          const correction = direction.other[relative - direction.otherStart];
-          if (correction) set(adjacent, neighborBase + correction, false);
+          correction = same ? direction.matching[relative - direction.matchingStart]
+            : direction.other[relative - direction.otherStart];
+        }
+        if (correction) {
+          const dark = same ? waves : editorGroundType(raw) === 9;
+          set(nx, ny, neighborBase + correction + (dark ? 23 : 0));
         }
       }
 
-      // Loc_71FB4 visits the nine linear offsets in raster order. Loc_72000
-      // replaces the center/neighbor placeholders with the original variants.
-      for (let dy = -1; dy <= 1; dy++) {
-        for (let dx = -1; dx <= 1; dx++) {
-          const nearby = index + dy * width + dx;
-          if (nearby < 0 || nearby >= count) continue;
-          const tile = raw[nearby];
-          if (tile === 112 || tile === 135) {
-            set(nearby, (tile === 112 ? 151 : 154) + rand(3), waves);
-          } else if (editorGroundType(tile) !== 8) {
-            const withDepth = working[nearby] + offsets[nearby];
-            if (tile !== withDepth) set(nearby, withDepth, false);
+      // Loc_71FB4 / loc_72000 resolve temporary full-water tiles in raster
+      // order. Bound both axes so the right edge never touches the next row.
+      if (type === 8) {
+        for (let ny = Math.max(y - 1, 0); ny <= Math.min(y + 1, height - 1); ny++) {
+          for (let nx = Math.max(x - 1, 0); nx <= Math.min(x + 1, width - 1); nx++) {
+            const value = current(nx, ny);
+            if (value === 112 || value === 135) {
+              set(nx, ny, (value === 135 ? 154 : shallow ? 128 : 151) + rand(3));
+            }
           }
         }
       }
     }
 
-    for (const i of changed) {
-      const x = i % width, y = Math.floor(i / width);
-      if (read(x, y) !== raw[i]) write(x, y, raw[i]);
+    for (const [index, value] of changes) {
+      const x = index % width, y = Math.floor(index / width);
+      if (read(x, y) !== value) write(x, y, value);
     }
+  }
+
+  function paintWater(options) {
+    const waves = options.shore === undefined ? options.depth === 'deep' : options.shore === 'waves';
+    paintTerrain({ ...options, tile: waves ? 135 : 112 });
   }
 
   function paintDepth({ width, height, points, depth, read, write, random = Math.random }) {
@@ -170,7 +155,7 @@
     }
   }
 
-  function* floodWaterSpans({ width, height, x, y, read, clearFloorRoof }) {
+  function* terrainSpans({ width, height, x, y, read, clearFloorRoof, joinWater = false }) {
     const within = (px, py) => px >= 0 && py >= 0 && px < width && py < height;
     if (!Number.isInteger(x) || !Number.isInteger(y) || !within(x, y)) return;
     const startType = editorGroundType(read(x, y));
@@ -179,7 +164,9 @@
     const visited = new Uint8Array(width * height);
     const pending = [{ x, y }];
     function matches(px, py) {
-      return within(px, py) && !visited[py * width + px] && editorGroundType(read(px, py)) === startType;
+      if (!within(px, py) || visited[py * width + px]) return false;
+      const type = editorGroundType(read(px, py));
+      return type === startType || (joinWater && type >= 8 && startType >= 8);
     }
 
     // Loc_71C68 paints a complete span left to right, then checks the spans
@@ -205,16 +192,24 @@
     }
   }
 
-  function floodWater({ width, height, x, y, shore: selectedShore, read, write, random = Math.random,
+  function floodTerrain({ width, height, x, y, tile, read, write, random = Math.random,
     smooth = true, hasStructure, clearFloorRoof }) {
     if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= width || y >= height ||
         hasStructure?.(x, y)) return;
 
-    const shore = selectedShore === 'waves' ? 'waves' : 'plain';
+    const target = editorGroundType(tile);
+    if (!target || target === 3) return;
     const ground = read(x, y);
+    // Both depths use the same plain banks. Switching between them only
+    // needs to change the interior, even if the fill starts on a bank.
+    if (target === 8 && tile >= 128 && editorGroundType(ground) === 8) {
+      paintDepth({ width, height, read, write, random, depth: tile <= 130 ? 'shallow' : 'medium',
+        points: terrainSpans({ width, height, x, y, read }) });
+      return;
+    }
     // Loc_71998 stages a plain fill on a shallow interior through waves first.
     // The interactive fill normally does nothing on its destination class.
-    const stages = shore === 'plain' && ground >= 128 && ground <= 130 ? ['waves', 'plain'] : [shore];
+    const stages = tile === 112 && ground >= 128 && ground <= 130 ? [135, tile] : [tile];
     const changes = new Map();
     const roofs = new Set();
     const stagedGround = (px, py) => changes.get(py * width + px) ?? read(px, py);
@@ -222,11 +217,11 @@
 
     for (const stage of stages) {
       const startType = editorGroundType(stagedGround(x, y));
-      if (!startType || startType === (stage === 'waves' ? 9 : 8)) continue;
-      paintWater({ width, height, shore: stage, read: stagedGround, random, smooth,
+      if (!startType || startType === editorGroundType(stage)) continue;
+      paintTerrain({ width, height, tile: stage, read: stagedGround, random, smooth,
         write: (px, py, value) => changes.set(py * width + px, value),
-        points: currentGround => floodWaterSpans({ width, height, x, y, read: currentGround,
-          clearFloorRoof: rememberRoof }),
+        points: currentGround => terrainSpans({ width, height, x, y, read: currentGround,
+          clearFloorRoof: rememberRoof, joinWater: target < 8 }),
       });
     }
 
@@ -237,7 +232,11 @@
     for (const index of roofs) clearFloorRoof(index % width, Math.floor(index / width));
   }
 
-  const api = { waterTile, paintWater, paintDepth, floodWater };
+  function floodWater(options) {
+    floodTerrain({ ...options, tile: options.shore === 'waves' ? 135 : 112 });
+  }
+
+  const api = { waterTile, paintWater, paintDepth, floodWater, paintTerrain, floodTerrain, editorGroundType };
   if (typeof module === 'object') module.exports = api;
   else window.JAMapWater = api;
 })();

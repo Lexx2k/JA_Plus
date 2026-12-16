@@ -2,25 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Jagged Alliance Editor</title>
+<title>JA+ Editor</title>
+<link rel="icon" href="ja-plus-editor.ico" type="image/x-icon">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Jagged Alliance Editor</h1>
-  <nav id="tabs"></nav>
+  <h1 hidden aria-label="JA+ Editor" title="JA+ Editor">
+    <img src="ja-plus-editor.ico" alt="">
+    <span>JA+ Editor</span>
+  </h1>
+  <nav id="tabs" aria-label="Editor sections"></nav>
   <div class="spacer"></div>
-  <span id="changes"></span>
-  <button id="save" class="primary" title="Write the data files in game\data, which the game reads at start. The installed game is not touched.">Save to game</button>
-  <button id="revert" title="Drop the changes that are not saved yet">Discard changes</button>
-  <button id="restore" title="Remove the data files so the game uses its original data">Restore originals</button>
+  <span id="changes" role="status"></span>
+  <div id="actions" role="group" aria-label="Game data" hidden></div>
 </header>
+<div id="message" role="status" hidden></div>
 <div id="notes"></div>
 <main>
   <aside>
-    <input id="search" type="search" placeholder="Search" autocomplete="off">
-    <div id="filters"></div>
-    <ul id="list"></ul>
+    <div id="find">
+      <label id="query"><input id="search" type="search" autocomplete="off" aria-controls="list" aria-keyshortcuts="Control+f"></label>
+      <div id="create"></div>
+    </div>
+    <div id="filters" role="group" aria-label="Filter list"></div>
+    <ul id="list" role="listbox" tabindex="0"></ul>
+    <p id="no-results" role="status" hidden>No matches. Try another search or filter.</p>
   </aside>
   <section id="detail"></section>
 </main>
@@ -29,6 +36,7 @@
   <p>Run <b>Start Editor.cmd</b> in this folder. It reads the game files and then opens this page.</p>
 </div>
 <script src="data/game-data.js"></script>
+<script src="ui.js"></script>
 <script src="data-format.js"></script>
 <script src="pictures.js"></script>
 <script src="merc-faces.js"></script>
