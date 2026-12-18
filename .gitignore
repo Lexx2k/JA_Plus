@@ -1,6 +1,9 @@
 /temp/
 /editor/app/data/
 /editor/desktop/node_modules/
+/editor/JA+ Editor.exe
+/editor/desktop/electron-runtime/
+/editor/tools/__pycache__/
 /game/saves/
 /game/save-backups/
 /game/logs/
@@ -13,6 +16,7 @@
 /game/*.start-*.exe
 /game/keybindings.json
 /game/keybindings.json.*.tmp
+/game/settings.json
 /game/settings.json.tmp
 /game/settings.json.bad
 /game/bullet-dump/

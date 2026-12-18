@@ -1,11 +1,11 @@
 // The editor as a desktop window (Electron). It shows the same page as the browser version
 // (index.html) and gives it direct access to the game's data folder, so "Save to game" writes
-// the files without a folder prompt in any browser. Started by "Start Editor.cmd" when Electron
-// is installed (npm install in the desktop folder); without it the page opens in the default browser.
+// the files without a folder prompt.
 const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+const { installRoot, discRoot } = require('../tools/game-roots.cjs');
 
 const editorDir = path.resolve(__dirname, '..');
 const dataDir = path.resolve(process.env.JA_DATA_DIR || path.join(editorDir, '../game/data'));
@@ -16,9 +16,12 @@ const target = (name) => {
   return path.join(dataDir, name);
 };
 
-// Reads the game files into data\game-data.js, as "Start Editor.cmd" does for the browser.
+// Refreshes the generated game data before loading the editor page.
 function readGame() {
-  const run = spawnSync(process.execPath, [path.join(editorDir, 'tools', 'extract.mjs')], {
+  if (!readMapRoots()) return false;
+  const run = spawnSync(process.execPath, [
+    path.join(editorDir, 'tools', 'extract.mjs'), '--install', mapRoots.install, '--disc', mapRoots.disc,
+  ], {
     cwd: editorDir, env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, encoding: 'utf8', windowsHide: true,
   });
   if (run.status !== 0) dialog.showErrorBox('JA+ Editor', 'Reading the game files failed.\n\n' + (run.stderr || run.stdout || run.error || ''));
@@ -98,11 +101,17 @@ ipcMain.handle('ja-scripts-restore', () => {
 });
 
 const { getMetavira } = require('./metavira.cjs');
-const mapRoots = {
-  install: path.resolve(process.env.JA_INSTALL || 'D:\\Games\\Jagged Alliance'),
-  disc: path.resolve(process.env.JA_CD_ROOT || path.join(editorDir, '../temp/disc')),
-  artDir: path.join(editorDir, '../game/art'),
-};
+const mapRoots = { artDir: path.join(editorDir, '../game/art') };
+function readMapRoots() {
+  try {
+    const install = installRoot();
+    Object.assign(mapRoots, { install, disc: discRoot(install) });
+    return true;
+  } catch (error) {
+    dialog.showErrorBox('JA+ Editor', error.message);
+    return false;
+  }
+}
 ipcMain.handle('ja-metavira', () => getMetavira(mapRoots, dataDir));
 ipcMain.handle('ja-metavira-items', () => mapFiles.listItemLocations(mapRoots, dataDir));
 ipcMain.handle('ja-map-load', (_, sector) => mapFiles.loadSector(mapRoots, dataDir, sector));
@@ -158,7 +167,8 @@ function openWindow() {
 }
 
 app.whenReady().then(() => {
-  if (!process.argv.includes('--no-extract')) readGame();
+  if (process.argv.includes('--no-extract')) readMapRoots();
+  else readGame();
   openWindow();
 });
 app.on('window-all-closed', () => app.quit());

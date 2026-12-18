@@ -1,6 +1,6 @@
 # Metavira map editing
 
-Open the desktop editor with `editor/Start Editor.cmd`. **Metavira** displays the original 320 × 146 campaign map with all 60 hit regions aligned to its painted grid. Hover to see the sector and map number. Click to edit that sector. In **Map**, the sector selector jumps directly to another campaign map. The **File** menu opens and exports individual JA1 terrain maps and opens the selected sector from a complete JA1 `TERRAIN.DAT` archive.
+Open the desktop editor with `editor/JA+ Editor.exe`. **Metavira** displays the original 320 × 146 campaign map with all 60 hit regions aligned to its painted grid. Hover to see the sector and map number. Click to edit that sector. In **Map**, the sector selector jumps directly to another campaign map. The **File** menu opens and exports individual JA1 terrain maps and opens the selected sector from a complete JA1 `TERRAIN.DAT` archive.
 
 Choose a tool on the left. Hover over an icon for its name and a short instruction. The active tool is highlighted and named below the map. With the toolbar focused, use **↑** and **↓** to move between tools and **Enter** or **Space** to select one.
 

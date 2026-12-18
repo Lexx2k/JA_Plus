@@ -18,9 +18,8 @@ $dataFiles = ($fileList -join "`n").Split([char]0, [StringSplitOptions]::RemoveE
 if ($dataFiles.Count -eq 0) { throw 'No tracked game data was found.' }
 
 # The game edits settings.json during play. Start with the checked-in defaults.
-$settingsJson = git -C $root show HEAD:game/settings.json
-if ($LASTEXITCODE -ne 0) { throw 'Could not read the checked-in game settings.' }
-$settings = ($settingsJson -join "`n") | ConvertFrom-Json -AsHashtable
+$settings = Get-Content -Raw -LiteralPath (Join-Path $root 'game/settings.defaults.json') |
+    ConvertFrom-Json -AsHashtable
 $settings['gameFolder'] = ''
 $settings.Remove('windowPlacement')
 

@@ -1,6 +1,6 @@
 {
   "_gameFolder": "The folder of your original Jagged Alliance installation (English GOG version 1.13, the folder with JA.EXE and JA1.gog). Write backslashes doubled. The game asks for the folder when this is wrong.",
-  "gameFolder": "D:\\Games\\Jagged Alliance",
+  "gameFolder": "",
   "_debugConsole": "1 = show a console window with the game's log while it runs",
   "debugConsole": 0,
   "_skipintros": "true = go straight to the main menu at startup, false = play the intro videos",

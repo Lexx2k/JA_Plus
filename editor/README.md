@@ -1,10 +1,10 @@
 # JA+ Editor
 
-Folder layout: `Start Editor.cmd` and this file at the top; `app\` is the editor page (and `app\data\game-data.js`, generated at each start); `desktop\` is the Electron window and its `node_modules`; `tools\` holds the scripts that read the game, generate the host header, extract Deadly Games material and apply a downloaded save.
+The Windows launcher is `editor\JA+ Editor.exe`. The editor page is in `app\`, the Electron app and bundled runtime are in `desktop\`, and the extraction and build scripts are in `tools\`.
 
 Browse and edit the mercs and items of Jagged Alliance 1 (English GOG release, version 1.13), with Deadly Games as a second, read-only source.
 
-Run **Start Editor.cmd**. It reads the game files with Node.js, writes `app\data\game-data.js`, and opens the editor locally in Electron or the default browser. There is no server. Run it again after the game files change.
+Double-click **JA+ Editor.exe**. It reads the game files, generates `app\data\game-data.js`, and opens the desktop editor.
 
 ## Finding and editing records
 
@@ -29,9 +29,17 @@ All merc, item and recipe data lives in `game\data\` as plain JSON that can also
 
 One entry per line. A merc or item missing from its file keeps the game's original values, and so does a field missing from an entry. Field names and their places in the game's records are defined once, in `app\data-format.js`; `tools\gen-host-fields.mjs` turns that into the header the game host compiles (`host-mods-fields.h`), so the editor and the game cannot drift apart. Run it after changing `app\data-format.js`.
 
-**Start Editor.cmd** opens the editor in a window of its own (Electron; `desktopmain.cjs`), where **Save to game** writes the data folder directly and F5 reads the files again. The window opens at the size and place it had when it was last closed. Electron is installed once with `npm install` in `editor\desktop`. Without it, or with `Start Editor.cmd --browser`, the same page opens in the default browser: Chrome and Edge write the folder after asking for it once; Firefox cannot write folders, so the save arrives as a download `ja-editor-save.json`, which **tools\Apply saved changes.cmd** (or the next Start Editor.cmd) writes into the data folder.
+The Windows x64 build includes Electron and its Node.js runtime under `desktop\electron-runtime`. It opens without a console window. **Save to game** writes to the data folder directly, and F5 reads the files again. The window remembers its size and position.
 
-The first save asks for the data folder (Chrome or Edge; the browser remembers it and asks for write permission once per session). **Restore originals** removes the data files. **Discard changes** drops edits that are not saved yet. After editing the files by hand, run **Start Editor.cmd** again to load them.
+To build the executable from a checkout, run this once from the repository root in PowerShell. The build downloads and verifies the pinned Electron runtime. The optional `-GameInstall` sets a fallback if `JA_INSTALL` and `game/settings.json` do not specify a path.
+
+```powershell
+& '.\editor\tools\Build Windows Editor.ps1' -GameInstall 'E:\GOG Games\Jagged Alliance'
+```
+
+To use the browser editor, open `app\index.html` after launching the desktop editor or running `node editor/tools/extract.mjs` from the repository root. Chrome and Edge ask for the data folder on the first save. Firefox downloads `ja-editor-save.json`, which **tools\Apply saved changes.cmd** can apply.
+
+**Restore originals** removes the data files. **Discard changes** drops unsaved edits. After editing the files by hand, press F5 in the desktop editor.
 
 The game side: the host reads the JSON files at start (`host-mods-data.c`), fills the item, weapon and recipe tables in memory, and writes the merc profiles, biographies, item texts and the portrait archive as generated files into its write folder, where the game's own loaders pick them up. Until that loader is in the staged build, the game ignores the data folder except for `crouch-fire.bin`.
 
@@ -69,10 +77,12 @@ The first start also adds the Deadly Games items the first game does not have (1
 
 | Setting | Default | Used for |
 |---|---|---|
-| `JA_INSTALL` or `--install` | `D:\Games\Jagged Alliance` | `JA.EXE`, `EDT\`, `DAT\MAIN.DAT` |
-| `JA_CD_ROOT` or `--disc` | `..\temp\disc` | `DAT\INV.DAT` (item pictures) |
+| `JA_INSTALL` or `--install` | `gameFolder` in `game/settings.json`, then the build fallback or `D:\Games\Jagged Alliance` | Original JA1 installation, including `JA.EXE` and `JA1.gog` |
+| `JA_CD_ROOT` or `--disc` | Assets from `JA1.gog`, or `..\temp\disc` if there is no image | Item pictures, campaign and map data, and original speech |
 | `JA_DATA_DIR` or `--data` | `..\game\data` | the editable data files |
 | `JA_DG_INSTALL` or `--dg` | `D:\Games\Jagged Alliance - DG` | Deadly Games data |
+
+The editor uses Windows' built-in `tar.exe` to extract the asset folders from `JA1.gog` into `temp/editor-disc/`. The first launch extracts them, and later launches reuse the cache. The original installation is only read. Press F5 in the desktop editor to pick up a change to `gameFolder`.
 
 The desktop map editor loads its Deadly Games lock, patrol, trap and toolbar graphics from `desktop/dg-map-art.json`. To rebuild the bundle from an installed copy, run `node editor/tools/extract-dg-map-art.cjs` from the repository root.
 

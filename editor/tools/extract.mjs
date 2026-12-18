@@ -3,8 +3,7 @@
 //
 //   node tools/extract.mjs [--install <dir>] [--disc <dir>] [--data <dir>] [--dg <dir>]
 //
-// install: the installed game (JA.EXE, EDT\, DAT\).   Default: %JA_INSTALL% or D:\Games\Jagged Alliance
-// disc:    the extracted game disc (DAT\INV.DAT).     Default: %JA_CD_ROOT% or ..\temp\disc
+// Defaults come from JA_INSTALL or game/settings.json, and JA_CD_ROOT or the installed JA1.gog.
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -14,6 +13,7 @@ import assetFormat from './asset-format.cjs';
 import metavira from '../desktop/metavira.cjs';
 import maps from '../desktop/maps.cjs';
 import { writeFaceData } from './extract-faces.mjs';
+import gameRoots from './game-roots.cjs';
 
 const { archive, pcx, pngUrl } = assetFormat;
 
@@ -23,8 +23,8 @@ new Function(fs.readFileSync(path.join(editorDir, 'app', 'data-format.js'), 'utf
 const J = globalThis.JADATA;
 const args = process.argv.slice(2);
 const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 && args[i + 1] ? args[i + 1] : fallback; };
-const install = path.resolve(arg('--install', process.env.JA_INSTALL || 'D:/Games/Jagged Alliance'));
-const disc = path.resolve(arg('--disc', process.env.JA_CD_ROOT || path.join(editorDir, '../temp/disc')));
+const install = gameRoots.installRoot(arg('--install'));
+const disc = gameRoots.discRoot(install, arg('--disc'));
 
 // Offsets below are for this exact executable (English GOG release, version 1.13).
 // overlay: where the editor saves changed copies and where our Windows build looks first.
