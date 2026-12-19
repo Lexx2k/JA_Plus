@@ -44,7 +44,6 @@ if (Test-Path -LiteralPath $runtime) {
         throw "The checksum for $archive does not match."
     }
     Expand-Archive -LiteralPath $zip -DestinationPath $stagedRuntime
-    Rename-Item -LiteralPath (Join-Path $stagedRuntime 'electron.exe') -NewName 'JA+ Editor.exe'
     Move-Item -LiteralPath $stagedRuntime -Destination $runtime
     Remove-Item -LiteralPath $zip, $checksumFile
     Remove-Item -LiteralPath $stage
@@ -61,6 +60,27 @@ if ($GameInstall) {
 }
 
 $icon = Join-Path $editorDir 'app/ja-plus-editor.ico'
+$runtimeExe = Join-Path $runtime 'JAPlusEditor.exe'
+$iconTarget = $runtimeExe
+if (!(Test-Path -LiteralPath $iconTarget)) {
+    $iconTarget = Join-Path $runtime 'electron.exe'
+    if (!(Test-Path -LiteralPath $iconTarget)) {
+        $iconTarget = Join-Path $runtime 'JA+ Editor.exe'
+    }
+}
+Add-Type -Path (Join-Path $desktop 'windows-icon.cs')
+$temporaryExe = Join-Path $runtime ("editor-icon-$([guid]::NewGuid()).exe")
+try {
+    Copy-Item -LiteralPath $iconTarget -Destination $temporaryExe
+    [EditorWindowsIcon]::Set($temporaryExe, $icon)
+    Move-Item -LiteralPath $temporaryExe -Destination $runtimeExe -Force
+    if ($iconTarget -ne $runtimeExe) {
+        Remove-Item -LiteralPath $iconTarget -ErrorAction SilentlyContinue
+    }
+} finally {
+    if (Test-Path -LiteralPath $temporaryExe) { Remove-Item -LiteralPath $temporaryExe }
+}
+
 $source = Join-Path $desktop 'windows-launcher.cs'
 & $compiler /nologo /target:winexe /platform:x64 /reference:System.Windows.Forms.dll "/win32icon:$icon" "/out:$output" $source
 if ($LASTEXITCODE -ne 0) { throw 'The Windows launcher did not compile.' }

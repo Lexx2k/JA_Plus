@@ -9,7 +9,7 @@ internal static class Launcher
     private static int Main()
     {
         string editorDir = AppDomain.CurrentDomain.BaseDirectory;
-        string runtime = Path.Combine(editorDir, "desktop", "electron-runtime", "JA+ Editor.exe");
+        string runtime = Path.Combine(editorDir, "desktop", "electron-runtime", "JAPlusEditor.exe");
         try
         {
             if (!File.Exists(runtime))
