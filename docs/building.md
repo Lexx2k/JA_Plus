@@ -1,5 +1,27 @@
 # Building the game
 
+## Quick start on x64 Windows
+
+Use a Git clone, PowerShell 7.2 or newer (`pwsh`), Git for Windows and the English GOG 1.13 installation. The setup script uses the Windows copies of `curl.exe` and `tar.exe`. No Visual Studio, CMake or administrator access is needed for this build.
+
+From the repository folder, run
+
+```powershell
+pwsh -NoProfile -File source/build/build-portable-win32.ps1 -Probe
+```
+
+The script checks `JA_EXE`, then `JA_INSTALL`, the game's `gameFolder` in `game/settings.json`, and the folders `GOG Games\Jagged Alliance` and `Games\Jagged Alliance` on fixed drives. To choose another installation, supply the executable explicitly.
+
+```powershell
+pwsh -NoProfile -File source/build/build-portable-win32.ps1 -GameExe 'D:\My Games\Jagged Alliance\JA.EXE' -Probe
+```
+
+1. The build calls `source/build/setup-build.ps1`. It initializes SR and libADLMIDI at the revisions recorded by Git, downloads LLVM-MinGW and NASM, and verifies both archives against pinned SHA-256 hashes before extraction. The first run needs internet access. You can also run setup on its own. Tools and archives stay under `temp/native-tools/`.
+2. The compiler builds SR and the 32-bit Win32 host. The build uses the same patch scripts and assembly cache as the Visual Studio build, and links against the repository's `game/ADLMIDI.dll`. Add `-Full` to regenerate the patched listing and assembly even on a cache hit.
+3. The executable and its DLL go to `temp/out/portable/`. The optional `-Probe` starts the game hidden and muted, captures a frame and checks for a clean exit. It needs the installed `JA1.gog` disc image or an extracted disc in `JA_CD_ROOT`. Look under `temp/out/portable/probe/` for `startup.log` and `test.bmp`.
+
+The build leaves `game/japlus.exe` and your saves alone. To play the new build with the repository's data, copy `temp/out/portable/ja-host.exe` to `game/japlus-local.exe` and launch that copy. The `stage.ps1` command below is for the Visual Studio build.
+
 The game is the original `JA.EXE` (English GOG version 1.13), translated into a 32-bit x86 listing by the static recompiler SR, changed by the patch scripts in `source\patches`, assembled with NASM and linked with the host in `source\host`. The repository holds no game code: every build needs your own copy of `JA.EXE`, and the game needs your installed game (`JA1.gog` disc image) to run.
 
 ## Repository layout (since 2026-11-29)
@@ -46,7 +68,7 @@ The standalone Windows regression scripts also create working folders under `%TE
 
 The QA archives under `temp/archived-*.zip` store identical files once. To retrieve a file, find its original path in `paths.json`, extract `files/<hash>`, and rename it to the original filename. Archives covering both temp folders also record whether that path was relative to the installation or repository temp folder. The launcher can regenerate its own disc cache from the installed disc image.
 
-## Requirements
+## Requirements for the manual builds
 
 - **Your `JA.EXE`** (English GOG 1.13, SHA-256 starting `93C51FF7`). Set `JA_EXE=<path>` or `-DJA_EXE=<path>`; the default is `D:\Games\Jagged Alliance\JA.EXE`.
 - **The submodules**: `git submodule update --init` (`source\third_party\SR`, `source\third_party\libADLMIDI`).

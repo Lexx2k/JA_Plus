@@ -2,6 +2,8 @@
 # links the host, then runs the hidden probe. Works from any current folder.
 #   -NoProbe      stop after linking
 #   -ListingOnly  stop after the patched listing (temp\out\ja.asm, seg01.inc, seg02.inc); CMake uses it
+#   -AssembleTo   copy the Win32 object to this absolute path under the build lock, then stop
+#   -Nasm         optional absolute path to the assembler (used by the portable Win32 build)
 #   -Host win32   (default) the Win32/GDI host through build-host.cmd -> temp\out\ja-host.exe
 #   -Host sdl     the SDL3 host through CMake (CMakeLists.txt) -> temp\out\cmake-sdl\Release\ja-host.exe
 #   -SR <path>    the recompiler (default temp\out\sr\SR.exe)
@@ -14,8 +16,10 @@
 # pack-data-lines.ps1 and the GUEST_LABEL names of the host C files). When it matches, SR, the
 # patches and NASM are skipped and only the host is compiled and linked. -ListingOnly, -PrePatch and
 # -Host sdl always make the listing.
-param([switch]$NoProbe, [switch]$ListingOnly, [Alias('Host')][ValidateSet('win32', 'sdl')][string]$Backend = 'win32', [string]$SR = '', [string]$PrePatch = '', [switch]$Full)
+param([switch]$NoProbe, [switch]$ListingOnly, [Alias('Host')][ValidateSet('win32', 'sdl')][string]$Backend = 'win32', [string]$SR = '', [string]$PrePatch = '', [switch]$Full,
+      [string]$AssembleTo = '', [string]$Nasm = '')
 $ErrorActionPreference = 'Stop'
+if ($AssembleTo -and ($ListingOnly -or $Backend -ne 'win32')) { throw '-AssembleTo requires a Win32 object build.' }
 # Paths of the tracked layout (docs\source-layout-plan.md).
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $out = Join-Path $root 'temp\out'
@@ -48,7 +52,7 @@ try {
 Copy-Item -Path (Join-Path $listingSrc '*.sci') -Destination $out -Force   # SR reads its .sci files from the current folder
 Push-Location -LiteralPath $out -ErrorAction Stop
 $pushedLocation = $true
-$nasm = Join-Path $root 'source\third_party\nasm\nasm.exe'
+if (!$Nasm) { $Nasm = Join-Path $root 'source\third_party\nasm\nasm.exe' }
 $support = Join-Path $root 'source\third_party\SR\SR\x86-support'
 if (-not $SR) { $SR = Join-Path $out 'sr\SR.exe' }
 $keyFile = Join-Path $out 'ja.obj.key'
@@ -187,6 +191,10 @@ if ($Backend -eq 'win32') {
 }
 #endregion cached-steps
 if ($key) { [IO.File]::WriteAllText($keyFile, $key) }
+}
+if ($AssembleTo) {
+    Copy-Item -LiteralPath 'ja.obj' -Destination $AssembleTo -Force
+    exit 0
 }
 if ($Backend -eq 'win32') {
     cmd /d /c (Join-Path $PSScriptRoot 'build-host.cmd') *> build-host.log
