@@ -5,10 +5,14 @@ const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { installRoot, discRoot } = require('../tools/game-roots.cjs');
+const { gameDir, installRoot, discRoot } = require('../tools/game-roots.cjs');
+
+if (process.env.JA_EDITOR_TEST_SCRIPT && process.env.JA_EDITOR_TEST_PROFILE) {
+  app.setPath('userData', process.env.JA_EDITOR_TEST_PROFILE);
+}
 
 const editorDir = path.resolve(__dirname, '..');
-const dataDir = path.resolve(process.env.JA_DATA_DIR || path.join(editorDir, '../game/data'));
+const dataDir = path.resolve(process.env.JA_DATA_DIR || path.join(gameDir, 'data'));
 // Only the files the editor writes, and only inside the data folder.
 const allowed = /^(mercs[.]json|items[.]json|recipes[.]json|micky[.]json|stringtable[.]xml|portraits[/][0-9]+(-face)?[.]png|pictures[/][0-9]+[.]png|mercs[/][a-z0-9_-](?:[a-z0-9_.-]{0,61}[a-z0-9_-])?[/](?:merc[.]json|stringtable[.]xml|portrait(?:-face)?[.]png))$/;
 const target = (name) => {
@@ -41,7 +45,7 @@ ipcMain.handle('ja-stringtable', (_, name = 'stringtable.xml') => {
 ipcMain.on('ja-data-dir', (event) => { event.returnValue = dataDir; });
 
 // Savegames category: the game's save files in game\saves (JA_SAVES_DIR).
-require('./saves.cjs').registerSaves(ipcMain, path.resolve(process.env.JA_SAVES_DIR || path.join(editorDir, '../game/saves')));
+require('./saves.cjs').registerSaves(ipcMain, path.resolve(process.env.JA_SAVES_DIR || path.join(gameDir, 'saves')));
 
 const windowState = require('./window-state.cjs');
 const mapFiles = require('./maps.cjs');
@@ -101,10 +105,35 @@ ipcMain.handle('ja-scripts-restore', () => {
 });
 
 const { getMetavira } = require('./metavira.cjs');
-const mapRoots = { artDir: path.join(editorDir, '../game/art') };
+const mapRoots = { artDir: path.join(gameDir, 'art') };
+function chooseInstall() {
+  const valid = folder => folder && fs.existsSync(path.join(folder, 'JA.EXE'));
+  const configured = installRoot();
+  if (valid(configured)) return configured;
+  const saved = path.join(app.getPath('userData'), 'install-path.txt');
+  if (fs.existsSync(saved)) {
+    const previous = fs.readFileSync(saved, 'utf8').trim();
+    if (valid(previous)) return previous;
+  }
+  for (;;) {
+    const folders = dialog.showOpenDialogSync({
+      title: 'Select the original Jagged Alliance GOG folder containing JA.EXE',
+      properties: ['openDirectory'],
+    });
+    if (!folders) return null;
+    if (valid(folders[0])) {
+      fs.mkdirSync(path.dirname(saved), { recursive: true });
+      fs.writeFileSync(saved, folders[0]);
+      return folders[0];
+    }
+    dialog.showErrorBox('JA+ Editor', 'JA.EXE was not found in that folder.');
+  }
+}
+
 function readMapRoots() {
   try {
-    const install = installRoot();
+    const install = chooseInstall();
+    if (!install) return false;
     Object.assign(mapRoots, { install, disc: discRoot(install) });
     return true;
   } catch (error) {
@@ -155,7 +184,7 @@ function openWindow() {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   // F5 reads the game and data files again, e.g. after editing the JSON files by hand.
   win.webContents.on('before-input-event', (event, input) => {
-    if (input.type === 'keyDown' && input.key === 'F5') { event.preventDefault(); readGame(); win.reload(); }
+    if (input.type === 'keyDown' && input.key === 'F5') { event.preventDefault(); if (readGame()) win.reload(); }
   });
   win.loadFile(path.join(editorDir, 'app', 'index.html'));
   // For automated checks: run a script in the page once it has loaded, print its result and quit.
@@ -167,8 +196,8 @@ function openWindow() {
 }
 
 app.whenReady().then(() => {
-  if (process.argv.includes('--no-extract')) readMapRoots();
-  else readGame();
+  const ready = process.argv.includes('--no-extract') ? readMapRoots() : readGame();
+  if (!ready) return app.quit();
   openWindow();
 });
 app.on('window-all-closed', () => app.quit());

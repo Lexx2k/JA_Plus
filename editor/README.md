@@ -1,10 +1,12 @@
 # JA+ Editor
 
-The Windows launcher is `editor\JA+ Editor.exe`. The editor page is in `app\`, the Electron app and bundled runtime are in `desktop\`, and the extraction and build scripts are in `tools\`.
+[Download JA+ Editor.exe for Windows x64](https://github.com/Lexx2k/JA_Plus/raw/refs/heads/main/editor/JA%2B%20Editor.exe). The EXE includes Electron and Node.js and works offline.
 
 Browse and edit the mercs and items of Jagged Alliance 1 (English GOG release, version 1.13), with Deadly Games as a second, read-only source.
 
-Double-click **JA+ Editor.exe**. It reads the game files, generates `app\data\game-data.js`, and opens the desktop editor.
+1. Put the EXE beside `japlus.exe` to use that installation's `data` and `saves` folders. If you have the full repository, leave it in `editor\`. For a separate workspace, put the EXE in an empty writable folder. It will use `game\data` and `game\saves` there.
+2. Double-click **JA+ Editor.exe**. It unpacks its runtime under `%LOCALAPPDATA%\JA+ Editor` on first launch.
+3. If prompted, select the original GOG installation containing `JA.EXE` and `JA1.gog`. The editor remembers your choice. The first launch takes longer while it reads the disc image.
 
 ## Finding and editing records
 
@@ -29,12 +31,14 @@ All merc, item and recipe data lives in `game\data\` as plain JSON that can also
 
 One entry per line. A merc or item missing from its file keeps the game's original values, and so does a field missing from an entry. Field names and their places in the game's records are defined once, in `app\data-format.js`; `tools\gen-host-fields.mjs` turns that into the header the game host compiles (`host-mods-fields.h`), so the editor and the game cannot drift apart. Run it after changing `app\data-format.js`.
 
-The Windows x64 build includes Electron and its Node.js runtime under `desktop\electron-runtime`. It opens without a console window. **Save to game** writes to the data folder directly, and F5 reads the files again. The window remembers its size and position.
+**Save to game** writes to the data folder directly, and F5 reads the files again. The window remembers its size and position.
 
-To build the executable from a checkout, run this once from the repository root in PowerShell. The build downloads and verifies the pinned Electron runtime. The optional `-GameInstall` sets a fallback if `JA_INSTALL` and `game/settings.json` do not specify a path.
+## Building from source
+
+In a checkout the launcher uses the live files in `app\`, `desktop\` and `tools\`. To refresh the standalone download after editing those files, run this from the repository root in PowerShell. The build downloads and verifies the pinned Electron runtime. You can also supply the official ZIP with `-ElectronZip`. Omit `-GameInstall` for public builds because it embeds a local fallback path.
 
 ```powershell
-& '.\editor\tools\Build Windows Editor.ps1' -GameInstall 'E:\GOG Games\Jagged Alliance'
+& '.\editor\tools\Build Windows Editor.ps1'
 ```
 
 To use the browser editor, open `app\index.html` after launching the desktop editor or running `node editor/tools/extract.mjs` from the repository root. Chrome and Edge ask for the data folder on the first save. Firefox downloads `ja-editor-save.json`, which **tools\Apply saved changes.cmd** can apply.

@@ -4,10 +4,11 @@ const { spawnSync } = require('node:child_process');
 const { createHash } = require('node:crypto');
 
 const root = path.resolve(__dirname, '../..');
+const gameDir = process.env.JA_EDITOR_GAME_DIR || path.join(root, 'game');
 
 function installRoot(override) {
   if (override || process.env.JA_INSTALL) return path.resolve(override || process.env.JA_INSTALL);
-  const settingsFile = path.join(root, 'game', 'settings.json');
+  const settingsFile = path.join(gameDir, 'settings.json');
   if (fs.existsSync(settingsFile)) {
     const settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8').replace(/^\uFEFF/, ''));
     if (typeof settings.gameFolder === 'string' && settings.gameFolder.trim()) {
@@ -55,4 +56,4 @@ function discRoot(install, override) {
   return disc;
 }
 
-module.exports = { installRoot, discRoot };
+module.exports = { gameDir, installRoot, discRoot };

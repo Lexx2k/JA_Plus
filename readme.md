@@ -76,3 +76,7 @@ Out of the box, the JA+ supports english in text and voiceover, and german langu
 ## Installation
 
 Download the latest release, start the japlus.exe and point it to your GOG installation of Jagged Alliance 1.
+
+## JA+ Editor
+
+[Download JA+ Editor.exe for Windows x64](https://github.com/Lexx2k/JA_Plus/raw/refs/heads/main/editor/JA%2B%20Editor.exe) and place it beside `japlus.exe` to edit your JA+ data and saves. Double-click the editor and select your original GOG Jagged Alliance folder if prompted. Everything the editor needs to run is bundled in the EXE. See the [editor guide](editor/README.md) for details.

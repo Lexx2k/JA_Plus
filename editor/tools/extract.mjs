@@ -33,7 +33,7 @@ const overlay = path.resolve(arg('--overlay', process.env.JA_WRITE_ROOT || path.
 const dgDir = path.resolve(arg('--dg', process.env.JA_DG_INSTALL || 'D:/Games/Jagged Alliance - DG'));
 // data: the editable data files the game reads and the editor saves (mercs.json, items.json,
 //       recipes.json, portraits\, pictures\). Default: %JA_DATA_DIR% or ..\game\data
-const dataDir = path.resolve(arg('--data', process.env.JA_DATA_DIR || path.join(editorDir, '../game/data')));
+const dataDir = path.resolve(arg('--data', process.env.JA_DATA_DIR || path.join(gameRoots.gameDir, 'data')));
 const KNOWN_EXE = '93c51ff785d228c31837cd8048319a9a7e01e13e7cb06af62c0be61476559fe6';
 const EXE = { itemTable: 0xdbe9e, itemRecord: 12, weaponTable: 0xdbcdb, weaponRecord: 6, weaponCount: 16, comboTable: 0xdbb4e, comboCount: 82, comboCapacity: 128 };
 const SHADOW_INDEX = 23; // item pictures use this bright cyan entry where the game draws their shadow
@@ -494,7 +494,7 @@ if (fs.existsSync(path.join(dgDir, 'EDT/PROF.EDT'))) {
   console.log(`Deadly Games: ${dg.mercs.length} mercs, ${dg.items.length} items`);
 }
 try {
-  data.metavira = metavira.getMetavira({ install, disc, artDir: path.join(editorDir, '../game/art') }, dataDir);
+  data.metavira = metavira.getMetavira({ install, disc, artDir: path.join(gameRoots.gameDir, 'art') }, dataDir);
 } catch (error) {
   warnings.push('Metavira artwork is unavailable: ' + error.message);
 }
